@@ -1,7 +1,3 @@
-# DOCUMENTO: Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH
-# ARCHIVO_ORIGEN: BOUAH-29-julio-2022-normativa-de-practicas-externas.pdf
-# FUENTE: https://www.uah.es/es/conoce-la-uah/organizacion-y-gobierno/secretaria-general/normativa/estudiantes-y-docencia/
-
 REGLAMENTO DE PRÁCTICAS ACADÉMICAS EXTERNAS DE LOS ESTUDIOS OFICIALES DE LA UNIVERSIDAD DE ALCALÁ
 
 Aprobado en Consejo de Gobierno de 21 de julio de 2022
@@ -336,12 +332,6 @@ Disposición Final.
 
 El presente Reglamento entrará en vigor a partir del curso académico 2015-16.
 
-================================================================================
-
-# DOCUMENTO: Ayudas, Exenciones, Reducciones y Bonificaciones en Estudios de Máster Universitario (UAH)
-# ARCHIVO_ORIGEN: EDUAH29.-2024_05_20_reducciones_exenciones_web.-MU.pdf
-# FUENTE: https://escueladeposgrado.uah.es/es/masteres-universitarios/normativa-e-impresos/
-
 AYUDAS, EXENCIONES Y REDUCCIONES Y BONIFICACIONES EN ESTUDIOS DE MÁSTER UNIVERSITARIO, PROGRAMA ABIERTO DE POSGRADO Y MICROMÁSTERES ACREDITACIÓN DEL DERECHO A LA EXENCIÓN O REDUCCIÓN DE PRECIOS PÚBLICOS Y AYUDAS DE LA UAH PARA MÁSTER UNIVERSITARIO: CONVOCATORIAS PROPIAS O MEDIANTE Personas beneficiarias del ingreso mínimo vital a quienes se reconozca dicha condición ... 11
 
 ACREDITACIÓN DEL DERECHO A LA EXENCIÓN O REDUCCIÓN DE PRECIOS PÚBLICOS Y TASAS
@@ -626,12 +616,6 @@ Estas exenciones serán incompatibles con la obtención de becas y ayudas al est
 
 - Másteres Universitarios, Programa Abierto de Posgrado y Micromásteres.
 
-================================================================================
-
-# DOCUMENTO: Normativa de Concesión de Premio Extraordinario de Máster Universitario de la UAH
-# ARCHIVO_ORIGEN: Normativa-concesion-de-Premios-Extraordinarios-de-Master.pdf
-# FUENTE: https://escueladeposgrado.uah.es/es/masteres-universitarios/normativa-e-impresos/
-
 Diciembre 2013 Secretaría General
 
 Aprobada en Consejo de Gobierno el día 12 de diciembre de 2013.
@@ -661,12 +645,6 @@ Se aplicará una penalización del 10% sobre la calificación por cada convocato
 8. La concesión del premio extraordinario se comunicará al estudiante premiado y esta distinción quedará reflejada en su expediente académico.
 
 1 Denominación del Máster 2 Cada Máster aprobará la calificación media exigida
-
-================================================================================
-
-# DOCUMENTO: Directrices de Extinción de Másteres Universitarios de la UAH
-# ARCHIVO_ORIGEN: Normativa-de-Extincion-de-Masteres-Universitarios.pdf
-# FUENTE: https://escueladeposgrado.uah.es/es/masteres-universitarios/normativa-e-impresos/
 
 3.DIRECTRICES DE EXTINCIÓN DE MÁSTERES UNIVERSITARIOS Aprobadas en Comisión de Másteres Universitarios de 27 de junio de 2025
 
@@ -711,12 +689,6 @@ Artículo 4. Derechos del estudiantado
 3. En los planes de estudio en extinción en los que se oferten asignaturas de las que no se imparte la correspondiente docencia, se aplicará la reducción en el precio del crédito establecida en la normativa de precios públicos de la Comunidad de Madrid.
 
 4. Todo lo indicado en estas directrices está sujeto a la Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH.
-
-================================================================================
-
-# DOCUMENTO: Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH
-# ARCHIVO_ORIGEN: Normativa-de-Matricula-y-Permanencia-de-Master-Universitario.pdf
-# FUENTE: https://escueladeposgrado.uah.es/es/masteres-universitarios/normativa-e-impresos/
 
 NORMATIVA DE MATRÍCULA Y PERMANENCIA DE LOS ESTUDIOS DE MÁSTER UNIVERSITARIO DE LA UNIVERSIDAD DE ALCALÁ
 
@@ -891,12 +863,6 @@ b. Fallecimiento: certificado de defunción.
 c. Simultaneidad de estudios y trabajo: Vida laboral de la Seguridad Social actualizada y contrato de trabajo comunicado al SEPE por el contratante. O Alta en el régimen especial de autónomos y declaración anual del IVA o similar para trabajadores autónomos.
 
 d. Denegación del visado: resolución. Para las letras a, b y c se presentará la documentación equivalente si se ha expedido en países extranjeros, y se presentará traducida por traductor jurado en los supuestos del apartado II del Documento de Legalización y traducción, cotejo y compulsa de documentos.
-
-================================================================================
-
-# DOCUMENTO: Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)
-# ARCHIVO_ORIGEN: Normativa-Evaluacion-Aprendizajes.pdf
-# FUENTE: https://www.uah.es/es/conoce-la-uah/organizacion-y-gobierno/secretaria-general/normativa/estudiantes-y-docencia/
 
 NORMATIVA DE EVALUACIÓN DE LOS APRENDIZAJES
 
@@ -1236,12 +1202,6 @@ Disposición derogatoria
 
 2. No obstante lo anterior, el Reglamento de Exámenes continuará siendo de aplicación los estudiantes de los planes de estudio no renovados, hasta la total extinción de los mismos.
 
-================================================================================
-
-# DOCUMENTO: Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios
-# ARCHIVO_ORIGEN: normativa_reconocimiento_creditos_web20_21.pdf
-# FUENTE: https://escueladeposgrado.uah.es/es/masteres-universitarios/normativa-e-impresos/
-
 NORMATIVA SOBRE EL SISTEMA DE RECONOCIMIENTO Y TRANSFERENCIA DE CRÉDITOS ACADÉMICOS EN LOS MÁSTERES UNIVERSITARIOS Aprobada en Consejo de Gobierno de 21 de julio de 2022 Modificada en Consejo de Gobierno de 10 de abril de 2025
 
 EXPOSICIÓN DE MOTIVOS
@@ -1392,12 +1352,6 @@ DISPOSICIÓN DEROGATORIA.
 
 Queda derogada la Normativa sobre el sistema de reconocimiento y transferencia de créditos en las enseñanzas oficiales de estudios de posgrado, aprobada en Consejo de Gobierno de 22 de junio de 2010, y modificada en Consejo de Gobierno de 30 de mayo de 2012 y 25 de marzo de 2021.
 
-================================================================================
-
-# DOCUMENTO: Procedimiento de Simultaneidad de Estudios de Másteres Universitarios (UAH)
-# ARCHIVO_ORIGEN: Pto.-02.-2024_09_24.-procedimiento_simultaneidad_MU_APROBADO-CMU.pdf
-# FUENTE: https://escueladeposgrado.uah.es/es/masteres-universitarios/normativa-e-impresos/
-
 PROCEDIMIENTO DE SIMULTANEIDAD DE ESTUDIOS DE MÁSTERES UNIVERSITARIOS (Aprobado en la Comisión de Másteres Universitarios de 3 de OCTUBRE DE 2024)
 
 Justificación
@@ -1417,12 +1371,6 @@ La posible existencia de estudiantes interesados/as en compatibilizar estudios d
 Si no hubiera plazas en el segundo máster, se le comunicará la imposibilidad de simultaneidad. Si hubiera plazas en el mismo, desde el Servicio de Estudios Oficiales de
 
 Posgrado se remitirá la solicitud a la dirección de las Comisiones Académicas de ambos Másteres para que informen sobre la viabilidad de su simultaneidad. Una vez resuelta la solicitud, favorable o desfavorablemente, el Servicio de Estudios Oficiales de Posgrado informará a la persona interesada. En el caso de que la resolución sea favorable, se le indicarán los trámites de matrícula que se deben seguir.
-
-================================================================================
-
-# DOCUMENTO: Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH)
-# ARCHIVO_ORIGEN: Pto.-05.-Procedimiento-general-Admision-Masteres-Universitarios-PROPUESTA-GENERAL.pdf
-# FUENTE: https://escueladeposgrado.uah.es/es/masteres-universitarios/normativa-e-impresos/
 
 Plaza de San Diego s/n 28801 Alcalá de Henares (Madrid) Info.posgrado@uah.es
 
@@ -1585,12 +1533,6 @@ Documento electrónico válido. Este documento se puede remitir por correo elect
 Copias compulsadas: puede realizarse indistintamente por correo postal o de forma presencial con cita previa (en el Servicio de Estudios Oficiales de Posgrado). Se deberán aportar copias compulsadas por notario, por un órgano administrativo que tenga competencias, o por las representaciones diplomáticas o consulares de España en el país de donde proceda el documento.
 
 En el caso de que no se pueda entregar la documentación en el plazo señalado (antes de finales del mes de octubre de cada año académico), se deberá presentar una solicitud de ampliación del plazo y firma del compromiso reflejado en este documento. A esta solicitud deberá adjuntarse documentación que justifique esta demora.
-
-================================================================================
-
-# DOCUMENTO: Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH
-# ARCHIVO_ORIGEN: REGLAMENTO-DE-TRABAJO-DE-FIN-DE-MASTER-UNIVERSITARIO-DE-LA-UAH-CG.pdf
-# FUENTE: https://escueladeposgrado.uah.es/es/masteres-universitarios/normativa-e-impresos/
 
 REGLAMENTO DE TRABAJO DE FIN DE MÁSTER UNIVERSITARIO DE LA UNIVERSIDAD DE ALCALÁ Modificado en Consejo de Gobierno de 14 de mayo de 20261
 

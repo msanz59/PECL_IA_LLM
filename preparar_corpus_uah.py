@@ -33,7 +33,7 @@ from collections import Counter
 from pathlib import Path
 
 try:
-    import fitz  # PyMuPDF
+    import pymupdf as fitz  # PyMuPDF
 except ImportError:
     fitz = None
 
@@ -46,8 +46,8 @@ if hasattr(sys.stdout, "reconfigure"):
 # 1. RUTAS Y CATÁLOGO DE LOS DOCUMENTOS DESCARGADOS
 # ==============================================================================
 
-BASE_DIR = Path(__file__).resolve().parent / "corpus"
-# Detecta automáticamente `corpus/Pdfs` (donde están tus 10 PDFs) o `corpus/raw_pdfs`
+BASE_DIR = Path(__file__).resolve().parent / "Corpus"
+# Detecta automáticamente `Corpus/Pdfs` (donde están tus 10 PDFs) o `Corpus/raw_pdfs`
 RAW_PDF_DIR = BASE_DIR / "Pdfs" if (BASE_DIR / "Pdfs").exists() else BASE_DIR / "raw_pdfs"
 CLEAN_TXT_DIR = BASE_DIR / "textos"
 METADATA_JSON = BASE_DIR / "fuentes_dominio.json"
@@ -422,7 +422,8 @@ def main() -> None:
             f"# FUENTE: {url_cat}\n\n"
         )
         ruta_txt.write_text(encabezado_doc + texto_limpio + "\n", encoding="utf-8")
-        textos_unidos.append(encabezado_doc + texto_limpio)
+        # En corpus_completo.txt guardamos solo el texto normativo limpio sin cabeceras ni separadores
+        textos_unidos.append(texto_limpio.strip())
 
         registros.append(
             {
@@ -442,10 +443,7 @@ def main() -> None:
             f"~{pags_equiv:4.1f} págs equiv | {palabras:5,d} palabras"
         )
 
-    CORPUS_COMPLETO_TXT.write_text(
-        ("\n\n" + "=" * 80 + "\n\n").join(textos_unidos) + "\n",
-        encoding="utf-8",
-    )
+    CORPUS_COMPLETO_TXT.write_text("\n\n".join(textos_unidos) + "\n", encoding="utf-8")
     guardar_resumen_fuentes(registros)
 
     total_pags_pdf = sum(r["paginas_pdf"] for r in registros)

@@ -41,7 +41,7 @@ if hasattr(sys.stdout, "reconfigure"):
 # ==============================================================================
 
 RAIZ_PROYECTO = Path(__file__).resolve().parent.parent
-RUTA_TEXTOS_UAH = RAIZ_PROYECTO / "Corpus" / "textos"
+RUTA_CORPUS_COMPLETO = RAIZ_PROYECTO / "Corpus" / "corpus_completo.txt"
 DIR_RESULTADOS = Path(__file__).resolve().parent / "resultados"
 CACHE_WIKI_JSON = DIR_RESULTADOS / "wiki_es_articulos.json"
 RUTA_MODELO_BPE = DIR_RESULTADOS / "bpe_es_8000.json"
@@ -78,29 +78,13 @@ EJEMPLOS_DOMINIO_UAH: list[tuple[str, str]] = [
 # ==============================================================================
 
 def cargar_corpus_dominio_uah() -> str:
-    """
-    Lee los documentos limpios de `Corpus/textos/*.txt` eliminando únicamente las
-    líneas de metadatos iniciales (`# DOCUMENTO:`, `# FUENTE:`) para medir solo texto real.
-    """
-    archivos = sorted(RUTA_TEXTOS_UAH.glob("*.txt"))
-    if not archivos:
+    """Lee directamente el corpus limpio unido en `Corpus/corpus_completo.txt`."""
+    if not RUTA_CORPUS_COMPLETO.exists():
         raise FileNotFoundError(
-            f"No se encontraron textos en '{RUTA_TEXTOS_UAH}'. "
+            f"No se encontró '{RUTA_CORPUS_COMPLETO}'. "
             "Ejecuta primero: python preparar_corpus_uah.py"
         )
-
-    partes: list[str] = []
-    for arch in archivos:
-        lineas_limpias = [
-            linea
-            for linea in arch.read_text(encoding="utf-8").splitlines()
-            if not linea.startswith("# DOCUMENTO:")
-            and not linea.startswith("# ARCHIVO_ORIGEN:")
-            and not linea.startswith("# FUENTE:")
-        ]
-        partes.append("\n".join(lineas_limpias).strip())
-
-    return "\n\n".join(partes)
+    return RUTA_CORPUS_COMPLETO.read_text(encoding="utf-8").strip()
 
 
 def obtener_articulos_wikipedia(num_articulos: int, forzar_descarga: bool = False) -> list[str]:

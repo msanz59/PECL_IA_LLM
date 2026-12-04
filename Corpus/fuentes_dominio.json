@@ -1,6 +1,6 @@
 {
   "dominio": "Normativa académica de Estudios de Máster Universitario de la Universidad de Alcalá (UAH)",
-  "carpeta_pdfs": "corpus\\Pdfs",
+  "carpeta_pdfs": "Corpus\\Pdfs",
   "total_documentos": 10,
   "total_paginas_pdf": 75,
   "total_paginas_utiles": 72,
