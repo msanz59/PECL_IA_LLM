@@ -1,0 +1,442 @@
+{
+  "modelo_referencia": "Qwen/Qwen3.8-27B",
+  "vocab_modelo_referencia": 248077,
+  "tokens_modelo_referencia": 40283,
+  "tokens_por_palabra_modelo": 1.4156,
+  "resultados_bpe": [
+    {
+      "vocab_size": 1000,
+      "tokens_totales": 71753,
+      "tokens_por_palabra": 2.5215
+    },
+    {
+      "vocab_size": 2000,
+      "tokens_totales": 62461,
+      "tokens_por_palabra": 2.195
+    },
+    {
+      "vocab_size": 4000,
+      "tokens_totales": 54818,
+      "tokens_por_palabra": 1.9264
+    },
+    {
+      "vocab_size": 6000,
+      "tokens_totales": 50964,
+      "tokens_por_palabra": 1.791
+    },
+    {
+      "vocab_size": 8000,
+      "tokens_totales": 48481,
+      "tokens_por_palabra": 1.7037
+    }
+  ],
+  "extrapolacion": {
+    "a": 359825.0552493328,
+    "b": 0.27684605757196495,
+    "c": 18594.57387301303,
+    "r2": 0.9999994881233214,
+    "vocab_estimado": 25485.0
+  },
+  "ejemplos": [
+    {
+      "categoria": "Término del dominio",
+      "texto": "preinscripción",
+      "bpe_1000": [
+        "p",
+        "re",
+        "in",
+        "s",
+        "cri",
+        "p",
+        "ción"
+      ],
+      "bpe_8000": [
+        "pre",
+        "ins",
+        "cripción"
+      ],
+      "llm": [
+        "pre",
+        "ins",
+        "cripción"
+      ]
+    },
+    {
+      "categoria": "Término del dominio",
+      "texto": "extracurriculares",
+      "bpe_1000": [
+        "e",
+        "x",
+        "tra",
+        "cu",
+        "r",
+        "r",
+        "ic",
+        "ula",
+        "res"
+      ],
+      "bpe_8000": [
+        "ex",
+        "tra",
+        "cur",
+        "ric",
+        "ulares"
+      ],
+      "llm": [
+        "extr",
+        "ac",
+        "ur",
+        "ric",
+        "ulares"
+      ]
+    },
+    {
+      "categoria": "Término del dominio",
+      "texto": "reconocimiento",
+      "bpe_1000": [
+        "re",
+        "con",
+        "oci",
+        "miento"
+      ],
+      "bpe_8000": [
+        "re",
+        "con",
+        "oci",
+        "miento"
+      ],
+      "llm": [
+        "re",
+        "con",
+        "oc",
+        "imiento"
+      ]
+    },
+    {
+      "categoria": "Siglas y nombres propios",
+      "texto": "ECTS",
+      "bpe_1000": [
+        "E",
+        "C",
+        "T",
+        "S"
+      ],
+      "bpe_8000": [
+        "EC",
+        "T",
+        "S"
+      ],
+      "llm": [
+        "ECT",
+        "S"
+      ]
+    },
+    {
+      "categoria": "Siglas y nombres propios",
+      "texto": "e-BUAH",
+      "bpe_1000": [
+        "e",
+        "-",
+        "B",
+        "U",
+        "A",
+        "H"
+      ],
+      "bpe_8000": [
+        "e",
+        "-B",
+        "UA",
+        "H"
+      ],
+      "llm": [
+        "e",
+        "-B",
+        "UA",
+        "H"
+      ]
+    },
+    {
+      "categoria": "Siglas y nombres propios",
+      "texto": "DEPORDES",
+      "bpe_1000": [
+        "D",
+        "E",
+        "P",
+        "O",
+        "R",
+        "D",
+        "E",
+        "S"
+      ],
+      "bpe_8000": [
+        "D",
+        "E",
+        "P",
+        "O",
+        "R",
+        "D",
+        "E",
+        "S"
+      ],
+      "llm": [
+        "DE",
+        "POR",
+        "DES"
+      ]
+    },
+    {
+      "categoria": "Siglas y nombres propios",
+      "texto": "Universidad de Alcalá",
+      "bpe_1000": [
+        "U",
+        "n",
+        "ivers",
+        "idad",
+        " de",
+        " Al",
+        "cal",
+        "á"
+      ],
+      "bpe_8000": [
+        "Un",
+        "ivers",
+        "idad",
+        " de",
+        " Al",
+        "cal",
+        "á"
+      ],
+      "llm": [
+        "Universidad",
+        " de",
+        " Alcal",
+        "á"
+      ]
+    },
+    {
+      "categoria": "Cifras e importes",
+      "texto": "250 €",
+      "bpe_1000": [
+        "2",
+        "5",
+        "0",
+        " ",
+        "<0xE2>",
+        "<0x82>",
+        "<0xAC>"
+      ],
+      "bpe_8000": [
+        "250",
+        "<0x20><0xE2>",
+        "<0x82>",
+        "<0xAC>"
+      ],
+      "llm": [
+        "2",
+        "5",
+        "0",
+        " €"
+      ]
+    },
+    {
+      "categoria": "Cifras e importes",
+      "texto": "120 ECTS",
+      "bpe_1000": [
+        "1",
+        "20",
+        " E",
+        "C",
+        "T",
+        "S"
+      ],
+      "bpe_8000": [
+        "120",
+        " E",
+        "C",
+        "T",
+        "S"
+      ],
+      "llm": [
+        "1",
+        "2",
+        "0",
+        " E",
+        "CTS"
+      ]
+    },
+    {
+      "categoria": "Fechas",
+      "texto": "30/06/2026",
+      "bpe_1000": [
+        "3",
+        "0",
+        "/",
+        "0",
+        "6",
+        "/",
+        "20",
+        "2",
+        "6"
+      ],
+      "bpe_8000": [
+        "30",
+        "/",
+        "0",
+        "6",
+        "/",
+        "202",
+        "6"
+      ],
+      "llm": [
+        "3",
+        "0",
+        "/",
+        "0",
+        "6",
+        "/",
+        "2",
+        "0",
+        "2",
+        "6"
+      ]
+    },
+    {
+      "categoria": "Fechas",
+      "texto": "29 de julio de 2022",
+      "bpe_1000": [
+        "2",
+        "9",
+        " de",
+        " j",
+        "ul",
+        "io",
+        " de",
+        " ",
+        "20",
+        "2",
+        "2"
+      ],
+      "bpe_8000": [
+        "29",
+        " de",
+        " julio",
+        " de",
+        " ",
+        "202",
+        "2"
+      ],
+      "llm": [
+        "2",
+        "9",
+        " de",
+        " julio",
+        " de",
+        " ",
+        "2",
+        "0",
+        "2",
+        "2"
+      ]
+    },
+    {
+      "categoria": "Frase del corpus",
+      "texto": "El TFM podrá contar con un mínimo de 6 créditos ECTS y un máximo de 30.",
+      "bpe_1000": [
+        "El",
+        " T",
+        "F",
+        "M",
+        " po",
+        "dr",
+        "á",
+        " con",
+        "tar",
+        " con",
+        " un",
+        " m",
+        "ín",
+        "im",
+        "o",
+        " de",
+        " ",
+        "6",
+        " c",
+        "r",
+        "é",
+        "di",
+        "tos",
+        " E",
+        "C",
+        "T",
+        "S",
+        " y",
+        " un",
+        " m",
+        "á",
+        "x",
+        "im",
+        "o",
+        " de",
+        " ",
+        "3",
+        "0",
+        "."
+      ],
+      "bpe_8000": [
+        "El",
+        " T",
+        "F",
+        "M",
+        " podr",
+        "á",
+        " contar",
+        " con",
+        " un",
+        " mín",
+        "imo",
+        " de",
+        " ",
+        "6",
+        " cr",
+        "é",
+        "di",
+        "tos",
+        " E",
+        "C",
+        "T",
+        "S",
+        " y",
+        " un",
+        " máximo",
+        " de",
+        " ",
+        "30",
+        "."
+      ],
+      "llm": [
+        "El",
+        " T",
+        "FM",
+        " podrá",
+        " contar",
+        " con",
+        " un",
+        " mínimo",
+        " de",
+        " ",
+        "6",
+        " créditos",
+        " E",
+        "CTS",
+        " y",
+        " un",
+        " máximo",
+        " de",
+        " ",
+        "3",
+        "0",
+        "."
+      ]
+    }
+  ]
+}
