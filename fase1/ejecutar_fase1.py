@@ -1,24 +1,4 @@
-"""
-Script completo de experimentación para la Fase 1 de la PECL:
-1. Descarga en streaming >= 300 artículos de Wikipedia en español (`wikimedia/wikipedia`,
-   configuración `20231101.es`) y los guarda en caché local para reproducibilidad rápida.
-2. Entrena desde cero el tokenizador Byte-Level BPE propio hasta 8.000 tokens y obtiene
-   exactamente los modelos para distintos tamaños de vocabulario (1.000, 2.000, 4.000,
-   6.000 y 8.000 tokens).
-3. Comprueba que `decode(encode(texto)) == texto` sin pérdida sobre casos extremos y
-   sobre el corpus completo de normativa UAH.
-4. Compara el tokenizador propio frente al del LLM de las fases siguientes
-   (`Qwen/Qwen3.8-27B` por defecto, o `openai/gpt-oss-120b` con `--modelo-hf`):
-   - Tokens totales y ratio medio de tokens por palabra sobre el corpus UAH.
-   - Cómo divide cada tokenizador términos del dominio, siglas, cifras y fechas.
-   - Gráfica del número de tokens frente al tamaño de vocabulario + extrapolación
-     mediante ley de potencia ajustada por mínimos cuadrados.
-5. Guarda las gráficas PNG y un informe en Markdown (`fase1/resultados/informe_fase1.md`)
-   listo para incorporar a la memoria.
-
-Ejecución desde la raíz del proyecto:
-    python -m fase1.ejecutar_fase1
-"""
+"""Entrenamiento del tokenizador BPE con Wikipedia en español y comparativa sobre el corpus UAH."""
 
 from __future__ import annotations
 
@@ -36,10 +16,6 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 
-# ==============================================================================
-# RUTAS Y PARÁMETROS POR DEFECTO
-# ==============================================================================
-
 RAIZ_PROYECTO = Path(__file__).resolve().parent.parent
 RUTA_CORPUS_COMPLETO = RAIZ_PROYECTO / "Corpus" / "corpus_completo.txt"
 DIR_RESULTADOS = Path(__file__).resolve().parent / "resultados"
@@ -50,10 +26,8 @@ RUTA_GRAFICA_EXTRAP = DIR_RESULTADOS / "extrapolacion_vocabulario.png"
 RUTA_INFORME_MD = DIR_RESULTADOS / "informe_fase1.md"
 RUTA_DATOS_JSON = DIR_RESULTADOS / "resultados_fase1.json"
 
-# Tamaños de vocabulario a evaluar (incluye 1.000, 4.000 y 8.000 + dos intermedios)
 TAMANOS_VOCABULARIO = [1000, 2000, 4000, 6000, 8000]
 
-# Ejemplos reales del corpus de Normativa de Máster UAH por categoría
 EJEMPLOS_DOMINIO_UAH: list[tuple[str, str]] = [
     ("Término del dominio", "preinscripción"),
     ("Término del dominio", "extracurriculares"),
@@ -73,12 +47,8 @@ EJEMPLOS_DOMINIO_UAH: list[tuple[str, str]] = [
 ]
 
 
-# ==============================================================================
-# CARGA DEL CORPUS UAH Y DE WIKIPEDIA EN ESPAÑOL
-# ==============================================================================
-
 def cargar_corpus_dominio_uah() -> str:
-    """Lee directamente el corpus limpio unido en `Corpus/corpus_completo.txt`."""
+    """Lee el corpus limpio unido desde `Corpus/corpus_completo.txt`."""
     if not RUTA_CORPUS_COMPLETO.exists():
         raise FileNotFoundError(
             f"No se encontró '{RUTA_CORPUS_COMPLETO}'. "
@@ -88,17 +58,14 @@ def cargar_corpus_dominio_uah() -> str:
 
 
 def obtener_articulos_wikipedia(num_articulos: int, forzar_descarga: bool = False) -> list[str]:
-    """
-    Descarga en streaming los primeros `num_articulos` (>= 300) de Wikipedia en español
-    (`wikimedia/wikipedia`, `20231101.es`) y los guarda en caché local.
-    """
+    """Descarga en streaming los primeros artículos de Wikipedia en español y los guarda en caché."""
     DIR_RESULTADOS.mkdir(parents=True, exist_ok=True)
 
     if CACHE_WIKI_JSON.exists() and not forzar_descarga:
         articulos = json.loads(CACHE_WIKI_JSON.read_text(encoding="utf-8"))
         if len(articulos) >= num_articulos:
             print(
-                f"Cargados {num_articulos} artículos de Wikipedia en español desde caché local "
+                f"Cargados {num_articulos} artículos de Wikipedia desde caché "
                 f"({CACHE_WIKI_JSON.name})."
             )
             return articulos[:num_articulos]
@@ -124,16 +91,12 @@ def obtener_articulos_wikipedia(num_articulos: int, forzar_descarga: bool = Fals
     CACHE_WIKI_JSON.write_text(
         json.dumps(articulos, ensure_ascii=False), encoding="utf-8"
     )
-    print(f"Guardados {len(articulos)} artículos en caché ({CACHE_WIKI_JSON}).")
+    print(f"Guardados {len(articulos)} artículos en {CACHE_WIKI_JSON}.")
     return articulos
 
 
-# ==============================================================================
-# VERIFICACIÓN DE CODIFICACIÓN / DECODIFICACIÓN EXACTA
-# ==============================================================================
-
 def verificar_round_trip(tok: ByteLevelBPETokenizer, corpus_uah: str) -> None:
-    """Verifica `decode(encode(texto)) == texto` para textos variados y todo el corpus."""
+    """Comprueba que `decode(encode(texto))` devuelve exactamente el texto original."""
     pruebas = [
         "",
         "Evaluación académica en la Universidad de Alcalá: ¡Matrícula de Honor!",
@@ -145,12 +108,8 @@ def verificar_round_trip(tok: ByteLevelBPETokenizer, corpus_uah: str) -> None:
         recuperado = tok.decode(tok.encode(texto))
         if recuperado != texto:
             raise AssertionError("Fallo en round-trip: decode(encode(texto)) != texto")
-    print("[OK] Verificación exacta superada: decode(encode(texto)) == texto en todos los casos.")
+    print("[OK] Verificación superada: decode(encode(texto)) == texto en todos los casos.")
 
-
-# ==============================================================================
-# EXTRAPOLACIÓN MATEMÁTICA DEL TAMAÑO DE VOCABULARIO
-# ==============================================================================
 
 def ajustar_y_extrapolar_vocabulario(
     tamanos: list[int],
@@ -158,10 +117,8 @@ def ajustar_y_extrapolar_vocabulario(
     tokens_objetivo_llm: int,
 ) -> dict[str, float]:
     """
-    Ajusta una curva de compresión tipo ley de potencia con asíntota:
-        T(V) = a * V^(-b) + c
-    mediante búsqueda fina en `b` y mínimos cuadrados lineales exactos en `(a, c)`.
-    Despeja qué tamaño de vocabulario `V*` necesita el BPE propio para igualar `tokens_objetivo_llm`.
+    Ajusta una curva T(V) = a * V^(-b) + c por mínimos cuadrados y estima qué tamaño
+    de vocabulario necesita el BPE propio para igualar el número de tokens del modelo.
     """
     v_arr = np.array(tamanos, dtype=float)
     t_arr = np.array(tokens_totales, dtype=float)
@@ -172,11 +129,9 @@ def ajustar_y_extrapolar_vocabulario(
 
     for b in np.linspace(0.05, 1.50, 800):
         x = v_arr ** (-b)
-        # Resolver [x, 1] * [a, c]^T = t_arr por mínimos cuadrados
         matriz = np.column_stack([x, np.ones_like(x)])
         (a, c), *_ = np.linalg.lstsq(matriz, t_arr, rcond=None)
 
-        # Restringir `c` a un rango físicamente válido [0, cota_superior_c]
         if c < 0.0:
             c = 0.0
             a = float(np.dot(x, t_arr) / np.dot(x, x))
@@ -196,11 +151,8 @@ def ajustar_y_extrapolar_vocabulario(
     assert mejor_params is not None, "No se pudo ajustar la curva de extrapolación."
     a_opt, b_opt, c_opt = mejor_params
 
-    # Calcular R^2 del ajuste
     ss_tot = float(np.sum((t_arr - np.mean(t_arr)) ** 2))
     r2 = 1.0 - (mejor_error / ss_tot) if ss_tot > 0 else 1.0
-
-    # Despejar V* tal que: a * (V*)^(-b) + c = tokens_objetivo_llm
     vocab_estimado = (a_opt / (tokens_objetivo_llm - c_opt)) ** (1.0 / b_opt)
 
     return {
@@ -211,10 +163,6 @@ def ajustar_y_extrapolar_vocabulario(
         "vocab_estimado": float(round(vocab_estimado)),
     }
 
-
-# ==============================================================================
-# GENERACIÓN DE GRÁFICAS E INFORME
-# ==============================================================================
 
 def generar_graficas(
     tamanos: list[int],
@@ -231,7 +179,6 @@ def generar_graficas(
             "Falta 'matplotlib'. Instálalo con: python -m pip install matplotlib"
         ) from exc
 
-    # 1) Gráfica principal requerida: Tamaño de vocabulario vs nº de tokens en el corpus UAH
     fig, ax = plt.subplots(figsize=(8.5, 5.2), dpi=160)
     ax.plot(
         tamanos,
@@ -267,7 +214,6 @@ def generar_graficas(
     fig.savefig(RUTA_GRAFICA_CURVA)
     plt.close(fig)
 
-    # 2) Gráfica con la tendencia extrapolada hasta alcanzar el número de tokens del LLM
     v_est = ajuste["vocab_estimado"]
     v_min_plot = min(tamanos[0], v_est * 0.85)
     v_max_plot = max(tamanos[-1] * 1.5, v_est * 1.25)
@@ -320,7 +266,7 @@ def generar_graficas(
 
 
 def tokenizar_legible_hf(tok_hf, texto: str) -> list[str]:
-    """Decodifica individualmente cada ID del tokenizador Hugging Face para verlo limpio."""
+    """Decodifica cada token ID por separado para evitar símbolos internos como Ġ."""
     ids = tok_hf.encode(texto, add_special_tokens=False)
     return [tok_hf.decode([tid]) for tid in ids]
 
@@ -395,12 +341,10 @@ def guardar_informe_markdown(
     lineas.extend(
         [
             "",
-            "## 5. Argumentos clave para la pregunta teórica de la memoria",
-            "*¿Por qué los LLM actuales usan vocabularios de cientos de miles de tokens si un vocabulario mucho menor dedicado al español logra un número de tokens parecido?*",
-            "",
-            "1. **Cobertura multilingüe y múltiples alfabetos:** Un LLM generalista (`Qwen3`, `gpt-oss`, etc.) no solo procesa español; reparte su presupuesto de tokens entre decenas de lenguas (inglés, español, chino CJK, japonés, árabe, ruso, hindi...). Sin un vocabulario grande (~150k–200k), los idiomas distintos del inglés sufren fragmentación excesiva, encareciendo la inferencia y reduciendo la ventana de contexto efectiva.",
-            "2. **Código fuente, matemáticas y formatos estructurados:** Gran parte del vocabulario moderno reserva tokens para palabras clave de programación, secuencias de espacios de indentación, operadores, JSON/HTML y notación LaTeX.",
-            "3. **Compromiso eficiencia de secuencia vs. matriz de embeddings:** Un vocabulario mayor acorta la longitud de secuencia $L$ (ahorrando cómputo cuadrático en atención y memoria KV-cache en generación), a cambio de aumentar el tamaño de las matrices `embed_tokens` y `lm_head`, coste que en modelos de decenas de miles de millones de parámetros (27B–120B) resulta marginal.",
+            "## 5. Notas sobre el tamaño de vocabulario en LLMs actuales",
+            "1. **Cobertura multilingüe y múltiples alfabetos:** Un LLM generalista reparte su vocabulario entre decenas de lenguas y sistemas de escritura (latino, CJK, árabe, cirílico...).",
+            "2. **Código fuente y formatos estructurados:** Buena parte del vocabulario se dedica a palabras clave de programación, indentación, operadores, JSON/HTML y LaTeX.",
+            "3. **Longitud de secuencia frente a matriz de embeddings:** Más vocabulario reduce la longitud de secuencia $L$ y el coste en atención/KV-cache, a cambio de ampliar las capas de entrada/salida, cuyo peso relativo en modelos grandes (27B–120B) es pequeño.",
             "",
         ]
     )
@@ -408,39 +352,34 @@ def guardar_informe_markdown(
     RUTA_INFORME_MD.write_text("\n".join(lineas), encoding="utf-8")
 
 
-# ==============================================================================
-# PUNTO DE ENTRADA PRINCIPAL
-# ==============================================================================
-
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Ejecuta el entrenamiento y los experimentos completos de la Fase 1."
+        description="Entrena el tokenizador BPE y ejecuta las comparativas de la Fase 1."
     )
     parser.add_argument(
         "--num-articulos",
         type=int,
         default=350,
-        help="Artículos de Wikipedia en español para entrenar BPE (mínimo 300; por defecto 350).",
+        help="Artículos de Wikipedia en español para entrenar BPE (por defecto 350).",
     )
     parser.add_argument(
         "--modelo-hf",
         type=str,
         default="Qwen/Qwen3.8-27B",
-        help="Modelo en Hugging Face para comparar tokenizador (ej. 'Qwen/Qwen3.8-27B' o 'openai/gpt-oss-120b').",
+        help="Modelo en Hugging Face con el que comparar el tokenizador.",
     )
     parser.add_argument(
         "--reentrenar",
         action="store_true",
-        help="Fuerza reentrenar el BPE aunque ya exista `fase1/resultados/bpe_es_8000.json`.",
+        help="Fuerza reentrenar el BPE aunque ya exista el modelo guardado.",
     )
     args = parser.parse_args()
 
     if args.num_articulos < 300:
-        raise ValueError("El enunciado exige al menos 300 artículos de Wikipedia en español.")
+        raise ValueError("Se necesitan al menos 300 artículos de Wikipedia en español.")
 
     DIR_RESULTADOS.mkdir(parents=True, exist_ok=True)
 
-    # 1. Cargar corpus del dominio UAH
     corpus_uah = cargar_corpus_dominio_uah()
     palabras_uah = len(corpus_uah.split())
     print(
@@ -448,10 +387,9 @@ def main() -> None:
         f"({len(corpus_uah):,} caracteres).\n"
     )
 
-    # 2. Entrenar (o cargar) el tokenizador BPE propio hasta el máximo tamaño (8.000)
     max_vocab = max(TAMANOS_VOCABULARIO)
     if RUTA_MODELO_BPE.exists() and not args.reentrenar:
-        print(f"Cargando tokenizador BPE ya entrenado desde {RUTA_MODELO_BPE}...")
+        print(f"Cargando tokenizador BPE desde {RUTA_MODELO_BPE}...")
         tok_maestro = ByteLevelBPETokenizer.cargar(RUTA_MODELO_BPE)
     else:
         articulos_wiki = obtener_articulos_wikipedia(args.num_articulos)
@@ -460,10 +398,8 @@ def main() -> None:
         tok_maestro.guardar(RUTA_MODELO_BPE)
         print(f"Tokenizador guardado en {RUTA_MODELO_BPE}.\n")
 
-    # 3. Verificar codificación y decodificación sin pérdida
     verificar_round_trip(tok_maestro, corpus_uah)
 
-    # 4. Evaluar todos los tamaños de vocabulario propios sobre el corpus UAH
     print("\nEvaluando tamaños de vocabulario BPE propio sobre el corpus UAH:")
     resultados_bpe: list[dict] = []
     tokenizadores_por_tamano: dict[int, ByteLevelBPETokenizer] = {}
@@ -486,7 +422,6 @@ def main() -> None:
             f"{ratio:.3f} tokens/palabra"
         )
 
-    # 5. Cargar el tokenizador del LLM de referencia desde Hugging Face
     try:
         from transformers import AutoTokenizer
     except ImportError as exc:
@@ -500,8 +435,8 @@ def main() -> None:
     except Exception as exc:
         if args.modelo_hf == "Qwen/Qwen3.8-27B":
             print(
-                f"  [Aviso] No se pudo descargar '{args.modelo_hf}' ({exc}). "
-                "Probando alternativa recomendada del enunciado: 'openai/gpt-oss-120b'..."
+                f"  [Aviso] No se pudo cargar '{args.modelo_hf}' ({exc}). "
+                "Probando con 'openai/gpt-oss-120b'..."
             )
             args.modelo_hf = "openai/gpt-oss-120b"
             tok_llm = AutoTokenizer.from_pretrained(args.modelo_hf)
@@ -517,18 +452,15 @@ def main() -> None:
         f"{tokens_llm:,} tokens totales | {ratio_llm:.3f} tokens/palabra"
     )
 
-    # 6. Extrapolación del tamaño de vocabulario necesario
     tamanos_lista = [r["vocab_size"] for r in resultados_bpe]
     conteos_lista = [r["tokens_totales"] for r in resultados_bpe]
     ajuste = ajustar_y_extrapolar_vocabulario(tamanos_lista, conteos_lista, tokens_llm)
     print(
-        f"\nExtrapolación completada (R² = {ajuste['r2']:.4f}):\n"
-        f"  El BPE propio en español necesitaría aproximadamente "
-        f"~{int(ajuste['vocab_estimado']):,} tokens de vocabulario para igualar los "
-        f"{tokens_llm:,} tokens de {args.modelo_hf}."
+        f"\nExtrapolación (R² = {ajuste['r2']:.4f}):\n"
+        f"  Vocabulario estimado en español: ~{int(ajuste['vocab_estimado']):,} tokens "
+        f"para igualar los {tokens_llm:,} tokens de {args.modelo_hf}."
     )
 
-    # 7. Comparar ejemplos concretos del dominio UAH
     tok_1k = tokenizadores_por_tamano[1000]
     tok_8k = tokenizadores_por_tamano[8000]
     comparativa_ejemplos: list[dict] = []
@@ -552,7 +484,6 @@ def main() -> None:
         print(f"    BPE 8.000 ({len(div_8k):2d}): {div_8k}")
         print(f"    LLM       ({len(div_llm):2d}): {div_llm}")
 
-    # 8. Generar gráficas PNG e informe Markdown/JSON
     generar_graficas(
         tamanos=tamanos_lista,
         tokens_bpe=conteos_lista,
@@ -591,12 +522,7 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    print("\n" + "=" * 80)
-    print("FASE 1 COMPLETADA CON ÉXITO")
-    print(f"  - Gráfica principal     : {RUTA_GRAFICA_CURVA}")
-    print(f"  - Gráfica extrapolación : {RUTA_GRAFICA_EXTRAP}")
-    print(f"  - Informe para memoria  : {RUTA_INFORME_MD}")
-    print("=" * 80)
+    print(f"\nResultados guardados en {DIR_RESULTADOS}")
 
 
 if __name__ == "__main__":

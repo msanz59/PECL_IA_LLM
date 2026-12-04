@@ -1,26 +1,4 @@
-"""
-Script para limpiar y validar el corpus de Normativa de Máster Universitario de la UAH.
-
-Qué hace este script:
-1. Lee todos los PDFs descargados en `corpus/Pdfs/` (o `corpus/raw_pdfs/`).
-2. Extrae el texto con PyMuPDF (fitz) y aplica limpieza específica para documentos UAH/BOUAH:
-   - Elimina cabeceras y pies del Boletín Oficial de la UAH (BOUAH), fechas de versión y paginación.
-   - Sustituye iconos/viñetas privadas de Word/Wingdings (, , , ) por guiones limpios `- `.
-   - Limpia líneas de puntos de índices (`....... 5`) y huecos de formularios (`______`, `......`).
-   - Descarta páginas que son únicamente portadas/formularios vacíos de anexo.
-   - Une palabras cortadas con guion y reconstruye los párrafos respetando Artículos y apartados.
-3. Genera:
-   - `corpus/textos/*.txt`        -> Documentos limpios individuales (para RAG en Fase 2).
-   - `corpus/corpus_completo.txt` -> Todo el corpus unido (muy cómodo para Fase 1: BPE).
-   - `corpus/fuentes_dominio.json` y `corpus/fuentes_dominio.md` -> Tabla lista para la entrega
-     (Condición 4 del enunciado) y verificación del mínimo de 25 páginas.
-
-Requisitos:
-    python -m pip install pymupdf
-
-Uso:
-    python preparar_corpus_uah.py
-"""
+"""Extracción, limpieza y generación de metadatos del corpus de normativa de Máster de la UAH."""
 
 from __future__ import annotations
 
@@ -33,7 +11,7 @@ from collections import Counter
 from pathlib import Path
 
 try:
-    import pymupdf as fitz  # PyMuPDF
+    import pymupdf as fitz
 except ImportError:
     fitz = None
 
@@ -42,19 +20,13 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 
-# ==============================================================================
-# 1. RUTAS Y CATÁLOGO DE LOS DOCUMENTOS DESCARGADOS
-# ==============================================================================
-
 BASE_DIR = Path(__file__).resolve().parent / "Corpus"
-# Detecta automáticamente `Corpus/Pdfs` (donde están tus 10 PDFs) o `Corpus/raw_pdfs`
 RAW_PDF_DIR = BASE_DIR / "Pdfs" if (BASE_DIR / "Pdfs").exists() else BASE_DIR / "raw_pdfs"
 CLEAN_TXT_DIR = BASE_DIR / "textos"
 METADATA_JSON = BASE_DIR / "fuentes_dominio.json"
 METADATA_MD = BASE_DIR / "fuentes_dominio.md"
 CORPUS_COMPLETO_TXT = BASE_DIR / "corpus_completo.txt"
 
-# ~1.800 caracteres (~280-300 palabras) equivale a 1 página estándar de texto
 CHARS_POR_PAGINA_EQUIV = 1800
 
 PORTAL_POSGRADO_UAH = (
@@ -64,7 +36,6 @@ PORTAL_SECR_GRAL_UAH = (
     "https://www.uah.es/es/conoce-la-uah/organizacion-y-gobierno/secretaria-general/normativa/estudiantes-y-docencia/"
 )
 
-# Títulos limpios y procedencia oficial para tus 10 archivos descargados
 CATALOGO_CONOCIDO: dict[str, tuple[str, str]] = {
     "BOUAH-29-julio-2022-normativa-de-practicas-externas.pdf": (
         "Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH",
@@ -109,16 +80,12 @@ CATALOGO_CONOCIDO: dict[str, tuple[str, str]] = {
 }
 
 
-# ==============================================================================
-# 2. REGLAS DE LIMPIEZA ESPECÍFICAS PARA PDFs DE LA UAH / BOUAH
-# ==============================================================================
-
 PATRON_SOLO_PAGINA = re.compile(
     r"^\s*(?:[-–—]?\s*\d{1,3}\s*[-–—]?|p[áa]gina\s+\d{1,3}(?:\s+de\s+\d{1,3})?|\d{1,3}\s*/\s*\d{1,3})\s*$",
     re.IGNORECASE,
 )
 
-# Cabeceras y pies típicos del BOUAH, Secretaría General y Comisión de Másteres
+# Cabeceras recurrentes del BOUAH, Secretaría General y Comisión de Másteres
 PATRON_CABECERA_UAH = re.compile(
     r"^(?:"
     r"Bolet[íi]n\s+Oficial\s+de\s+la\s+Universidad\s+de\s+Alcal[áa](?:\s+\d+)?|"
@@ -134,13 +101,9 @@ PATRON_CABECERA_UAH = re.compile(
     re.IGNORECASE,
 )
 
-# Iconos de viñetas de fuentes privadas (Wingdings / Symbol en PDFs exportados de Word)
+# Los iconos de viñetas en documentos exportados desde Word caen en el área privada Unicode
 PATRON_VINETAS_RARAS = re.compile(r"[\uf000-\uf0ff✓✔➢➣▪▫●◦]+")
-
-# Líneas de índice con muchos puntos seguidos de número de página (ej. "Familia numerosa....... 5")
 PATRON_LINEA_INDICE = re.compile(r"(?:\.{4,}|…{2,})\s*\d{1,3}\s*$")
-
-# Huecos de plantillas/formularios para rellenar ("_______", "..........")
 PATRON_HUECOS_FORMULARIO = re.compile(r"(?:_{5,}|\.{6,}|…{3,})")
 
 PATRON_ENCABEZADO_SECCION = re.compile(
@@ -186,10 +149,7 @@ def detectar_cabeceras_pies_repetidos(paginas_lineas: list[list[str]]) -> set[st
 
 
 def es_pagina_plantilla_vacia(texto_pagina: str) -> bool:
-    """
-    Detecta páginas que son meros ejemplos de portada o impresos vacíos para firmar
-    (como ANEXO 2 / ANEXO 3 del Reglamento TFM o el impreso vacío de Simultaneidad).
-    """
+    """Descarta anexos que son solo plantillas de portada o formularios sin rellenar."""
     norm = texto_pagina.upper()
     marcadores_plantilla = [
         "EJEMPLOS DE PORTADAS",
@@ -205,12 +165,9 @@ def es_pagina_plantilla_vacia(texto_pagina: str) -> bool:
 
 
 def limpiar_linea(linea: str) -> str:
-    # Reemplazar viñetas privadas de Word/Wingdings por "- "
     sin_vineta = PATRON_VINETAS_RARAS.sub("- ", linea)
     limpia = " ".join(sin_vineta.split()).strip()
-    # Colapsar "- - " si había varios símbolos seguidos
-    limpia = re.sub(r"^(?:-\s*){2,}", "- ", limpia)
-    return limpia
+    return re.sub(r"^(?:-\s*){2,}", "- ", limpia)
 
 
 def reconstruir_parrafos(lineas: list[str]) -> str:
@@ -260,13 +217,10 @@ def reconstruir_parrafos(lineas: list[str]) -> str:
 
 
 def extraer_y_limpiar_pdf(ruta_pdf: Path) -> tuple[str, int, int]:
-    """
-    Extrae el texto limpio de un PDF.
-    Devuelve: (texto_limpio, paginas_totales_pdf, paginas_utiles_procesadas)
-    """
+    """Devuelve el texto limpio del PDF junto con el total de páginas y las páginas útiles."""
     if fitz is None:
         raise RuntimeError(
-            "Falta PyMuPDF ('fitz'). Instálalo ejecutando: python -m pip install pymupdf"
+            "Falta PyMuPDF. Instálalo ejecutando: python -m pip install pymupdf"
         )
 
     doc = fitz.open(ruta_pdf)
@@ -295,7 +249,6 @@ def extraer_y_limpiar_pdf(ruta_pdf: Path) -> tuple[str, int, int]:
                 continue
             if PATRON_LINEA_INDICE.search(limpia):
                 continue
-            # Omitir líneas que son solo huecos de formulario para rellenar
             sin_huecos = PATRON_HUECOS_FORMULARIO.sub("", limpia).strip()
             if len(sin_huecos) < 4:
                 continue
@@ -307,10 +260,6 @@ def extraer_y_limpiar_pdf(ruta_pdf: Path) -> tuple[str, int, int]:
     texto_final = reconstruir_parrafos(lineas_filtradas)
     return texto_final, total_pags, len(paginas_crudas)
 
-
-# ==============================================================================
-# 3. GENERACIÓN DEL CORPUS Y TABLA DE FUENTES PARA LA ENTREGA
-# ==============================================================================
 
 def slugify(texto: str, max_len: int = 65) -> str:
     nfkd = unicodedata.normalize("NFKD", texto.lower())
@@ -360,11 +309,9 @@ def guardar_resumen_fuentes(registros: list[dict]) -> None:
         [
             "",
             f"- **Total documentos:** {len(registros)}",
-            f"- **Total páginas reales en PDF:** {total_pags_pdf} ({total_pags_utiles} páginas con contenido normativo útil tras descartar plantillas vacías)",
+            f"- **Total páginas reales en PDF:** {total_pags_pdf} ({total_pags_utiles} páginas útiles)",
             f"- **Total páginas de texto equivalentes (~1.800 caract./pág.):** {total_pags_equiv}",
             f"- **Total palabras:** {total_palabras:,}",
-            f"- **¿Cumple el mínimo de 25 páginas de la PECL?:** "
-            f"{'SÍ, ampliamente' if total_pags_equiv >= 25 else 'NO'}",
             "",
         ]
     )
@@ -373,7 +320,7 @@ def guardar_resumen_fuentes(registros: list[dict]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Extrae, limpia y valida los PDFs de Normativa UAH en corpus/Pdfs."
+        description="Extrae y limpia los PDFs de normativa de la UAH."
     )
     parser.add_argument(
         "--pdf-dir",
@@ -394,7 +341,6 @@ def main() -> None:
         return
 
     CLEAN_TXT_DIR.mkdir(parents=True, exist_ok=True)
-    # Limpiar posibles .txt antiguos antes de regenerar
     for txt_previo in CLEAN_TXT_DIR.glob("*.txt"):
         txt_previo.unlink()
 
@@ -422,7 +368,6 @@ def main() -> None:
             f"# FUENTE: {url_cat}\n\n"
         )
         ruta_txt.write_text(encabezado_doc + texto_limpio + "\n", encoding="utf-8")
-        # En corpus_completo.txt guardamos solo el texto normativo limpio sin cabeceras ni separadores
         textos_unidos.append(texto_limpio.strip())
 
         registros.append(
@@ -450,15 +395,10 @@ def main() -> None:
     total_equiv = round(sum(r["caracteres"] for r in registros) / CHARS_POR_PAGINA_EQUIV, 1)
     total_palabras = sum(r["palabras"] for r in registros)
 
-    print("\n" + "=" * 82)
     print(
-        f"CORPUS LISTO: {len(registros)} documentos | {total_pags_pdf} págs PDF | "
-        f"~{total_equiv} págs de texto equiv. | {total_palabras:,} palabras"
+        f"\nCorpus generado: {len(registros)} documentos | {total_pags_pdf} págs PDF | "
+        f"~{total_equiv} págs equiv. | {total_palabras:,} palabras"
     )
-    print(f"  - Textos limpios (Fase 2) : {CLEAN_TXT_DIR}")
-    print(f"  - Corpus unido (Fase 1)   : {CORPUS_COMPLETO_TXT}")
-    print(f"  - Fuentes para entrega    : {METADATA_MD}")
-    print("=" * 82)
 
 
 if __name__ == "__main__":
