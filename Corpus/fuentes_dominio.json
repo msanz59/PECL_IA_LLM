@@ -1,0 +1,123 @@
+{
+  "dominio": "Normativa académica de Estudios de Máster Universitario de la Universidad de Alcalá (UAH)",
+  "carpeta_pdfs": "corpus\\Pdfs",
+  "total_documentos": 10,
+  "total_paginas_pdf": 75,
+  "total_paginas_utiles": 72,
+  "total_paginas_texto_equivalentes": 101.8,
+  "total_palabras": 28456,
+  "total_caracteres": 183302,
+  "cumple_minimo_25_paginas": true,
+  "documentos": [
+    {
+      "titulo": "Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH",
+      "archivo_pdf": "BOUAH-29-julio-2022-normativa-de-practicas-externas.pdf",
+      "archivo_txt": "reglamento_de_practicas_academicas_externas_de_los_estudios_ofici.txt",
+      "url": "https://www.uah.es/es/conoce-la-uah/organizacion-y-gobierno/secretaria-general/normativa/estudiantes-y-docencia/",
+      "paginas_pdf": 11,
+      "paginas_utiles": 11,
+      "paginas_equivalentes": 18.3,
+      "palabras": 5005,
+      "caracteres": 32956
+    },
+    {
+      "titulo": "Ayudas, Exenciones, Reducciones y Bonificaciones en Estudios de Máster Universitario (UAH)",
+      "archivo_pdf": "EDUAH29.-2024_05_20_reducciones_exenciones_web.-MU.pdf",
+      "archivo_txt": "ayudas_exenciones_reducciones_y_bonificaciones_en_estudios_de_mas.txt",
+      "url": "https://escueladeposgrado.uah.es/es/masteres-universitarios/normativa-e-impresos/",
+      "paginas_pdf": 13,
+      "paginas_utiles": 13,
+      "paginas_equivalentes": 12.8,
+      "palabras": 3665,
+      "caracteres": 22952
+    },
+    {
+      "titulo": "Normativa de Concesión de Premio Extraordinario de Máster Universitario de la UAH",
+      "archivo_pdf": "Normativa-concesion-de-Premios-Extraordinarios-de-Master.pdf",
+      "archivo_txt": "normativa_de_concesion_de_premio_extraordinario_de_master_univers.txt",
+      "url": "https://escueladeposgrado.uah.es/es/masteres-universitarios/normativa-e-impresos/",
+      "paginas_pdf": 1,
+      "paginas_utiles": 1,
+      "paginas_equivalentes": 1.5,
+      "palabras": 420,
+      "caracteres": 2731
+    },
+    {
+      "titulo": "Directrices de Extinción de Másteres Universitarios de la UAH",
+      "archivo_pdf": "Normativa-de-Extincion-de-Masteres-Universitarios.pdf",
+      "archivo_txt": "directrices_de_extincion_de_masteres_universitarios_de_la_uah.txt",
+      "url": "https://escueladeposgrado.uah.es/es/masteres-universitarios/normativa-e-impresos/",
+      "paginas_pdf": 2,
+      "paginas_utiles": 2,
+      "paginas_equivalentes": 3.2,
+      "palabras": 914,
+      "caracteres": 5757
+    },
+    {
+      "titulo": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH",
+      "archivo_pdf": "Normativa-de-Matricula-y-Permanencia-de-Master-Universitario.pdf",
+      "archivo_txt": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+      "url": "https://escueladeposgrado.uah.es/es/masteres-universitarios/normativa-e-impresos/",
+      "paginas_pdf": 6,
+      "paginas_utiles": 6,
+      "paginas_equivalentes": 9.8,
+      "palabras": 2763,
+      "caracteres": 17573
+    },
+    {
+      "titulo": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)",
+      "archivo_pdf": "Normativa-Evaluacion-Aprendizajes.pdf",
+      "archivo_txt": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+      "url": "https://www.uah.es/es/conoce-la-uah/organizacion-y-gobierno/secretaria-general/normativa/estudiantes-y-docencia/",
+      "paginas_pdf": 13,
+      "paginas_utiles": 13,
+      "paginas_equivalentes": 22.4,
+      "palabras": 6212,
+      "caracteres": 40316
+    },
+    {
+      "titulo": "Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios",
+      "archivo_pdf": "normativa_reconocimiento_creditos_web20_21.pdf",
+      "archivo_txt": "normativa_sobre_el_sistema_de_reconocimiento_y_transferencia_de_c.txt",
+      "url": "https://escueladeposgrado.uah.es/es/masteres-universitarios/normativa-e-impresos/",
+      "paginas_pdf": 7,
+      "paginas_utiles": 7,
+      "paginas_equivalentes": 10.8,
+      "palabras": 2928,
+      "caracteres": 19474
+    },
+    {
+      "titulo": "Procedimiento de Simultaneidad de Estudios de Másteres Universitarios (UAH)",
+      "archivo_pdf": "Pto.-02.-2024_09_24.-procedimiento_simultaneidad_MU_APROBADO-CMU.pdf",
+      "archivo_txt": "procedimiento_de_simultaneidad_de_estudios_de_masteres_universita.txt",
+      "url": "https://escueladeposgrado.uah.es/es/masteres-universitarios/normativa-e-impresos/",
+      "paginas_pdf": 3,
+      "paginas_utiles": 2,
+      "paginas_equivalentes": 1.4,
+      "palabras": 396,
+      "caracteres": 2543
+    },
+    {
+      "titulo": "Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH)",
+      "archivo_pdf": "Pto.-05.-Procedimiento-general-Admision-Masteres-Universitarios-PROPUESTA-GENERAL.pdf",
+      "archivo_txt": "procedimiento_general_de_acceso_y_preinscripcion_en_estudios_de_m.txt",
+      "url": "https://escueladeposgrado.uah.es/es/masteres-universitarios/normativa-e-impresos/",
+      "paginas_pdf": 9,
+      "paginas_utiles": 9,
+      "paginas_equivalentes": 10.3,
+      "palabras": 2899,
+      "caracteres": 18545
+    },
+    {
+      "titulo": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH",
+      "archivo_pdf": "REGLAMENTO-DE-TRABAJO-DE-FIN-DE-MASTER-UNIVERSITARIO-DE-LA-UAH-CG.pdf",
+      "archivo_txt": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+      "url": "https://escueladeposgrado.uah.es/es/masteres-universitarios/normativa-e-impresos/",
+      "paginas_pdf": 10,
+      "paginas_utiles": 8,
+      "paginas_equivalentes": 11.4,
+      "palabras": 3254,
+      "caracteres": 20455
+    }
+  ]
+}
