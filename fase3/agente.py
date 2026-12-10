@@ -25,6 +25,7 @@ from fase2.rag import (
 NOMBRE_HERRAMIENTA_BUSQUEDA = "buscar_normativa_master_uah"
 CONFIG_CHUNKING_DEFAULT = "recursivo_1000_200"
 
+
 ESQUEMA_HERRAMIENTAS = [
     {
         "type": "function",
