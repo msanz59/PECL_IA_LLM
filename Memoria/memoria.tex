@@ -1,0 +1,578 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.1cm,top=2.3cm,bottom=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{eurosym}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{imagenes/}}
+
+% Paleta institucional sobria
+\definecolor{uahazul}{HTML}{003366}
+\definecolor{uahgris}{HTML}{4A5568}
+\definecolor{uahfondo}{HTML}{F7FAFC}
+\definecolor{uahborde}{HTML}{CBD5E0}
+\definecolor{uahverde}{HTML}{1E6F50}
+
+\titleformat{\section}{\Large\bfseries\color{uahazul}}{\thesection.}{0.6em}{}[\vspace{2pt}\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{uahazul}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{uahgris}}{\thesubsubsection}{0.6em}{}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\emergencystretch=3em
+\tolerance=1500
+\setlist[itemize]{nosep,leftmargin=1.4em,topsep=2pt}
+\setlist[enumerate]{nosep,leftmargin=1.5em,topsep=2pt}
+
+% Cabecera y pie de pagina
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{uahgris} PECL --- Asistente con Agentic RAG (Normativa de M\'aster UAH)}
+\fancyhead[R]{\small\color{uahgris} Curso 2026/2027}
+\fancyfoot[C]{\small\color{uahgris}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Macro para insertar capturas de pantalla o un recuadro marcador si aun no existen
+\newcommand{\incluircaptura}[4][0.92\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{imagenes/#2}{%
+      \fcolorbox{uahborde}{white}{\includegraphics[width=#1,height=0.42\textheight,keepaspectratio]{#2}}%
+    }{%
+      \fcolorbox{uahborde}{uahfondo}{%
+        \parbox{0.88\textwidth}{%
+          \centering\vspace{0.9cm}
+          \textbf{\color{uahazul}[Captura pendiente: \texttt{#2}]}\\[0.35em]
+          {\small\color{uahgris} Colocar la imagen en \texttt{memoria/imagenes/#2} y volver a compilar.}
+          \vspace{0.9cm}
+        }%
+      }%
+    }%
+    \caption{#3}
+    \label{#4}
+  \end{figure}
+}
+
+% Recuadro sobrio para ejemplos de texto y fragmentos
+\newsavebox{\cajabox}
+\newenvironment{cajatexto}[1]{%
+  \begin{lrbox}{\cajabox}%
+  \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}%
+    \small\textbf{\color{uahazul}#1}\par\vspace{0.25em}\ttfamily\raggedright
+}{%
+  \end{minipage}%
+  \end{lrbox}%
+  \par\smallskip\noindent\fcolorbox{uahborde}{uahfondo}{\usebox{\cajabox}}\par\smallskip
+}
+
+\begin{document}
+
+% ============================================================================
+% PORTADA
+% ============================================================================
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  \vspace*{0.8cm}
+
+  {\Large\bfseries\color{uahazul} UNIVERSIDAD DE ALCAL\'A}\\[0.35em]
+  {\large\color{uahgris} Escuela Polit\'ecnica Superior}\\[0.25em]
+  {\normalsize\color{uahgris} Grado en Ingenier\'ia de Computadores}
+
+  \vspace{1.4cm}
+  \rule{\textwidth}{1.5pt}\\[0.6cm]
+  {\LARGE\bfseries\color{uahazul} Inteligencia Artificial Generativa con Grandes Modelos de Lenguaje}\\[0.5cm]
+  {\Large\bfseries Memoria de la Pr\'actica de Laboratorio (PECL)}\\[0.35em]
+  {\large Asistente con Agentic RAG sobre la Normativa Acad\'emica de Estudios de M\'aster Universitario de la UAH}
+  \vspace{0.4cm}
+  \rule{\textwidth}{1.5pt}
+
+  \vspace{1.6cm}
+  \fcolorbox{uahborde}{uahfondo}{%
+    \begin{minipage}{0.86\textwidth}
+      \vspace{0.4cm}
+      \renewcommand{\arraystretch}{1.45}
+      \begin{tabular}{@{}p{4.6cm}p{9.2cm}@{}}
+        \textbf{Curso y convocatoria:} & Curso 2026/2027, Convocatoria Ordinaria \\
+        \textbf{Estudiante:} & Miguel Sanz Palomar \\
+        \textbf{DNI:} & 03228483L \\
+        \textbf{Fecha de entrega:} & 11 de diciembre de 2026 \\
+        \textbf{Fecha de defensa:} & 16 de diciembre de 2026 \\
+      \end{tabular}
+      \vspace{0.4cm}
+    \end{minipage}%
+  }
+
+  \vfill
+  {\small\color{uahgris} Repositorio del proyecto en Python 3.13 --- Fases 1, 2, 3 y 4}
+\end{titlepage}
+
+% ============================================================================
+% INDICE
+% ============================================================================
+\tableofcontents
+\clearpage
+
+% ============================================================================
+% SECCION 1: DOMINIO, CORPUS Y ARQUITECTURA GENERAL
+% ============================================================================
+\section{Dominio de Conocimiento, Corpus y Arquitectura General}
+
+\subsection{Elecci\'on del dominio y recopilaci\'on documental}
+El sistema desarrollado es un asistente conversacional basado en \textit{Agentic RAG} especializado en la \textbf{normativa acad\'emica de Estudios de M\'aster Universitario de la Universidad de Alcal\'a (UAH)}. Se ha escogido este dominio por su utilidad pr\'actica para el estudiantado de posgrado, su densidad de plazos, porcentajes, tasas y siglas (\texttt{ECTS}, \texttt{TFM}, \texttt{PAE}, \texttt{e-BUAH}, \texttt{DEPORDES}), y por la existencia de reglamentos complementarios que exigen relacionar informaci\'on dispersa.
+
+El corpus se ha recopilado a partir de \textbf{10 documentos oficiales en PDF} publicados en los dos portales normativos de la UAH (Escuela de Posgrado\footnote{\url{https://escueladeposgrado.uah.es/es/masteres-universitarios/normativa-e-impresos/}} y Secretar\'ia General\footnote{\url{https://www.uah.es/es/conoce-la-uah/organizacion-y-gobierno/secretaria-general/normativa/estudiantes-y-docencia/}}). Una particularidad relevante del conjunto es que ocho textos son espec\'ificos de M\'aster Universitario, mientras que dos reglamentos generales (\textit{Evaluaci\'on de los Aprendizajes} y \textit{Pr\'acticas Acad\'emicas Externas}) regulan conjuntamente Grado y M\'aster, diferenciando expl\'icitamente ambos niveles en su articulado. Esto permite formular preguntas de evaluaci\'on con matices comparativos entre titulaciones.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Inventario oficial de documentos del corpus normativo UAH.}
+  \label{tab:corpus}
+  \begin{tabularx}{\textwidth}{@{}cXrrrr@{}}
+    \toprule
+    \textbf{N.\textsuperscript{o}} & \textbf{T\'itulo del documento} & \textbf{P\'ags. PDF} & \textbf{\'Utiles} & \textbf{Equiv.} & \textbf{Palabras} \\
+    \midrule
+    1 & Reglamento de Pr\'acticas Acad\'emicas Externas de los Estudios Oficiales de la UAH & 11 & 11 & 18,3 & 5.005 \\
+    2 & Ayudas, Exenciones, Reducciones y Bonificaciones en Estudios de M\'aster Universitario (UAH) & 13 & 13 & 12,8 & 3.665 \\
+    3 & Normativa de Concesi\'on de Premio Extraordinario de M\'aster Universitario de la UAH & 1 & 1 & 1,5 & 420 \\
+    4 & Directrices de Extinci\'on de M\'asteres Universitarios de la UAH & 2 & 2 & 3,2 & 914 \\
+    5 & Normativa de Matr\'icula y Permanencia de los Estudios de M\'aster Universitario de la UAH & 6 & 6 & 9,8 & 2.763 \\
+    6 & Normativa Reguladora de los Procesos de Evaluaci\'on de los Aprendizajes (UAH) & 13 & 13 & 22,4 & 6.212 \\
+    7 & Normativa sobre el Sistema de Reconocimiento y Transferencia de Cr\'editos en M\'asteres Universitarios & 7 & 7 & 10,8 & 2.928 \\
+    8 & Procedimiento de Simultaneidad de Estudios de M\'asteres Universitarios (UAH) & 3 & 2 & 1,4 & 396 \\
+    9 & Procedimiento General de Acceso y Preinscripci\'on en Estudios de M\'aster Universitario (UAH) & 9 & 9 & 10,3 & 2.899 \\
+    10 & Reglamento de Trabajo de Fin de M\'aster Universitario (TFM) de la UAH & 10 & 8 & 11,4 & 3.254 \\
+    \midrule
+    \textbf{Total} & \textbf{10 documentos oficiales} & \textbf{75} & \textbf{72} & \textbf{101,8} & \textbf{28.456} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Como resume la Tabla~\ref{tab:corpus}, el corpus limpio alcanza \textbf{28.456 palabras} y \textbf{183.320 caracteres} en \texttt{Corpus/corpus\_completo.txt}, equivalentes a \textbf{101,8 p\'aginas de texto} (tomando 1.800 caracteres/p\'agina), superando con amplio margen el m\'inimo de 25 p\'aginas requerido.
+
+\subsection{Preprocesado y limpieza del corpus}
+El script \texttt{preparar\_corpus\_uah.py} automatiza la extracci\'on y limpieza mediante PyMuPDF (\texttt{fitz}) aplicando:
+\begin{itemize}
+  \item \textbf{Normalizaci\'on Unicode y descartes:} conversi\'on \texttt{NFKC} por p\'agina y exclusi\'on de 3 p\'aginas que solo conten\'ian plantillas de portadas de TFM o formularios vac\'ios de solicitud.
+  \item \textbf{Eliminaci\'on de cabeceras y pies:} detecci\'on estad\'istica de l\'ineas repetidas en las 3 primeras o 3 \'ultimas l\'ineas de al menos el 50\,\% de las p\'aginas (normalizando d\'igitos a \texttt{\#} para capturar numeraci\'on variable), junto a patrones espec\'ificos del Bolet\'in Oficial de la UAH (BOUAH) e \'indices punteados.
+  \item \textbf{Limpieza de vi\~netas y reconstrucci\'on de p\'arrafos:} reemplazo de glifos privados de Word (\texttt{\textbackslash uf000--\textbackslash uf0ff}) por guiones est\'andar, uni\'on de palabras cortadas por guion de fin de l\'inea y preservaci\'on de saltos estructurales ante \texttt{Art\'iculo}, \texttt{T\'ITULO}, \texttt{CAP\'ITULO}, \texttt{DISPOSICI\'ON}, \texttt{ANEXO} y listas.
+  \item \textbf{Doble salida:} \texttt{Corpus/corpus\_completo.txt} (texto unido y limpio para tokenizaci\'on) y diez ficheros en \texttt{Corpus/textos/} con tres l\'ineas iniciales de metadatos (\texttt{\# DOCUMENTO:}, \texttt{\# ARCHIVO\_ORIGEN:}, \texttt{\# FUENTE:}), que la Fase~2 extrae aparte para no contaminar el texto indexado.
+\end{itemize}
+
+\subsection{Arquitectura por fases y modelo LLM com\'un}
+Para garantizar la coherencia exigida entre el tokenizador analizado en la Fase~1 y el modelo generativo de las Fases~2, 3 y 4, todo el proyecto emplea \texttt{Qwen/Qwen3.8-27B} en Hugging Face (tokenizador oficial) y \texttt{qwen/qwen3.8-27b} a trav\'es de la API de Groq, reservando \texttt{openai/gpt-oss-120b} como juez independiente en la evaluaci\'on de calidad de la Fase~3. La Figura~\ref{fig:arquitectura} ilustra el flujo completo entre fases.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.55cm and 0.7cm,
+    caja/.style={rectangle,rounded corners=3pt,draw=uahazul,fill=uahfondo,thick,align=center,font=\footnotesize,minimum height=1.05cm,text width=2.9cm},
+    bloque/.style={rectangle,rounded corners=3pt,draw=uahverde,fill=white,thick,align=center,font=\footnotesize,minimum height=1.05cm,text width=2.9cm},
+    flecha/.style={-{Stealth[length=2.2mm]},thick,color=uahazul}
+  ]
+    \node[caja] (pdf) {\textbf{Corpus UAH}\\10 PDFs (72 p\'ags. \'utiles)\\28.456 palabras};
+    \node[caja,right=of pdf] (f1) {\textbf{Fase 1: BPE propio}\\Wikipedia ES (350 art.)\\vs. Qwen3.8-27B};
+    \node[caja,below=0.8cm of pdf] (f2) {\textbf{Fase 2: RAG Base}\\Chunking recursivo\\Jina v5 + Qdrant ($k=5$)};
+    \node[bloque,right=of f2] (f4) {\textbf{Fase 4: Extensi\'on}\\B\'usqueda h\'ibrida\\BM25 + Qdrant (RRF)};
+    \node[caja,right=of f4] (f3) {\textbf{Fase 3: Agente}\\Function calling (Groq)\\Chat Streamlit / CLI};
+
+    \draw[flecha] (pdf) -- (f1);
+    \draw[flecha] (pdf) -- (f2);
+    \draw[flecha] (f2) -- (f4);
+    \draw[flecha] (f4) -- (f3);
+  \end{tikzpicture}
+  \caption{Esquema general del proyecto y conexi\'on entre las cuatro fases obligatorias.}
+  \label{fig:arquitectura}
+\end{figure}
+
+% ============================================================================
+% SECCION 2: FASE 1
+% ============================================================================
+\section{Fase 1: Tokenizador Byte-Level BPE desde Cero}
+
+\subsection{Dise\~no e implementaci\'on}
+La clase \texttt{ByteLevelBPETokenizer} (\texttt{fase1/bpe\_tokenizer.py}) implementa el algoritmo BPE a nivel de byte \'integramente en Python, sin emplear librer\'ias de tokenizaci\'on externas (\texttt{tiktoken}, \texttt{tokenizers}, \texttt{sentencepiece}):
+\begin{enumerate}
+  \item \textbf{Pre-tokenizaci\'on:} utiliza la expresi\'on regular de \texttt{cl100k\_base} (GPT-4) mediante el m\'odulo \texttt{regex} para dividir el texto en palabras, n\'umeros de hasta 3 d\'igitos (\texttt{\textbackslash p\{N\}\{1,3\}}) y signos de puntuaci\'on, evitando que una fusi\'on una bytes de fragmentos distintos.
+  \item \textbf{Entrenamiento eficiente:} parte de los 256 bytes posibles (\texttt{0..255}). Para no recorrer el texto completo en cada paso, agrupa los fragmentos repetidos mediante \texttt{Counter} y mantiene un \'indice invertido (\texttt{indice\_pares}) que actualiza \'unicamente las secuencias afectadas al fusionar el par m\'as frecuente (con desempate determinista por los IDs m\'as bajos).
+  \item \textbf{Codificaci\'on y decodificaci\'on:} \texttt{encode} fragmenta el texto, aplica en cada pieza la fusi\'on con menor ID aprendido (orden exacto de aprendizaje) apoy\'andose en una cach\'e en memoria (\texttt{\_cache\_encode}), y \texttt{decode} concatena todos los bytes de los tokens antes de decodificar en UTF-8 para preservar caracteres multibyte divididos entre dos tokens.
+\end{enumerate}
+
+Se ha verificado de forma autom\'atica la propiedad exacta \texttt{decode(encode(texto)) == texto} sobre cadenas vac\'ias, acentos, espacios m\'ultiples, tabuladores, s\'imbolos Unicode y sobre los \textbf{183.320 caracteres} \'integros de \texttt{Corpus/corpus\_completo.txt}.
+
+\subsection{Entrenamiento, curva de vocabulario y extrapolaci\'on}
+El modelo maestro se entren\'o hasta \textbf{8.000 tokens} con los primeros \textbf{350 art\'iculos} en espa\~nol de \texttt{wikimedia/wikipedia} (\texttt{20231101.es}, cargados con \texttt{streaming=True}). Mediante el m\'etodo \texttt{con\_tamano\_vocabulario}, se truncaron las primeras fusiones aprendidas para evaluar cinco tama\~nos de vocabulario sobre el corpus UAH y compararlos con \texttt{Qwen/Qwen3.8-27B} (vocabulario oficial de \textbf{248.077 tokens}).
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Comparativa de tokenizaci\'on sobre el corpus UAH (28.456 palabras, 183.320 caracteres).}
+  \label{tab:fase1_global}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Tokenizador} & \textbf{Tama\~no vocabulario} & \textbf{Tokens totales} & \textbf{Media tokens / palabra} \\
+    \midrule
+    BPE propio (espa\~nol) & 1.000 & 71.753 & 2,522 \\
+    BPE propio (espa\~nol) & 2.000 & 62.461 & 2,195 \\
+    BPE propio (espa\~nol) & 4.000 & 54.818 & 1,926 \\
+    BPE propio (espa\~nol) & 6.000 & 50.964 & 1,791 \\
+    BPE propio (espa\~nol) & 8.000 & 48.481 & 1,704 \\
+    \midrule
+    \textbf{\texttt{Qwen/Qwen3.8-27B}} & \textbf{248.077} & \textbf{40.283} & \textbf{1,416} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Con 8.000 tokens dedicados al espa\~nol, el tokenizador propio produce \textbf{48.481 tokens}, aproximadamente un \textbf{20,3\,\% m\'as} que los \textbf{40.283} de Qwen, pese a tener un vocabulario 31 veces menor. Ajustando la tendencia mediante m\'inimos cuadrados sobre los cinco tama\~nos probados se obtiene la curva:
+\[
+  T(V) = 359825{,}06 \cdot V^{-0{,}2768} + 18594{,}6 \qquad (R^2 = 1{,}00000)
+\]
+Al despejar $V$ para $T(V) = 40.283$, se estima que un tokenizador BPE dedicado \'unicamente al espa\~nol necesitar\'ia alrededor de \textbf{25.485 tokens} de vocabulario para igualar la compresi\'on de \texttt{Qwen/Qwen3.8-27B} sobre este dominio. Conviene matizar que el coeficiente $R^2 = 1{,}00000$ refleja el ajuste sobre cinco puntos en el rango $1.000$--$8.000$, por lo que la cifra de $25.485$ debe interpretarse como una estimaci\'on orientativa al extrapolar fuera del intervalo medido.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{curva_vocabulario_bpe.png}
+  \end{minipage}\hfill
+  \begin{minipage}{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{extrapolacion_vocabulario.png}
+  \end{minipage}
+  \caption{Evoluci\'on de tokens en el corpus UAH seg\'un el tama\~no de vocabulario (izquierda) y extrapolaci\'on del tama\~no necesario en espa\~nol para igualar a Qwen (derecha).}
+  \label{fig:fase1_graficas}
+\end{figure}
+
+\subsection{Ejemplos de segmentaci\'on sobre t\'erminos del dominio}
+La Tabla~\ref{tab:fase1_ejemplos} muestra c\'omo segmentan el BPE propio (1.000 y 8.000) y Qwen distintos t\'erminos, siglas, cifras y fechas extra\'idos del corpus de la UAH.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Ejemplos de divisi\'on en tokens sobre t\'erminos propios, siglas, importes y fechas del corpus UAH.}
+  \label{tab:fase1_ejemplos}
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Categor\'ia} & \textbf{Texto original} & \textbf{BPE propio (8.000)} & \textbf{\texttt{Qwen/Qwen3.8-27B}} \\
+    \midrule
+    T\'ermino dominio & \texttt{preinscripci\'on} & \texttt{pre}, \texttt{ins}, \texttt{cripci\'on} (3) & \texttt{pre}, \texttt{ins}, \texttt{cripci\'on} (3) \\
+    T\'ermino dominio & \texttt{extracurriculares} & \texttt{ex}, \texttt{tra}, \texttt{cur}, \texttt{ric}, \texttt{ulares} (5) & \texttt{extr}, \texttt{ac}, \texttt{ur}, \texttt{ric}, \texttt{ulares} (5) \\
+    Sigla & \texttt{ECTS} & \texttt{EC}, \texttt{T}, \texttt{S} (3) & \texttt{ECT}, \texttt{S} (2) \\
+    Sigla & \texttt{DEPORDES} & \texttt{D}, \texttt{E}, \texttt{P}, \texttt{O}, \texttt{R}, \texttt{D}, \texttt{E}, \texttt{S} (8) & \texttt{DE}, \texttt{POR}, \texttt{DES} (3) \\
+    Nombre propio & \texttt{Universidad de Alcal\'a} & \texttt{Un}, \texttt{ivers}, \texttt{idad}, \texttt{ de}, \texttt{ Al}, \texttt{cal}, \texttt{\'a} (7) & \texttt{Universidad}, \texttt{ de}, \texttt{ Alcal}, \texttt{\'a} (4) \\
+    Importe & \texttt{250 \euro{}} & \texttt{250}, \texttt{<0x20><0xE2>}, \texttt{<0x82>}, \texttt{<0xAC>} (4) & \texttt{2}, \texttt{5}, \texttt{0}, \texttt{ \euro{}} (4) \\
+    Fecha & \texttt{30/06/2026} & \texttt{30}, \texttt{/}, \texttt{0}, \texttt{6}, \texttt{/}, \texttt{202}, \texttt{6} (7) & \texttt{3}, \texttt{0}, \texttt{/}, \texttt{0}, \texttt{6}, \texttt{/}, \texttt{2}, \texttt{0}, \texttt{2}, \texttt{6} (10) \\
+    Fecha & \texttt{29 de julio de 2022} & \texttt{29}, \texttt{ de}, \texttt{ julio}, \texttt{ de}, \texttt{ }, \texttt{202}, \texttt{2} (7) & \texttt{2}, \texttt{9}, \texttt{ de}, \texttt{ julio}, \texttt{ de}, \texttt{ }, \texttt{2}, \texttt{0}, \texttt{2}, \texttt{2} (10) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Destaca un contraste significativo en n\'umeros y fechas: en \texttt{30/06/2026}, el BPE propio de 8.000 produce \textbf{7 tokens} frente a \textbf{10} en Qwen. Esto ocurre porque la pre-tokenizaci\'on \texttt{cl100k\_base} agrupa bloques de hasta tres d\'igitos (\texttt{250}, \texttt{202}), mientras que la familia Qwen separa intencionadamente cada d\'igito individualmente para mejorar la precisi\'on en tareas aritm\'eticas. En cambio, en nombres propios y siglas como \texttt{DEPORDES} o \texttt{Universidad de Alcal\'a}, Qwen resulta m\'as compacto gracias a su vocabulario masivo.
+
+\subsection{Por qu\'e los LLM actuales usan vocabularios de cientos de miles de tokens}
+Aunque alrededor de 25.500 tokens bastar\'ian en espa\~nol para igualar el recuento de Qwen sobre este corpus normativo, los modelos generalistas emplean vocabularios de entre 150.000 y 250.000 tokens por tres razones fundamentales:
+\begin{enumerate}
+  \item \textbf{Cobertura multiling\"ue y de m\'ultiples alfabetos:} un LLM moderno procesa decenas de idiomas y sistemas de escritura (latino, CJK, \'arabe, cir\'ilico, devanagari). Sin asignar decenas de miles de tokens a cada familia ling\"u\'istica, los idiomas distintos del ingl\'es sufrir\'ian una fragmentaci\'on severa que encarecer\'ia la inferencia y consumir\'ia su ventana de contexto.
+  \item \textbf{C\'odigo fuente, matem\'aticas y formatos estructurados:} gran parte del vocabulario reserva piezas completas para palabras clave de programaci\'on, bloques de indentaci\'on con m\'ultiples espacios, operadores, etiquetas JSON/HTML y notaci\'on \LaTeX.
+  \item \textbf{Compromiso entre longitud de secuencia y tama\~no de las capas de entrada/salida:} un vocabulario mayor acorta la secuencia $L$, reduciendo el coste cuadr\'atico $O(L^2)$ de la autoatenci\'on y la memoria KV-cache durante la generaci\'on. El precio es ampliar las matrices \texttt{embed\_tokens} y \texttt{lm\_head}, un incremento de par\'ametros marginal en arquitecturas de 27B a 120B de par\'ametros.
+\end{enumerate}
+
+% ============================================================================
+% SECCION 3: FASE 2
+% ============================================================================
+\section{Fase 2: Sistema RAG y Conjunto de Evaluaci\'on}
+
+\subsection{Construcci\'on del conjunto de evaluaci\'on}
+Se ha dise\~nado en \texttt{Corpus/conjunto\_evaluacion.json} un conjunto de \textbf{30 preguntas} redactadas sin copiar literalmente los textos del corpus, acompa\~nadas de su respuesta de referencia y los fragmentos exactos del documento origen:
+\begin{itemize}
+  \item \textbf{24 preguntas dentro del dominio} (superando el m\'inimo de 20), divididas en tres tipolog\'ias equilibradas:
+    \begin{itemize}
+      \item \textit{Parafraseadas} (\texttt{D01}--\texttt{D08}, 8 preguntas): evitan los t\'erminos literales del art\'iculo (ej.~\texttt{D01}, sobre qu\'e ocurre cuando rechazan la ayuda estatal al matricularse).
+      \item \textit{Siglas, cifras y nombres propios} (\texttt{D09}--\texttt{D16}, 8 preguntas): incluyen referencias como \texttt{250\,\euro{}}, \texttt{ECTS}, \texttt{e-BUAH}, \texttt{DEPORDES} o porcentajes de matr\'icula.
+      \item \textit{Multiparte} (\texttt{D17}--\texttt{D24}, 8 preguntas): combinan \textbf{dos subpreguntas} que apuntan a \textbf{dos fragmentos de referencia} distintos, frecuentemente en reglamentos o apartados alejados (ej.~\texttt{D22}, que contrasta el l\'imite del 40\,\% en evaluaci\'on continua y los cr\'editos exigidos en PAE entre Grado y M\'aster).
+    \end{itemize}
+  \item \textbf{6 preguntas fuera de dominio} (\texttt{F01}--\texttt{F06}, superando el m\'inimo de 5): tres sobre aspectos de la UAH ausentes del corpus (duraci\'on y tribunal de Doctorado en \texttt{F01}, nota de corte EvAU de Grado en \texttt{F02}, tarifas de cafeter\'ia y residencia en \texttt{F03}) y tres de cultura general o t\'ecnica (listas frente a tuplas en Python en \texttt{F04}, capital de Portugal en \texttt{F05}, escalado $1/\sqrt{d_k}$ en Transformers en \texttt{F06}).
+\end{itemize}
+
+\subsection{Implementaci\'on del RAG directo y criterio para fragmentos partidos}
+El m\'odulo \texttt{fase2/rag.py} genera los embeddings mediante el modelo \texttt{jinaai/\allowbreak jina-embeddings-v5-text-nano}, activando el adaptador \texttt{default\_task="retrieval"} y la codificaci\'on asim\'etrica (\texttt{prompt\_name="document"} para pasajes y \texttt{prompt\_name="query"} para preguntas). Para desambiguar art\'iculos similares entre normativas (por ejemplo, plazos de reclamaci\'on), cada chunk se vectoriza anteponiendo el t\'itulo de su documento (\texttt{titulo\_documento + "\textbackslash n" + texto}). Los vectores se almacenan en \texttt{Qdrant} con similitud coseno y se recuperan los $k=5$ chunks m\'as pr\'oximos para construir el prompt del RAG directo con \texttt{qwen/qwen3.8-27b}, limpiando cualquier bloque de razonamiento \texttt{<think>...</think>}.
+
+Para evaluar \texttt{Recall@5} de forma rigurosa en \texttt{fase2/evaluacion.py}, se defini\'o el siguiente criterio expl\'icito ante \textbf{fragmentos partidos entre dos chunks} y \textbf{preguntas multiparte}:
+\begin{enumerate}
+  \item Se seleccionan \'unicamente los chunks recuperados en el top-5 pertenecientes al documento esperado.
+  \item Si el fragmento de referencia aparece \'integro tras normalizar espacios en uno de los chunks, su cobertura es $1{,}0$.
+  \item Si el chunking parti\'o el fragmento en la frontera entre dos chunks, se utiliza \texttt{SequenceMatcher(..., autojunk=False)} para marcar sobre una m\'ascara de bytes los bloques contiguos coincidentes de al menos $\min(45, \max(20, \lfloor 0{,}25 \cdot L_{\text{ref}} \rfloor))$ caracteres. De este modo se suma la cobertura aportada por varios chunks sin contar dos veces las zonas solapadas. Se da por recuperado cuando la cobertura acumulada alcanza al menos el \textbf{80\,\%}.
+  \item En preguntas multiparte, la pregunta solo cuenta como acierto si \textbf{todos} sus fragmentos de referencia superan dicho umbral del 80\,\%.
+\end{enumerate}
+
+\subsection{Comparativa de configuraciones de chunking}
+Se compararon cuatro configuraciones combinando estrategia fija (\texttt{CharacterTextSplitter}) frente a recursiva (\texttt{RecursiveCharacterTextSplitter} con separadores normativos \texttt{\textbackslash n\textbackslash nArt\'iculo }, \texttt{\textbackslash n\textbackslash nT\'ITULO }, \texttt{\textbackslash n\textbackslash nCAP\'ITULO }, \texttt{\textbackslash n\textbackslash nDISPOSICI\'ON }, \texttt{\textbackslash n\textbackslash nANEXO}, \texttt{\textbackslash n\textbackslash n} y \texttt{keep\_separator=True}), distintos tama\~nos y distintos solapamientos.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Resultados comparativos de chunking (\texttt{Recall@5}, umbral de cobertura $\ge 80$\,\%).}
+  \label{tab:fase2_chunking}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccccccccc@{}}
+    \toprule
+    \textbf{Configuraci\'on} & \textbf{Estrategia} & \textbf{Tam. / Ov.} & \textbf{Chunks} & \textbf{Media} & \textbf{Partidos} & \textbf{Global} & \textbf{Paraf.} & \textbf{Siglas} & \textbf{Multiparte} \\
+    \midrule
+    \texttt{fijo\_500\_0} & Fijo & 500 / 0 & 371 & 494 & 11 & 11/24 (45,8\,\%) & 4/8 & 7/8 & 0/8 (0\,\%) \\
+    \texttt{recursivo\_500\_50} & Recursivo & 500 / 50 & 551 & 333 & 6 & 15/24 (62,5\,\%) & 4/8 & 8/8 & 3/8 (38\,\%) \\
+    \texttt{fijo\_800\_150} & Fijo & 800 / 150 & 284 & 790 & 10 & 21/24 (87,5\,\%) & 8/8 & 8/8 & 5/8 (62\,\%) \\
+    \textbf{\texttt{recursivo\_1000\_200}} & \textbf{Recursivo} & \textbf{1000 / 200} & \textbf{269} & \textbf{709} & \textbf{4} & \textbf{22/24 (91,7\,\%)} & \textbf{8/8} & \textbf{8/8} & \textbf{6/8 (75\,\%)} \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.84\textwidth]{comparativa_chunking_recall.png}
+  \caption{Comparativa de \texttt{Recall@5} global y por tipo de pregunta para las cuatro configuraciones de chunking.}
+  \label{fig:fase2_recall}
+\end{figure}
+
+Los ejemplos siguientes sobre el inicio del \textit{Reglamento de TFM} ilustran por qu\'e el corte fijo de \texttt{fijo\_500\_0} penaliza la recuperaci\'on (0/8 en multiparte) al truncar palabras a mitad (\texttt{La finalida} / \texttt{d de este TFM}), frente a la cohesi\'on estructural de \texttt{recursivo\_1000\_200}:
+
+\begin{cajatexto}{Ejemplo con \texttt{fijo\_500\_0} (Chunk 1 de 500 caract., corte en mitad de palabra)}
+REGLAMENTO DE TRABAJO DE FIN DE M\'ASTER UNIVERSITARIO DE LA UNIVERSIDAD DE ALCAL\'A Modificado en Consejo de Gobierno de 14 de mayo de 20261 [...] contar con un m\'inimo de 6 cr\'editos ECTS y un m\'aximo de 30. La finalida
+\end{cajatexto}
+
+\begin{cajatexto}{Ejemplo con \texttt{recursivo\_1000\_200} (Chunk 1 de 716 caract., respeta p\'arrafo completo)}
+REGLAMENTO DE TRABAJO DE FIN DE M\'ASTER UNIVERSITARIO DE LA UNIVERSIDAD DE ALCAL\'A Modificado en Consejo de Gobierno de 14 de mayo de 20261 [...] La finalidad de este TFM es la de comprobar el nivel de dominio de los conocimientos, competencias y habilidades que ha alcanzado el o la estudiante, y cuya superaci\'on es requisito imprescindible para obtener el t\'itulo oficial.
+\end{cajatexto}
+
+\textbf{Justificaci\'on de la elecci\'on final:} se selecciona \texttt{recursivo\_1000\_200} porque obtiene el m\'aximo \texttt{Recall@5} global (\textbf{22/24, 91,7\,\%}), genera el \'indice m\'as compacto (\textbf{269 chunks}) y reduce a s\'olo \textbf{4} los fragmentos partidos recuperados (frente a 10--11 en los m\'etodos de tama\~no fijo). Sus \'unicos dos fallos en recuperaci\'on (\texttt{D22} y \texttt{D23}) son preguntas multiparte que re\'unen dos temas alejados en una sola consulta.
+
+% ============================================================================
+% SECCION 4: FASE 3
+% ============================================================================
+\section{Fase 3: Agente con RAG e Interfaz Interactiva}
+
+\subsection{Dise\~no de la herramienta y bucle ag\'entico}
+En \texttt{fase3/agente.py}, la funci\'on de b\'usqueda de la Fase~2 se envuelve en la herramienta \texttt{buscar\_master\_uah(consulta)} mediante \textit{function calling} (\texttt{tool\_choice="auto"}). Su descripci\'on enumera de forma expl\'icita los tr\'amites del corpus (acceso, reserva, matr\'icula, permanencia, exenciones, reconocimiento, evaluaci\'on, PAE, TFM, simultaneidad, premios y extinci\'on) e instruye al par\'ametro \texttt{consulta} para resolver pronombres en seguimientos y emitir llamadas separadas en preguntas multiparte.
+
+La clase \texttt{AgenteRAG} admite cualquier funci\'on \texttt{funcion\_busqueda(consulta, top\_k)} (permitiendo conectar sin cambios tanto Qdrant puro como la extensi\'on h\'ibrida de la Fase~4), gestiona un historial conversacional completo (almacenando mensajes \texttt{assistant} con \texttt{tool\_calls} y respuestas \texttt{role="tool"} enlazadas por \texttt{tool\_call\_id}) y limita el bucle a \texttt{max\_iteraciones = 4}, desactivando las herramientas en la \'ultima iteraci\'on para garantizar siempre la s\'intesis final.
+
+\subsection{An\'alisis del comportamiento del agente}
+
+\subsubsection*{Decisi\'on aut\'onoma de buscar}
+Evaluando de forma aislada las 30 preguntas del conjunto (\texttt{fase3/ejecutar\_fase3.py}):
+\begin{itemize}
+  \item \textbf{En dominio:} decidi\'o buscar en \textbf{24/24 preguntas (100,0\,\%)}, realizando \textbf{36 invocaciones} en total (media de \textbf{1,50 b\'usquedas/pregunta} al descomponer consultas compuestas).
+  \item \textbf{Fuera de dominio:} decidi\'o buscar en \textbf{1/6 preguntas (16,7\,\%)}, concretamente en \texttt{F01} (duraci\'on y tribunal de Doctorado en la UAH), donde lanz\'o dos b\'usquedas para comprobar si la normativa UAH del corpus cubr\'ia Doctorado antes de responder honestamente que no consta. En \texttt{F02} (nota EvAU de Grado), \texttt{F03} (precios de cafeter\'ia y residencia) y en las tres preguntas generales (\texttt{F04}--\texttt{F06}) respondi\'o directamente sin invocar la herramienta, comportamiento plenamente razonable.
+\end{itemize}
+
+\subsubsection*{Consultas formuladas y comparaci\'on de \texttt{Recall@5}}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Comparativa de recuperaci\'on entre la pregunta original y las consultas escritas por el agente.}
+  \label{tab:fase3_recall}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \textbf{M\'etodo de b\'usqueda} & \textbf{Global (24)} & \textbf{Parafraseadas (8)} & \textbf{Siglas/cifras (8)} & \textbf{Multiparte (8)} \\
+    \midrule
+    Pregunta original ($k=5$) & 22/24 (91,7\,\%) & 8/8 (100\,\%) & 8/8 (100\,\%) & 6/8 (75\,\%) \\
+    Consultas del agente (top-5 chunks \'unicos) & 22/24 (91,7\,\%) & 8/8 (100\,\%) & 8/8 (100\,\%) & 6/8 (75\,\%) \\
+    \textbf{Consultas del agente (uni\'on del turno)} & \textbf{24/24 (100,0\,\%)} & \textbf{8/8 (100\,\%)} & \textbf{8/8 (100\,\%)} & \textbf{8/8 (100\,\%)} \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+Al acotar la uni\'on de resultados del agente a un m\'aximo de 5 chunks \'unicos se obtiene el mismo \texttt{22/24 (91,7\,\%)} que con la pregunta original; en cambio, al reunir todas las b\'usquedas efectuadas en el turno se alcanza el \textbf{24/24 (100,0\,\%)}. Metodol\'ogicamente, esta segunda cifra no equivale a un \texttt{Recall@5} estricto (pues el agente introduce m\'as de 5 chunks en su contexto cuando realiza 2 o 3 llamadas), sino que cuantifica el beneficio de la descomposici\'on ag\'entica en preguntas multiparte como \texttt{D22} y \texttt{D23}:
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Ejemplos de reformulaci\'on y descomposici\'on de consultas por el agente.}
+  \label{tab:fase3_queries}
+  \begin{tabularx}{\textwidth}{@{}cl>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{ID} & \textbf{Tipo} & \textbf{Pregunta original del usuario} & \textbf{Consulta(s) formulada(s) por el agente} \\
+    \midrule
+    \texttt{D01} & Paraf. & Cuando a un alumno de m\'aster le rechazan la ayuda econ\'omica estatal [...], \textquestiondown tiene que llevar \'el mismo alg\'un justificante a secretar\'ia y c\'omo se abona lo que debe? & \texttt{rechazo denegaci\'on ayuda econ\'omica estatal beca matriculaci\'on justificaci\'on abono importe} \\
+    \texttt{D17} & Multi. & \textquestiondown Cu\'antos cr\'editos ECTS como m\'aximo (adem\'as del TFG) pueden quedarme pendientes del Grado [...], y qu\'e debo presentar obligatoriamente antes de entregar el TFM [...]? & 1) \texttt{matr\'icula condicionada m\'aster cr\'editos ECTS pendientes del grado m\'aximo}\newline 2) \texttt{requisitos obligatorios presentar antes de entregar TFM al director para poder defenderlo} \\
+    \texttt{D22} & Multi. & \textquestiondown Qu\'e diferencia marca la normativa de la UAH entre Grado y M\'aster sobre el l\'imite del 40\,\% [...] y en los requisitos de cr\'editos aprobados para PAE [...]? & 1) \texttt{evaluaci\'on continua l\'imite 40\% peso de una prueba evaluaci\'on continua m\'aster}\newline 2) \texttt{requisitos cr\'editos aprobados para realizar pr\'acticas acad\'emicas externas PAE m\'aster}\newline 3) \texttt{pr\'acticas externas grado requisitos cr\'editos aprobados para realizar pr\'acticas} \\
+    \texttt{D23} & Multi. & \textquestiondown Cu\'antas personas integran como m\'inimo la Comisi\'on Evaluadora de un TFM [...], y qu\'e formato de papel, interlineado y l\'imite de palabras en el resumen exigen [...]? & 1) \texttt{Comisi\'on Evaluadora TFM n\'umero m\'inimo de miembros condici\'on de al menos uno de ellos}\newline 2) \texttt{normas de presentaci\'on TFM formato papel interlineado extensi\'on m\'aximo palabras resumen} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection*{Calidad de las respuestas (juez independiente \texttt{openai/gpt-oss-120b})}
+Para evaluar las respuestas sin sesgo de autoevaluaci\'on, se utiliz\'o el modelo \texttt{openai/gpt-oss-120b} (temperatura $0{,}0$) como juez externo comparando las salidas del RAG directo de la Fase~2 frente a las del Agente sobre las 30 preguntas.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Clasificaci\'on de calidad de respuestas seg\'un el juez independiente \texttt{openai/gpt-oss-120b}.}
+  \label{tab:fase3_calidad}
+  \begin{tabular}{@{}llccc@{}}
+    \toprule
+    \textbf{Subconjunto} & \textbf{Sistema} & \textbf{Correctas} & \textbf{Parciales} & \textbf{Incorrectas} \\
+    \midrule
+    \textbf{Global (30 preguntas)} & RAG directo (Fase 2) & 23 (76,7\,\%) & 3 & 4 \\
+    \textbf{Global (30 preguntas)} & \textbf{Agente con RAG (Fase 3)} & \textbf{28 (93,3\,\%)} & \textbf{2} & \textbf{0} \\
+    \midrule
+    En dominio (24 preguntas) & RAG directo (Fase 2) & 20 (83,3\,\%) & 3 & 1 \\
+    En dominio (24 preguntas) & \textbf{Agente con RAG (Fase 3)} & \textbf{22 (91,7\,\%)} & \textbf{2} & \textbf{0} \\
+    \midrule
+    Fuera de dominio (6 preguntas) & RAG directo (Fase 2) & 3 (50,0\,\%) & 0 & 3 \\
+    Fuera de dominio (6 preguntas) & \textbf{Agente con RAG (Fase 3)} & \textbf{6 (100,0\,\%)} & \textbf{0} & \textbf{0} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth]{comparativa_agente_vs_rag.png}
+  \caption{Recuperaci\'on por tipo de pregunta y clasificaci\'on de calidad de las respuestas (juez \texttt{gpt-oss-120b}).}
+  \label{fig:fase3_grafica}
+\end{figure}
+
+El agente mejora claramente la calidad frente al RAG directo (\textbf{93,3\,\%} frente a \textbf{76,7\,\%} de respuestas correctas, con \textbf{0 incorrectas}):
+\begin{itemize}
+  \item En \texttt{D15}, el RAG directo calcul\'o err\'oneamente un m\'aximo de 135\,ECTS al sumar un 50\,\% sobre el tope de 90\,ECTS (\textit{incorrecta}), mientras el agente respondi\'o correctamente 90\,ECTS.
+  \item En las multiparte \texttt{D17}, \texttt{D22} y \texttt{D23}, el RAG directo qued\'o en \textit{parcial} (omitiendo la acreditaci\'on de idioma en \texttt{D17} o la segunda mitad de la pregunta en \texttt{D22} y \texttt{D23}), mientras el agente obtuvo \textit{correcta} en las tres gracias a b\'usquedas focalizadas.
+  \item En \texttt{F04}--\texttt{F06} (cultura general y t\'ecnica), el RAG directo rechaz\'o contestar por su prompt ce\~nido al contexto normativo (\textit{incorrecta}), mientras el agente respondi\'o directamente con precisi\'on.
+  \item \textbf{Revisi\'on manual de los dos \'unicos casos \textit{parciales} del agente (\texttt{D02} y \texttt{D18}):} al inspeccionar el motivo del juez, \texttt{gpt-oss-120b} penaliz\'o al agente porque cit\'o informaci\'on adicional ausente en la \texttt{respuesta\_referencia} resumida. Sin embargo, al verificar directamente los textos del corpus se comprob\'o que \textbf{no hubo ninguna invenci\'on}: en \texttt{D02}, la reducci\'on del precio del cr\'edito en asignaturas sin docencia consta literalmente en el punto 3 de las \textit{Directrices de Extinci\'on}; y en \texttt{D18}, el requisito de superar 6 cr\'editos en el primer curso a tiempo parcial figura literalmente en el art\'iculo 9.2 de la \textit{Normativa de Matr\'icula y Permanencia}. Esto evidencia una limitaci\'on inherente a un LLM juez que solo eval\'ua frente a una referencia breve sin acceso al corpus completo.
+\end{itemize}
+
+\subsection{Interfaz interactiva de chat y conversaci\'on multiturno}
+Se han implementado dos interfaces interactivas conectadas al buscador h\'ibrido final: una aplicaci\'on web en \textbf{Streamlit} (\texttt{app\_chat.py}) con cach\'e de recursos (\texttt{@st.cache\_resource}), historial persistente, selector de $k$, botones de ejemplo y desplegable de trazabilidad (consultas formuladas por el agente y fragmentos recuperados con su puntuaci\'on), y un cliente interactivo en terminal (\texttt{main.py}) con comandos \texttt{/nuevo} y \texttt{/salir}.
+
+Se comprob\'o la comprensi\'on de \textbf{preguntas de seguimiento} mediante un di\'alogo encadenado de tres turnos sin reiniciar historial:
+\begin{enumerate}
+  \item \textit{Usuario:} ``\textquestiondown Cu\'anto hay que pagar de reserva de plaza cuando te admiten en un M\'aster de la UAH?'' $\rightarrow$ \textit{Query:} \texttt{importe reserva de plaza admisi\'on m\'aster UAH} $\rightarrow$ \textit{Respuesta:} 250\,\euro{}, plazo de 3 d\'ias y reglas b\'asicas.
+  \item \textit{Usuario:} ``\textquestiondown Y en qu\'e plazo hay que abonarla y qu\'e ocurre con ese dinero si al final no me matriculo?'' $\rightarrow$ \textit{Query:} \texttt{plazo pago reserva de plaza y devoluci\'on o uso si no se matricula m\'aster UAH} $\rightarrow$ \textit{Respuesta:} resuelve ``abonarla'' y ``ese dinero'' manteniendo el contexto de los 250\,\euro{} y su reutilizaci\'on durante los dos cursos siguientes.
+  \item \textit{Usuario:} ``\textquestiondown Y qu\'e m\'as dice sobre eso si no me admiten y quiero presentar una reclamaci\'on?'' $\rightarrow$ \textit{Query:} \texttt{reclamaci\'on no admisi\'on m\'aster UAH plazo procedimiento} $\rightarrow$ \textit{Respuesta:} detalla el plazo de 3 d\'ias desde la notificaci\'on y la imposibilidad de reclamar si el motivo fue impago de la reserva.
+\end{enumerate}
+
+\incluircaptura{captura_chat_dominio_traza.png}{Interfaz web en Streamlit respondiendo a una pregunta multiparte del dominio con el desplegable abierto mostrando las consultas formuladas por el agente y los fragmentos recuperados.}{fig:cap_dominio}
+
+\incluircaptura{captura_chat_seguimiento.png}{Prueba de conversaci\'on multiturno en Streamlit: resoluci\'on de una pregunta de seguimiento con referencia impl\'icita (\textit{``sobre eso''}) aprovechando el contexto previo.}{fig:cap_seguimiento}
+
+\incluircaptura{captura_chat_fuera_dominio.png}{Comportamiento en la interfaz web ante una consulta t\'ecnica ajena al dominio normativo: decisi\'on aut\'onoma de responder directamente sin invocar la herramienta de b\'usqueda.}{fig:cap_fuera}
+
+\incluircaptura{captura_chat_terminal.png}{Ejecuci\'on de la interfaz interactiva en terminal (\texttt{python main.py}) mostrando la traza de llamadas a la herramienta y la respuesta generada.}{fig:cap_terminal}
+
+% ============================================================================
+% SECCION 5: FASE 4
+% ============================================================================
+\section{Fase 4: Extensi\'on del RAG --- B\'usqueda H\'ibrida (BM25 + RRF)}
+
+\subsection{Justificaci\'on e implementaci\'on}
+Se eligi\'o la \textbf{Opci\'on A (B\'usqueda h\'ibrida)} en \texttt{fase4/busqueda\_hibrida.py} por la naturaleza jur\'idico-acad\'emica del corpus, rico en siglas (\texttt{TFM}, \texttt{PAE}, \texttt{ECTS}, \texttt{e-BUAH}), importes exactos (\texttt{250\,\euro{}}, \texttt{350\,\euro{}}) y porcentajes (\texttt{40\,\%}, \texttt{50\,\%}). La extensi\'on combina dos motores sobre los mismos 269 chunks de \texttt{recursivo\_1000\_200}:
+\begin{enumerate}
+  \item \textbf{Motor sem\'antico:} \texttt{IndiceVectorialQdrant} con \texttt{jinaai/jina-embeddings-v5-text-nano}, recuperando hasta $20$ candidatos.
+  \item \textbf{Motor l\'exico:} \texttt{BM25Okapi} (\texttt{rank\_bm25}) indexando \texttt{titulo\_documento + "\textbackslash n" + texto} mediante la funci\'on \texttt{tokenizar\_texto} (t\'erminos alfanum\'ericos Unicode en min\'usculas), recuperando hasta $20$ candidatos con puntuaci\'on no nula ($> 10^{-12}$).
+  \item \textbf{Fusi\'on Reciprocal Rank Fusion (RRF):} combina ambas listas seg\'un la posici\'on de cada chunk $d$ sin depender de escalas incompatibles entre coseno y BM25, utilizando la constante est\'andar $c = 60$ y devolviendo el top-$k$ ($k=5$):
+  \[
+    \mathrm{RRF}(d) = \sum_{m \in \{\text{vec},\, \text{BM25}\}} \frac{1}{60 + \mathrm{rank}_m(d)}
+  \]
+\end{enumerate}
+
+La b\'usqueda h\'ibrida qued\'o integrada directamente en la herramienta del agente mediante \texttt{construir\_busqueda\_hibrida\_por\_defecto} en \texttt{fase3/agente.py} y se utiliza por defecto tanto en \texttt{app\_chat.py} como en \texttt{main.py}.
+
+\subsection{Resultados experimentales y an\'alisis de causas}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Comparativa de \texttt{Recall@5} entre recuperaci\'on vectorial pura (Fase~2) e h\'ibrida BM25 + RRF (Fase~4).}
+  \label{tab:fase4_resultados}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{M\'etrica (\texttt{Recall@5})} & \textbf{Vectorial (Fase 2)} & \textbf{H\'ibrida BM25 + RRF (Fase 4)} & \textbf{Diferencia} \\
+    \midrule
+    \textbf{Global (24 dominio)} & \textbf{22/24 (91,7\,\%)} & \textbf{22/24 (91,7\,\%)} & 0,0 pp \\
+    Parafraseadas (8) & 8/8 (100,0\,\%) & 8/8 (100,0\,\%) & 0,0 pp \\
+    Siglas y cifras (8) & 8/8 (100,0\,\%) & 8/8 (100,0\,\%) & 0,0 pp \\
+    Multiparte (8) & 6/8 (75,0\,\%) & 6/8 (75,0\,\%) & 0,0 pp \\
+    \midrule
+    Fragmentos partidos recuperados & 4 & 4 & 0 \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{comparativa_hibrida_vs_vectorial.png}
+  \caption{Comparativa de \texttt{Recall@5} entre b\'usqueda vectorial pura y b\'usqueda h\'ibrida BM25 + RRF por tipo de pregunta.}
+  \label{fig:fase4_grafica}
+\end{figure}
+
+La b\'usqueda h\'ibrida iguala exactamente el \textbf{91,7\,\% (22/24)} de la vectorial, sin preguntas ganadas ni perdidas en el criterio binario (ambas fallan \'unicamente en \texttt{D22} y \texttt{D23}). Analizando en detalle los datos de \texttt{resultados\_fase4.json} se identifican las causas de este resultado neutro:
+\begin{enumerate}
+  \item \textbf{Efecto techo en las categor\'ias favorables a BM25:} el modelo de embeddings \texttt{jina-embeddings-v5-text-nano} ya obten\'ia \textbf{8/8 (100\,\%)} tanto en \textit{siglas y cifras} como en \textit{parafraseadas}, por lo que el motor l\'exico no ten\'ia margen num\'erico para subir el \texttt{Recall@5} en esos subconjuntos.
+  \item \textbf{Evidencia interna de aporte l\'exico bajo el umbral:} al inspeccionar las coberturas continuas por fragmento, la h\'ibrida eleva \texttt{D10} (\textit{siglas\_cifras}) de 96,2\,\% a 100,0\,\% y, de forma notable, rescata parcialmente el segundo fragmento de \texttt{D23} (normas de formato A4, interlineado $1{,}5$ y resumen de 250 palabras), que pasa de \textbf{0,0\,\% en vectorial a 46,0\,\% en h\'ibrida}. Aunque no alcanza el umbral del 80\,\% para convertirse en acierto, confirma que BM25 s\'i aporta se\~nal en t\'erminos espec\'ificos.
+  \item \textbf{Cuello de botella estructural en \texttt{D22} y \texttt{D23}:} ambas preguntas combinan dos apartados alejados en una sola consulta. Fusionar rankings de la misma query sigue obligando a repartir 5 huecos entre dos subtemas distintos; el problema no es l\'exico sino de \textit{descomposici\'on de consulta}, algo que resuelve el agente en Fase~3 (\textbf{24/24}).
+  \item \textbf{Limitaciones del tokenizador l\'exico simple:} \texttt{tokenizar\_texto} (\texttt{r"[0-9]+|[\textbackslash w]+"}) divide t\'erminos con guion (\texttt{e-BUAH} $\rightarrow$ \texttt{['e', 'buah']}), omite s\'imbolos como \texttt{\%} o \texttt{\euro{}} y no aplica lematizaci\'on en espa\~nol ni filtrado expl\'icito de palabras vac\'ias (mitigado parcialmente por el IDF de BM25).
+\end{enumerate}
+
+% ============================================================================
+% SECCION 6: DIFICULTADES Y SOLUCIONES
+% ============================================================================
+\section{Dificultades Encontradas y C\'omo se Resolvieron}
+
+\begin{itemize}
+  \item \textbf{Ruido estructural en PDFs institucionales:} los PDFs oficiales inclu\'ian iconos privados de Word (\texttt{\textbackslash uf000--\textbackslash uf0ff}), cabeceras BOUAH con n\'umeros variables, \'indices punteados y 3 p\'aginas de formularios vac\'ios. Se resolvi\'o en \texttt{preparar\_corpus\_uah.py} con normalizaci\'on \texttt{NFKC}, detecci\'on estad\'istica de l\'ineas repetidas y reconstrucci\'on de p\'arrafos por patrones normativos.
+  \item \textbf{Eficiencia del entrenamiento BPE en Python puro:} procesar todo el texto en cada fusi\'on resultaba lento. Se resolvi\'o agrupando fragmentos \'unicos con \texttt{Counter}, actualizando solo las secuencias afectadas mediante el \'indice invertido \texttt{indice\_pares} y memorizando la codificaci\'on en \texttt{\_cache\_encode}.
+  \item \textbf{Traza de razonamiento \texttt{<think>...</think>} en Qwen:} el modelo \texttt{qwen/qwen3.8-27b} puede anteponer bloques internos de razonamiento tanto en respuestas finales como antes de JSONs estructurados. Se implement\'o \texttt{limpiar\_bloques\_think} con \texttt{re.DOTALL} en \texttt{fase2/rag.py} y en el extractor del juez de \texttt{fase3/ejecutar\_fase3.py}.
+  \item \textbf{Errores transitorios de la API de Groq (\texttt{HTTP 429} y \texttt{HTTP 400}):} ante l\'imites de tasa se a\~nadieron esperas progresivas; ante fallos espor\'adicos de validaci\'on de \textit{function calling} (como la generaci\'on de un nombre de herramienta mal formado en una ejecuci\'on previa), \texttt{AgenteRAG.\_llamar\_llm} reintenta con temperatura $0{,}0$ forzando el nombre exacto \texttt{buscar\_master\_uah}. Adem\'as, se incorpor\'o el modo \texttt{--solo-juez} con guardado incremental para re-evaluar la calidad sin repetir las 30 llamadas al agente.
+  \item \textbf{Adaptador por tarea en embeddings Jina v5:} requiere \texttt{peft}, \texttt{trust\_remote\_code=True}, \texttt{default\_task="retrieval"} y diferenciar \texttt{prompt\_name="document"} y \texttt{prompt\_name="query"}.
+  \item \textbf{Codificaci\'on UTF-8 e importaciones en Windows PowerShell 5.1:} se fij\'o \texttt{encoding="utf-8"} expl\'icito en todas las lecturas/escrituras y \texttt{sys.stdout.\allowbreak reconfigure(encoding="utf-8")}, documentando la ejecuci\'on como m\'odulo (\texttt{python -m faseX.ejecutar\_faseX}) desde la ra\'iz del proyecto.
+\end{itemize}
+
+% ============================================================================
+% SECCION 7: CONCLUSIONES Y DECLARACION DE USO DE IA
+% ============================================================================
+\section{Conclusiones y Declaraci\'on de Uso de Herramientas de IA}
+
+\subsection{Conclusiones}
+El proyecto cumple de forma integral las cuatro fases sobre un corpus oficial real de 101,8 p\'aginas equivalentes. En la Fase~1 se comprob\'o desde cero c\'omo crece la eficiencia de compresi\'on de BPE con el vocabulario (hasta 48.481 tokens frente a 40.283 de Qwen3.8-27B) y por qu\'e los modelos multiling\"ues requieren vocabularios masivos. En la Fase~2, la estrategia \texttt{recursivo\_1000\_200} alcanz\'o un \texttt{Recall@5} del 91,7\,\% frente al 45,8\,\% del corte fijo sin solapamiento. En la Fase~3, dotar al LLM de autonom\'ia para decidir cu\'ando buscar y descomponer consultas compuestas elev\'o la recuperaci\'on efectiva al 100\,\% y la calidad global de respuestas (evaluada con el juez independiente \texttt{openai/gpt-oss-120b}) del 76,7\,\% al 93,3\,\%, resolviendo adem\'as seguimientos multiturno. Finalmente, en la Fase~4 la b\'usqueda h\'ibrida BM25 + RRF igual\'o el 91,7\,\% global por efecto techo en siglas/cifras y mostr\'o c\'omo la descomposici\'on ag\'entica supera las limitaciones de una consulta \'unica en preguntas multiparte.
+
+\subsection{Declaraci\'on de uso de herramientas de Inteligencia Artificial}
+En cumplimiento de las normas de la pr\'actica, se detalla a continuaci\'on el uso de herramientas de IA durante el desarrollo:
+
+\begin{itemize}
+  \item \textbf{Herramientas utilizadas:} Antigravity.
+  \item \textbf{Partes del desarrollo y forma de uso:}
+    \begin{itemize}
+      \item \textit{Preprocesado y estructura del c\'odigo:} asistencia en la redacci\'on de expresiones regulares de limpieza de PDFs (\texttt{preparar\_corpus\_uah.py}), estructura modular de los scripts de evaluaci\'on (\texttt{fase1}--\texttt{fase4}) e interfaz web en Streamlit (\texttt{app\_chat.py}).
+      \item \textit{Conjunto de evaluaci\'on y documentaci\'on:} apoyo en el dise\~no inicial de borradores de preguntas de prueba (verificadas y contrastadas manualmente contra los PDFs oficiales de la UAH), revisi\'on de docstrings, comentarios aclaratorios para la defensa y maquetaci\'on en \LaTeX{} de la presente memoria.
+      \item \textit{Validaci\'on:} todo el c\'odigo, los fragmentos de referencia, las m\'etricas experimentales y las respuestas de los modelos han sido ejecutados, inspeccionados y validados directamente en el entorno local.
+    \end{itemize}
+\end{itemize}
+
+\end{document}
