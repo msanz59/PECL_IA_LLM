@@ -92,6 +92,7 @@ SYSTEM_PROMPT_AGENTE = (
 
 @dataclass
 class RegistroBusquedaTool:
+    """Traza de una invocación individual a la herramienta de búsqueda dentro de un turno."""
     iteracion: int
     consulta: str
     chunks: list[dict]
@@ -99,6 +100,7 @@ class RegistroBusquedaTool:
 
 @dataclass
 class ResultadoTurnoAgente:
+    """Resumen completo de un turno del agente: respuesta, uso de herramientas y consumo de tokens."""
     pregunta_usuario: str
     respuesta: str
     uso_herramienta: bool
@@ -111,6 +113,7 @@ class ResultadoTurnoAgente:
 
 
 def obtener_configuracion_por_nombre(nombre: str = CONFIG_CHUNKING_DEFAULT) -> ConfiguracionChunking:
+    """Busca por nombre una de las configuraciones de chunking definidas en la Fase 2."""
     for cfg in CONFIGURACIONES_CHUNKING:
         if cfg.nombre == nombre:
             return cfg
@@ -181,6 +184,8 @@ class AgenteRAG:
         api_key: str | None = None,
         cliente_llm=None,
     ) -> None:
+        """Inicializa el agente inyectando cualquier motor de búsqueda `(consulta, top_k)` y el historial."""
+        # Aceptar un callable desacopla el agente del índice concreto (vectorial o híbrido)
         self.funcion_busqueda = funcion_busqueda
         self.modelo_llm = modelo_llm
         self.top_k = top_k
@@ -192,9 +197,11 @@ class AgenteRAG:
         ]
 
     def reiniciar_conversacion(self) -> None:
+        """Limpia los turnos previos dejando únicamente el mensaje de sistema inicial."""
         self.historial = [{"role": "system", "content": SYSTEM_PROMPT_AGENTE}]
 
     def _llamar_llm(self, mensajes: list[dict], permitir_tools: bool = True):
+        """Envía el historial a Groq con `tool_choice='auto'` y reintenta fallos transitorios de API o tool calling."""
         kwargs: dict = {
             "model": self.modelo_llm,
             "messages": mensajes,
@@ -210,6 +217,7 @@ class AgenteRAG:
             except BadRequestError as exc:
                 texto_err = str(exc).lower()
                 es_tool_invalida = "tool call validation failed" in texto_err
+                # Si el modelo genera un nombre o esquema de herramienta inválido, se fuerza temperatura 0 y la tool declarada
                 if permitir_tools and es_tool_invalida and intento < 2:
                     kwargs["temperature"] = 0.0
                     kwargs["tool_choice"] = {
@@ -252,6 +260,7 @@ class AgenteRAG:
 
         for paso in range(1, self.max_iteraciones + 1):
             iteraciones_usadas = paso
+            # En la última iteración permitida se desactivan las tools para obligar al modelo a redactar respuesta
             usar_tools = paso < self.max_iteraciones
             completion = self._llamar_llm(self.historial, permitir_tools=usar_tools)
 
@@ -269,6 +278,7 @@ class AgenteRAG:
                 )
                 break
 
+            # Se guarda la llamada `tool_calls` del asistente para respetar el protocolo de OpenAI/Groq
             llamadas_serializadas = [
                 {
                     "id": tc.id,
@@ -312,6 +322,7 @@ class AgenteRAG:
                         ensure_ascii=False,
                     )
 
+                # Cada respuesta `role="tool"` se enlaza mediante `tool_call_id` con la petición correspondiente
                 self.historial.append(
                     {
                         "role": "tool",

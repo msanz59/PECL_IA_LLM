@@ -38,6 +38,7 @@ class ModeloEmbeddings:
     """Envoltorio sobre SentenceTransformer adaptado al modelo de retrieval de Jina."""
 
     def __init__(self, nombre_modelo: str = MODELO_EMBEDDINGS_DEFAULT) -> None:
+        """Carga el modelo de embeddings en modo retrieval y calcula su dimensión de salida."""
         try:
             from sentence_transformers import SentenceTransformer
         except ImportError as exc:
@@ -47,6 +48,7 @@ class ModeloEmbeddings:
 
         self.nombre_modelo = nombre_modelo
         kwargs_extra: dict = {"trust_remote_code": True}
+        # Jina v5 usa adaptadores por tarea; se fuerza "retrieval" para indexación y búsqueda
         if "jina-embeddings-v5" in nombre_modelo and not nombre_modelo.endswith("-retrieval"):
             kwargs_extra["model_kwargs"] = {"default_task": "retrieval"}
 
@@ -60,6 +62,7 @@ class ModeloEmbeddings:
         batch_size: int = 16,
         mostrar_progreso: bool = False,
     ) -> np.ndarray:
+        """Genera embeddings para pasajes usando el prompt específico de documento cuando existe."""
         try:
             vecs = self.modelo.encode(
                 textos,
@@ -76,6 +79,7 @@ class ModeloEmbeddings:
         return np.asarray(vecs, dtype=np.float32)
 
     def codificar_consulta(self, consulta: str) -> np.ndarray:
+        """Genera el embedding asimétrico de una pregunta usando el prompt de consulta."""
         try:
             vec = self.modelo.encode([consulta], prompt_name="query")[0]
         except (TypeError, ValueError, KeyError):
@@ -101,6 +105,7 @@ class IndiceVectorialQdrant:
         nombre_coleccion: str = "normativa_master_uah",
         ruta_persistencia: str | Path | None = None,
     ) -> None:
+        """Inicializa el cliente Qdrant en memoria o en disco y vincula el modelo de embeddings."""
         try:
             from qdrant_client import QdrantClient
         except ImportError as exc:
@@ -122,6 +127,7 @@ class IndiceVectorialQdrant:
         chunks: list[Chunk],
         mostrar_progreso: bool = False,
     ) -> None:
+        """Crea la colección en Qdrant con distancia coseno e inserta todos los chunks por lotes."""
         from qdrant_client.models import Distance, PointStruct, VectorParams
 
         self.chunks = list(chunks)
@@ -161,6 +167,7 @@ class IndiceVectorialQdrant:
             for c, vec in zip(self.chunks, vectores)
         ]
 
+        # Inserción en lotes de 128 puntos para evitar peticiones demasiado grandes a Qdrant
         tam_lote = 128
         for inicio in range(0, len(puntos), tam_lote):
             self.client.upsert(
@@ -200,11 +207,13 @@ def limpiar_bloques_think(texto: str | None) -> str:
     """Elimina posibles bloques `<think>...</think>` si el modelo emite traza interna."""
     if not texto:
         return ""
+    # re.DOTALL permite capturar razonamientos que abarcan varias líneas
     sin_think = re.sub(r"<think>.*?</think>", "", texto, flags=re.DOTALL)
     return sin_think.strip()
 
 
 def construir_contexto_prompt(chunks_recuperados: list[dict]) -> str:
+    """Formatea los chunks recuperados enumerando cada fragmento y su documento de origen."""
     bloques: list[str] = []
     for idx, c in enumerate(chunks_recuperados, start=1):
         bloques.append(
@@ -214,6 +223,7 @@ def construir_contexto_prompt(chunks_recuperados: list[dict]) -> str:
 
 
 def crear_cliente_groq(api_key: str | None = None):
+    """Construye el cliente compatible con OpenAI apuntando a Groq usando `GROQ_API_KEY`."""
     try:
         from openai import OpenAI
     except ImportError as exc:
@@ -241,6 +251,7 @@ class AsistenteRAGDirecto:
         temperatura: float = 0.1,
         api_key: str | None = None,
     ) -> None:
+        """Guarda el índice vectorial, los parámetros de generación y el cliente de Groq."""
         self.indice = indice
         self.modelo_llm = modelo_llm
         self.top_k = top_k
@@ -248,6 +259,7 @@ class AsistenteRAGDirecto:
         self.client = crear_cliente_groq(api_key=api_key)
 
     def responder(self, pregunta: str, top_k: int | None = None) -> dict:
+        """Recupera siempre los `top_k` fragmentos más cercanos y solicita la respuesta al LLM."""
         k = top_k if top_k is not None else self.top_k
         chunks = self.indice.buscar(pregunta, top_k=k)
         contexto = construir_contexto_prompt(chunks)
@@ -257,6 +269,7 @@ class AsistenteRAGDirecto:
             f"Pregunta del usuario: {pregunta}"
         )
 
+        # Reintentos progresivos ante límites de tasa (HTTP 429) de la API gratuita de Groq
         completion = None
         for intento in range(5):
             try:

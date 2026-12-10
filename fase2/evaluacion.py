@@ -16,6 +16,7 @@ UMBRAL_COBERTURA_DEFAULT = 0.80
 
 
 def cargar_conjunto_evaluacion(ruta: Path = RUTA_CONJUNTO_EVALUACION) -> list[dict]:
+    """Carga desde JSON la lista de preguntas de evaluación con sus fragmentos de referencia."""
     if not ruta.exists():
         raise FileNotFoundError(f"No se encontró el conjunto de evaluación en '{ruta}'.")
     datos = json.loads(ruta.read_text(encoding="utf-8"))
@@ -23,6 +24,7 @@ def cargar_conjunto_evaluacion(ruta: Path = RUTA_CONJUNTO_EVALUACION) -> list[di
 
 
 def normalizar_espacios(texto: str) -> str:
+    """Colapsa saltos de línea y espacios múltiples en un único espacio para comparar textos."""
     return " ".join(texto.split())
 
 
@@ -45,6 +47,7 @@ def calcular_cobertura_fragmento(
     if not ref_norm:
         return 1.0, False
 
+    # Filtra primero por el documento esperado para evitar falsas coincidencias en otros reglamentos
     chunks_mismo_doc = [
         normalizar_espacios(c["texto"])
         for c in chunks_recuperados
@@ -53,17 +56,20 @@ def calcular_cobertura_fragmento(
     if not chunks_mismo_doc:
         return 0.0, False
 
+    # Vía rápida: el fragmento de referencia está íntegro dentro de un solo chunk
     for c_txt in chunks_mismo_doc:
         if ref_norm in c_txt:
             return 1.0, False
 
     n_ref = len(ref_norm)
     min_bloque = min(45, max(20, int(n_ref * 0.25)))
+    # Máscara booleana sobre el fragmento para sumar tramos de varios chunks sin contar dos veces solapamientos
     cubierto = bytearray(n_ref)
     chunks_contribuyentes = 0
 
     for c_txt in chunks_mismo_doc:
         aporto = False
+        # autojunk=False evita que SequenceMatcher ignore palabras frecuentes de la normativa
         matcher = SequenceMatcher(None, ref_norm, c_txt, autojunk=False)
         for bloque in matcher.get_matching_blocks():
             if bloque.size >= min_bloque:
@@ -99,6 +105,7 @@ def evaluar_pregunta_retrieval(
             }
         )
 
+    # Exige que todos los fragmentos requeridos superen el umbral (clave en preguntas multiparte)
     acierto = all(d["recuperado"] for d in detalles_fragmentos)
     return {
         "id": pregunta_item["id"],
@@ -120,6 +127,7 @@ def evaluar_recall_at_k(
     Calcula Recall@k exclusivamente sobre las preguntas del dominio, tanto global
     como desglosado por tipo de pregunta.
     """
+    # Excluye preguntas fuera de dominio porque no tienen fragmentos de referencia en el corpus
     preguntas_dominio = [p for p in preguntas if p.get("en_dominio", True)]
     detalles: list[dict] = []
     por_tipo: dict[str, list[bool]] = defaultdict(list)

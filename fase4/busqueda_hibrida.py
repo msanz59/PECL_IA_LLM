@@ -24,6 +24,7 @@ CANDIDATOS_DEFAULT = 20
 
 def tokenizar_texto(texto: str) -> list[str]:
     """Convierte texto español en términos alfanuméricos normalizados."""
+    # Separa bloques numéricos y palabras Unicode en minúsculas para alimentar BM25
     return re.findall(r"[0-9]+|[\w]+", texto.lower(), flags=re.UNICODE)
 
 
@@ -37,6 +38,7 @@ class BusquedaHibrida:
         rrf_c: int = RRF_C_DEFAULT,
         candidatos: int = CANDIDATOS_DEFAULT,
     ) -> None:
+        """Indexa los chunks con BM25Okapi junto al índice vectorial para combinar ambos rankings."""
         try:
             from rank_bm25 import BM25Okapi
         except ImportError as exc:
@@ -48,6 +50,7 @@ class BusquedaHibrida:
         self.chunks = list(chunks)
         self.rrf_c = rrf_c
         self.candidatos = candidatos
+        # Incluye el título del documento en BM25 igual que en Qdrant para desambiguar términos entre reglamentos
         textos_bm25 = [
             f"{c.titulo_documento}\n{c.texto}" for c in self.chunks
         ]
@@ -56,6 +59,8 @@ class BusquedaHibrida:
         self.chunk_por_id = {c.chunk_id: c for c in self.chunks}
 
     def buscar(self, consulta: str, top_k: int = 5) -> list[dict]:
+        """Recupera candidatos por similitud vectorial y BM25, los fusiona con RRF y devuelve el top-k."""
+        # Recupera una lista ampliada de candidatos en cada motor antes de fusionar posiciones
         candidatos = max(top_k, self.candidatos)
         resultados_vectoriales = self.indice_vectorial.buscar(
             consulta,
@@ -68,6 +73,7 @@ class BusquedaHibrida:
             dtype=np.float64,
         )
         ids_orden_bm25 = np.argsort(-puntuaciones_bm25)
+        # Descarta chunks sin coincidencia léxica efectiva para no introducir ruido en la fusión
         ids_orden_bm25 = [
             int(self.chunks[idx].chunk_id)
             for idx in ids_orden_bm25[:candidatos]
@@ -79,6 +85,7 @@ class BusquedaHibrida:
         score_bm25: dict[int, float] = {}
         ranking_vectorial: dict[int, int] = {}
 
+        # Reciprocal Rank Fusion suma 1 / (c + rango) para combinar escalas distintas sin normalizar scores
         for rank, resultado in enumerate(resultados_vectoriales, start=1):
             cid = int(resultado["chunk_id"])
             rrf[cid] = rrf.get(cid, 0.0) + 1.0 / (self.rrf_c + rank)
@@ -95,6 +102,7 @@ class BusquedaHibrida:
 
         ids_fusionados = sorted(rrf, key=lambda cid: rrf[cid], reverse=True)
         resultados: list[dict] = []
+        # Conserva tanto la puntuación RRF final como las puntuaciones y posiciones originales de cada motor
         for rank, cid in enumerate(ids_fusionados[:top_k], start=1):
             chunk = self.chunk_por_id[cid]
             vector_position = ranking_vectorial.get(cid)
@@ -123,6 +131,7 @@ class BusquedaHibrida:
 
 
 def obtener_configuracion_por_nombre(nombre: str) -> ConfiguracionChunking:
+    """Devuelve la configuración de chunking solicitada a partir de su nombre identificador."""
     for cfg in CONFIGURACIONES_CHUNKING:
         if cfg.nombre == nombre:
             return cfg
@@ -135,6 +144,7 @@ def construir_busqueda_hibrida(
     rrf_c: int = RRF_C_DEFAULT,
     candidatos: int = CANDIDATOS_DEFAULT,
 ) -> tuple[IndiceVectorialQdrant, BusquedaHibrida]:
+    """Carga el corpus, lo divide en chunks y devuelve el índice Qdrant junto al buscador híbrido."""
     cfg = obtener_configuracion_por_nombre(nombre_config)
     documentos = cargar_documentos_corpus()
     chunks = dividir_corpus_en_chunks(documentos, cfg)

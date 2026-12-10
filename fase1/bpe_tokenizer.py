@@ -25,6 +25,7 @@ if _regex_lib is not None:
     PATRON_PRETOKENIZACION = _regex_lib.compile(PATRON_CL100K_STR)
     USANDO_REGEX_UNICODE = True
 else:
+    # Alternativa aproximada con el módulo estándar `re` si no está instalado `regex`
     PATRON_PRETOKENIZACION = re.compile(
         r"""'(?:[sdmtSDMT]|[lL]{2}|[vV][eE]|[rR][eE])|(?:[^\r\n\w]|_)?[^\W\d_]+|\d{1,3}| """
         r"""?(?:[^\s\w]|_)+[\r\n]*|\s*[\r\n]|\s+(?!\S)|\s+"""
@@ -36,6 +37,7 @@ class ByteLevelBPETokenizer:
     """Implementación de BPE a nivel de byte con pre-tokenización por expresión regular."""
 
     def __init__(self) -> None:
+        """Inicializa el vocabulario base con los 256 bytes posibles y las estructuras de fusión."""
         self.vocab: dict[int, bytes] = {i: bytes([i]) for i in range(256)}
         self.merges: dict[tuple[int, int], int] = {}
         self.historial_merges: list[tuple[tuple[int, int], int]] = []
@@ -43,6 +45,7 @@ class ByteLevelBPETokenizer:
 
     @property
     def vocab_size(self) -> int:
+        """Devuelve el número total de tokens actualmente presentes en el vocabulario."""
         return len(self.vocab)
 
     @staticmethod
@@ -114,6 +117,7 @@ class ByteLevelBPETokenizer:
             if not conteo_pares:
                 break
 
+            # Se elige el par más frecuente; en caso de empate se desempata por los IDs más bajos
             mejor_par = max(
                 conteo_pares.items(),
                 key=lambda kv: (kv[1], -kv[0][0], -kv[0][1]),
@@ -136,6 +140,7 @@ class ByteLevelBPETokenizer:
                 seq = secuencias[idx]
                 freq = frecuencias[idx]
 
+                # Se restan los pares antiguos de la secuencia antes de reescribirla para mantener conteos exactos
                 for i in range(len(seq) - 1):
                     par_ant = (seq[i], seq[i + 1])
                     indice_pares[par_ant].discard(idx)
@@ -157,6 +162,7 @@ class ByteLevelBPETokenizer:
                         i += 1
                 secuencias[idx] = nueva_seq
 
+                # Se añaden los nuevos pares generados tras la fusión en esta secuencia
                 for i in range(len(nueva_seq) - 1):
                     par_nuevo = (nueva_seq[i], nueva_seq[i + 1])
                     conteo_pares[par_nuevo] += freq
@@ -185,6 +191,7 @@ class ByteLevelBPETokenizer:
         return sub
 
     def _encode_fragmento(self, fragmento: str) -> list[int]:
+        """Codifica un fragmento pre-tokenizado aplicando las fusiones aprendidas por orden de prioridad."""
         en_cache = self._cache_encode.get(fragmento)
         if en_cache is not None:
             return en_cache
@@ -220,6 +227,7 @@ class ByteLevelBPETokenizer:
                     i += 1
             ids = nuevos_ids
 
+        # Memoriza el resultado porque los fragmentos frecuentes se repiten miles de veces en el corpus
         self._cache_encode[fragmento] = ids
         return ids
 
@@ -234,6 +242,7 @@ class ByteLevelBPETokenizer:
 
     def decode(self, ids: Iterable[int]) -> str:
         """Reconstruye el texto original a partir de una secuencia de IDs."""
+        # Se concatenan primero todos los bytes para no romper caracteres UTF-8 multibyte repartidos entre tokens
         flujo_bytes = b"".join(self.vocab[token_id] for token_id in ids)
         return flujo_bytes.decode("utf-8", errors="replace")
 
@@ -249,6 +258,7 @@ class ByteLevelBPETokenizer:
         return piezas
 
     def guardar(self, ruta: str | Path) -> None:
+        """Serializa el tamaño de vocabulario y la lista ordenada de fusiones en formato JSON."""
         datos = {
             "vocab_size": self.vocab_size,
             "merges": [[p1, p2, nuevo_id] for (p1, p2), nuevo_id in self.historial_merges],
@@ -259,6 +269,7 @@ class ByteLevelBPETokenizer:
 
     @classmethod
     def cargar(cls, ruta: str | Path) -> "ByteLevelBPETokenizer":
+        """Reconstruye un tokenizador entrenado a partir del fichero JSON de fusiones."""
         datos = json.loads(Path(ruta).read_text(encoding="utf-8"))
         tok = cls()
         for p1, p2, nuevo_id in datos["merges"]:

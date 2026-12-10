@@ -21,6 +21,7 @@ DIR_TEXTOS_CORPUS = RAIZ_PROYECTO / "Corpus" / "textos"
 
 @dataclass
 class DocumentoCorpus:
+    """Representa un documento normativo limpio junto con sus metadatos de procedencia."""
     archivo_txt: str
     titulo: str
     archivo_origen: str
@@ -30,6 +31,7 @@ class DocumentoCorpus:
 
 @dataclass
 class Chunk:
+    """Fragmento indexable de un documento con su identificador global y posición relativa."""
     chunk_id: int
     documento: str
     titulo_documento: str
@@ -40,6 +42,7 @@ class Chunk:
 
 @dataclass(frozen=True)
 class ConfiguracionChunking:
+    """Parámetros de una estrategia de segmentación en chunks para comparación experimental."""
     nombre: str
     estrategia: str
     chunk_size: int
@@ -79,6 +82,7 @@ CONFIGURACIONES_CHUNKING: list[ConfiguracionChunking] = [
     ),
 ]
 
+# Jerarquía de separadores de mayor a menor nivel estructural para no cortar artículos a la mitad
 SEPARADORES_NORMATIVA = [
     "\n\nArtículo ",
     "\n\nArt ",
@@ -109,6 +113,7 @@ def cargar_documentos_corpus(directorio: Path = DIR_TEXTOS_CORPUS) -> list[Docum
         fuente = ""
         cuerpo: list[str] = []
 
+        # Extrae las 3 líneas de cabecera para que no contaminen el texto indexado de los chunks
         for linea in ruta.read_text(encoding="utf-8").splitlines():
             if linea.startswith("# DOCUMENTO:"):
                 titulo = linea.removeprefix("# DOCUMENTO:").strip()
@@ -132,6 +137,8 @@ def cargar_documentos_corpus(directorio: Path = DIR_TEXTOS_CORPUS) -> list[Docum
 
 
 def _split_fijo_fallback(texto: str, chunk_size: int, chunk_overlap: int) -> list[str]:
+    """Divide el texto mediante ventana deslizante fija si no está disponible LangChain."""
+    # El avance entre inicios es chunk_size - chunk_overlap para mantener el solapamiento pedido
     paso = max(1, chunk_size - chunk_overlap)
     trozos: list[str] = []
     for inicio in range(0, len(texto), paso):
@@ -149,6 +156,7 @@ def _split_recursivo_fallback(
     chunk_overlap: int,
     separadores: list[str],
 ) -> list[str]:
+    """Implementación alternativa del split recursivo respetando la jerarquía de separadores."""
     texto = texto.strip()
     if not texto:
         return []
@@ -189,6 +197,7 @@ def _split_recursivo_fallback(
         if actual and long_actual + extra > chunk_size:
             chunks.append(sep_union.join(actual).strip())
             if chunk_overlap > 0:
+                # Retiene desde el final las últimas piezas que quepan dentro del margen de solapamiento
                 retenidas: list[str] = []
                 long_ret = 0
                 for prev in reversed(actual):
@@ -228,6 +237,7 @@ def dividir_texto(texto: str, config: ConfiguracionChunking) -> list[str]:
 
     if config.estrategia == "recursivo":
         if RecursiveCharacterTextSplitter is not None:
+            # keep_separator=True mantiene "Artículo " o "TÍTULO " unido al inicio del bloque siguiente
             splitter = RecursiveCharacterTextSplitter(
                 separators=SEPARADORES_NORMATIVA,
                 chunk_size=config.chunk_size,
@@ -249,6 +259,7 @@ def dividir_corpus_en_chunks(
 ) -> list[Chunk]:
     """Aplica `config` a todos los documentos del corpus conservando metadatos de origen."""
     chunks: list[Chunk] = []
+    # `cid` identifica de forma única cada chunk en todo el corpus; `idx_local` indica su orden en el documento
     cid = 0
     for doc in documentos:
         trozos = dividir_texto(doc.texto, config)

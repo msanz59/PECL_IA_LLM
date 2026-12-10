@@ -81,6 +81,7 @@ def obtener_articulos_wikipedia(num_articulos: int, forzar_descarga: bool = Fals
         f"Descargando en streaming {num_articulos} artículos de 'wikimedia/wikipedia' "
         "(configuración '20231101.es')..."
     )
+    # streaming=True evita descargar toda la Wikipedia en español y toma solo los primeros artículos con islice
     ds = load_dataset(
         "wikimedia/wikipedia",
         "20231101.es",
@@ -123,10 +124,12 @@ def ajustar_y_extrapolar_vocabulario(
     v_arr = np.array(tamanos, dtype=float)
     t_arr = np.array(tokens_totales, dtype=float)
 
+    # La asíntota inferior `c` debe quedar por debajo del objetivo para poder invertir T(V) = a * V^(-b) + c
     cota_superior_c = 0.96 * min(float(t_arr.min()), float(tokens_objetivo_llm))
     mejor_error = float("inf")
     mejor_params: tuple[float, float, float] | None = None
 
+    # Barrido en el exponente `b` para resolver `a` y `c` de forma lineal mediante mínimos cuadrados
     for b in np.linspace(0.05, 1.50, 800):
         x = v_arr ** (-b)
         matriz = np.column_stack([x, np.ones_like(x)])
@@ -153,6 +156,7 @@ def ajustar_y_extrapolar_vocabulario(
 
     ss_tot = float(np.sum((t_arr - np.mean(t_arr)) ** 2))
     r2 = 1.0 - (mejor_error / ss_tot) if ss_tot > 0 else 1.0
+    # Despeja V en la curva ajustada para el número de tokens que produce el modelo de referencia
     vocab_estimado = (a_opt / (tokens_objetivo_llm - c_opt)) ** (1.0 / b_opt)
 
     return {
@@ -172,6 +176,7 @@ def generar_graficas(
     vocab_llm: int,
     ajuste: dict[str, float],
 ) -> None:
+    """Genera las gráficas de tokens por tamaño de vocabulario y la curva de extrapolación."""
     try:
         import matplotlib.pyplot as plt
     except ImportError as exc:
@@ -283,6 +288,7 @@ def guardar_informe_markdown(
     ajuste: dict[str, float],
     comparativa_ejemplos: list[dict],
 ) -> None:
+    """Redacta el informe Markdown con métricas globales, extrapolación y ejemplos de tokenización."""
     v_est = int(ajuste["vocab_estimado"])
     lineas = [
         "# Resultados Experimentales — Fase 1: Tokenizador Byte-Level BPE",
@@ -353,6 +359,7 @@ def guardar_informe_markdown(
 
 
 def main() -> None:
+    """Orquesta el entrenamiento BPE, la verificación round-trip y la comparativa frente al LLM."""
     parser = argparse.ArgumentParser(
         description="Entrena el tokenizador BPE y ejecuta las comparativas de la Fase 1."
     )
@@ -405,6 +412,7 @@ def main() -> None:
     tokenizadores_por_tamano: dict[int, ByteLevelBPETokenizer] = {}
 
     for tam in TAMANOS_VOCABULARIO:
+        # Al truncar las fusiones aprendidas del modelo de 8.000 se obtienen los tamaños menores sin reentrenar
         sub_tok = tok_maestro.con_tamano_vocabulario(tam)
         tokenizadores_por_tamano[tam] = sub_tok
         ids = sub_tok.encode(corpus_uah)
@@ -443,6 +451,7 @@ def main() -> None:
         else:
             raise
 
+    # Se omiten tokens especiales (BOS/EOS) para medir solo la segmentación del texto del corpus
     ids_llm = tok_llm.encode(corpus_uah, add_special_tokens=False)
     tokens_llm = len(ids_llm)
     ratio_llm = tokens_llm / palabras_uah

@@ -19,8 +19,10 @@ st.set_page_config(
 )
 
 
-@st.cache_resource(show_spinner="Cargando modelo de embeddings e preparando BM25 + Qdrant...")
+# cache_resource evita recargar embeddings y reconstruir Qdrant/BM25 en cada interacción de la UI
+@st.cache_resource(show_spinner="Cargando modelo de embeddings y preparando BM25 + Qdrant...")
 def obtener_indice_cacheado(config_chunking: str):
+    """Inicializa y cachea el buscador híbrido (BM25 + Qdrant) para reutilizarlo entre recargas."""
     return construir_busqueda_hibrida_por_defecto(
         nombre_config=config_chunking,
         nombre_modelo_embeddings=MODELO_EMBEDDINGS_DEFAULT,
@@ -28,6 +30,7 @@ def obtener_indice_cacheado(config_chunking: str):
 
 
 def inicializar_estado(indice, top_k: int) -> None:
+    """Crea o actualiza el agente y el historial visual de mensajes dentro de `st.session_state`."""
     if "agente" not in st.session_state:
         st.session_state.agente = AgenteRAG(
             funcion_busqueda=indice.buscar,
@@ -35,6 +38,7 @@ def inicializar_estado(indice, top_k: int) -> None:
             top_k=top_k,
         )
     else:
+        # Permite cambiar `k` desde el deslizador lateral sin reiniciar el historial conversacional
         st.session_state.agente.top_k = top_k
 
     if "mensajes_ui" not in st.session_state:
@@ -42,6 +46,7 @@ def inicializar_estado(indice, top_k: int) -> None:
 
 
 def mostrar_traza_busqueda(traza: dict) -> None:
+    """Renderiza en un desplegable las consultas formuladas por el agente y los fragmentos recuperados."""
     if not traza.get("uso_herramienta"):
         st.caption("Respuesta directa del agente (decidió no consultar la base documental).")
         return
@@ -59,6 +64,7 @@ def mostrar_traza_busqueda(traza: dict) -> None:
 
 
 def procesar_entrada_usuario(texto_usuario: str) -> None:
+    """Envía la pregunta al agente, dibuja la respuesta con su traza y la guarda en sesión."""
     st.session_state.mensajes_ui.append({"rol": "user", "contenido": texto_usuario})
     with st.chat_message("user"):
         st.markdown(texto_usuario)
@@ -86,6 +92,7 @@ def procesar_entrada_usuario(texto_usuario: str) -> None:
 
 
 def main() -> None:
+    """Construye la aplicación web de chat en Streamlit conectada al agente híbrido."""
     st.title("🎓 Asistente de Normativa de Máster — UAH")
     st.caption(
         "Agente conversacional con RAG autónomo sobre la normativa oficial de Estudios de "
@@ -136,6 +143,7 @@ def main() -> None:
     consulta_activa = pregunta_boton or entrada_chat
     if consulta_activa:
         procesar_entrada_usuario(consulta_activa)
+        # Fuerza el refresco cuando la consulta viene de un botón lateral para consolidar el historial
         if pregunta_boton:
             st.rerun()
 

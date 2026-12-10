@@ -124,11 +124,13 @@ PATRON_ITEM_LISTA = re.compile(
 
 
 def _huella_linea(linea: str) -> str:
+    """Normaliza espacios y sustituye números por `#` para comparar cabeceras con distinta página o fecha."""
     limpia = " ".join(linea.split()).strip()
     return re.sub(r"\d+", "#", limpia)
 
 
 def detectar_cabeceras_pies_repetidos(paginas_lineas: list[list[str]]) -> set[str]:
+    """Identifica líneas repetidas en la parte superior o inferior de al menos la mitad de las páginas."""
     if len(paginas_lineas) < 3:
         return set()
 
@@ -137,6 +139,7 @@ def detectar_cabeceras_pies_repetidos(paginas_lineas: list[list[str]]) -> set[st
         no_vacias = [l.strip() for l in lineas if l.strip()]
         if not no_vacias:
             continue
+        # Solo se inspeccionan las 3 primeras y 3 últimas líneas cortas de cada página
         muestra = {
             _huella_linea(cand)
             for cand in (no_vacias[:3] + no_vacias[-3:])
@@ -165,16 +168,19 @@ def es_pagina_plantilla_vacia(texto_pagina: str) -> bool:
 
 
 def limpiar_linea(linea: str) -> str:
+    """Sustituye viñetas de fuentes privadas por guiones estándar y colapsa espacios múltiples."""
     sin_vineta = PATRON_VINETAS_RARAS.sub("- ", linea)
     limpia = " ".join(sin_vineta.split()).strip()
     return re.sub(r"^(?:-\s*){2,}", "- ", limpia)
 
 
 def reconstruir_parrafos(lineas: list[str]) -> str:
+    """Reagrupa líneas cortadas por el PDF respetando secciones, artículos, listas y guiones."""
     parrafos: list[str] = []
     actual: list[str] = []
 
     def vaciar_actual() -> None:
+        """Consolida las líneas acumuladas del párrafo en curso y limpia la lista temporal."""
         if actual:
             texto = " ".join(actual)
             texto = re.sub(r"\s+", " ", texto).strip()
@@ -191,6 +197,7 @@ def reconstruir_parrafos(lineas: list[str]) -> str:
         if PATRON_ENCABEZADO_SECCION.match(linea):
             vaciar_actual()
             actual.append(linea)
+            # Los títulos y capítulos van en bloque propio; los artículos pueden continuar en la misma línea
             if not linea.lower().startswith("art"):
                 vaciar_actual()
             continue
@@ -202,6 +209,7 @@ def reconstruir_parrafos(lineas: list[str]) -> str:
 
         if actual:
             anterior = actual[-1]
+            # Une palabras partidas con guion al final de línea cuando la siguiente empieza en minúscula
             if anterior.endswith("-") and len(anterior) > 2 and linea[0].islower():
                 actual[-1] = anterior[:-1] + linea
             else:
@@ -209,6 +217,7 @@ def reconstruir_parrafos(lineas: list[str]) -> str:
         else:
             actual.append(linea)
 
+        # Corta párrafos largos tras punto o dos puntos para no fusionar apartados seguidos sin línea en blanco
         if linea.endswith((".", ":")) and sum(len(x) for x in actual) > 220:
             vaciar_actual()
 
@@ -228,6 +237,7 @@ def extraer_y_limpiar_pdf(ruta_pdf: Path) -> tuple[str, int, int]:
     paginas_crudas: list[list[str]] = []
 
     for pagina in doc:
+        # NFKC unifica ligaduras y formas de compatibilidad habituales en PDFs institucionales
         texto_pag = unicodedata.normalize("NFKC", pagina.get_text("text"))
         if es_pagina_plantilla_vacia(texto_pag):
             continue
@@ -252,6 +262,7 @@ def extraer_y_limpiar_pdf(ruta_pdf: Path) -> tuple[str, int, int]:
             sin_huecos = PATRON_HUECOS_FORMULARIO.sub("", limpia).strip()
             if len(sin_huecos) < 4:
                 continue
+            # Solo descarta repeticiones detectadas si están en zona de cabecera o pie
             if (idx <= 3 or idx >= len(lineas) - 4) and (_huella_linea(limpia) in repetidas):
                 continue
             lineas_filtradas.append(limpia)
@@ -262,6 +273,7 @@ def extraer_y_limpiar_pdf(ruta_pdf: Path) -> tuple[str, int, int]:
 
 
 def slugify(texto: str, max_len: int = 65) -> str:
+    """Genera un nombre de archivo seguro en minúsculas y sin tildes a partir de un título."""
     nfkd = unicodedata.normalize("NFKD", texto.lower())
     sin_acentos = "".join(c for c in nfkd if not unicodedata.combining(c))
     limpio = re.sub(r"[^a-z0-9]+", "_", sin_acentos).strip("_")
@@ -269,6 +281,7 @@ def slugify(texto: str, max_len: int = 65) -> str:
 
 
 def guardar_resumen_fuentes(registros: list[dict]) -> None:
+    """Guarda el inventario y las métricas de volumen del corpus en JSON y Markdown."""
     total_palabras = sum(r["palabras"] for r in registros)
     total_chars = sum(r["caracteres"] for r in registros)
     total_pags_pdf = sum(r["paginas_pdf"] for r in registros)
@@ -319,6 +332,7 @@ def guardar_resumen_fuentes(registros: list[dict]) -> None:
 
 
 def main() -> None:
+    """Extrae, limpia y exporta todos los PDFs del dominio junto con el corpus completo y su inventario."""
     parser = argparse.ArgumentParser(
         description="Extrae y limpia los PDFs de normativa de la UAH."
     )
@@ -362,6 +376,7 @@ def main() -> None:
         nombre_txt = f"{slugify(titulo_cat)}.txt"
         ruta_txt = CLEAN_TXT_DIR / nombre_txt
 
+        # Cada .txt individual conserva 3 líneas de metadatos para trazabilidad; el corpus unido va limpio
         encabezado_doc = (
             f"# DOCUMENTO: {titulo_cat}\n"
             f"# ARCHIVO_ORIGEN: {ruta_pdf.name}\n"

@@ -88,6 +88,7 @@ def combinar_chunks_agente(
     Une los chunks recuperados en las búsquedas del turno eliminando duplicados por `chunk_id`
     y conservando el mayor score alcanzado por cada chunk.
     """
+    # Si el mismo chunk aparece en varias consultas del turno se conserva solo su mayor puntuación
     por_id: dict[int, dict] = {}
     for busq in turno.busquedas:
         for ch in busq.chunks:
@@ -148,6 +149,7 @@ def evaluar_recall_consultas_agente(
 
 
 def extraer_json_respuesta(texto: str) -> dict:
+    """Limpia bloques `<think>` y extrae el primer objeto JSON de la salida del juez."""
     limpio = limpiar_bloques_think(texto)
     coincidencia = re.search(r"\{.*\}", limpio, flags=re.DOTALL)
     if not coincidencia:
@@ -156,6 +158,7 @@ def extraer_json_respuesta(texto: str) -> dict:
 
 
 def normalizar_etiqueta_calidad(valor: str) -> str:
+    """Mapea variantes textuales del juez a las tres etiquetas exactas de evaluación."""
     v = valor.strip().lower()
     if "incorrect" in v:
         return "incorrecta"
@@ -173,6 +176,7 @@ def juzgar_par_respuestas(
     respuesta_rag_directo: str,
     respuesta_agente: str,
 ) -> dict:
+    """Pide al LLM juez clasificar el RAG directo y el agente frente a la respuesta de referencia."""
     prompt_usuario = (
         f"ID: {item_pregunta['id']}\n"
         f"En dominio normativo UAH: {item_pregunta['en_dominio']}\n"
@@ -185,6 +189,7 @@ def juzgar_par_respuestas(
 
     for intento in range(5):
         try:
+            # Temperatura 0.0 para maximizar la estabilidad y reproducibilidad del veredicto
             comp = client.chat.completions.create(
                 model=modelo_juez,
                 messages=[
@@ -244,6 +249,7 @@ def cargar_o_generar_rag_directo(
 
 
 def resumir_conteo_calidad(evaluaciones: list[dict], clave_sistema: str) -> dict[str, int]:
+    """Cuenta cuántas respuestas de un sistema fueron correctas, parciales e incorrectas."""
     conteo = Counter(ev[clave_sistema]["clasificacion"] for ev in evaluaciones)
     return {
         "correcta": conteo.get("correcta", 0),
@@ -259,6 +265,7 @@ def generar_grafica_fase3(
     ev_agente_top_k: dict,
     resumen_calidad_total: dict,
 ) -> None:
+    """Genera una figura con dos paneles: comparación de Recall y calidad de respuestas."""
     try:
         import matplotlib.pyplot as plt
     except ImportError as exc:
@@ -359,6 +366,7 @@ def guardar_informe_fase3(
     evaluaciones_calidad: list[dict],
     traza_seguimiento: list[dict],
 ) -> None:
+    """Genera el informe Markdown de la Fase 3 con decisión de búsqueda, Recall, calidad y diálogo."""
     dom = [p for p in preguntas if p["en_dominio"]]
     fuera = [p for p in preguntas if not p["en_dominio"]]
 
@@ -494,6 +502,7 @@ def guardar_informe_fase3(
 
 
 def main() -> None:
+    """Ejecuta el agente sobre el conjunto de evaluación, compara Recall y calidad, y prueba multiturno."""
     parser = argparse.ArgumentParser(
         description="Evalúa el comportamiento del agente con RAG en el conjunto de evaluación."
     )
@@ -576,6 +585,7 @@ def main() -> None:
         )
         print(f"  [{idx:2d}/{len(preguntas)}] {item['id']} ({item['tipo']}): {etiqueta_busq}")
 
+    # Mide el Recall tanto acotando a top-k chunks únicos como reuniendo todas las búsquedas del turno
     ev_agente_top_k = evaluar_recall_consultas_agente(
         preguntas=preguntas,
         turnos_por_id=turnos_por_id,
@@ -654,6 +664,7 @@ def main() -> None:
     print("\nProbando conversación multiturno con preguntas de seguimiento...")
     agente.reiniciar_conversacion()
     traza_seguimiento: list[dict] = []
+    # Se encadenan turnos sin reiniciar el historial para verificar la resolución de pronombres
     for turno_idx, msg_seg in enumerate(DIALOGO_SEGUIMIENTO_PRUEBA, start=1):
         res_seg = agente.conversar(msg_seg)
         traza_seguimiento.append(

@@ -45,6 +45,7 @@ DOC_EJEMPLO_CHUNKS = "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_d
 
 
 def resumir_estadisticas_chunks(chunks: list[Chunk]) -> dict:
+    """Calcula el recuento y longitudes de los chunks y extrae dos ejemplos del reglamento TFM."""
     longitudes = [len(c.texto) for c in chunks]
     ejemplos_doc = [
         c.texto for c in chunks if c.documento == DOC_EJEMPLO_CHUNKS
@@ -74,6 +75,7 @@ def seleccionar_mejor_configuracion(resultados_configs: list[dict]) -> dict:
 
 
 def generar_grafica_comparativa(resultados_configs: list[dict], top_k: int) -> None:
+    """Genera el gráfico de barras con el Recall@k global y desglosado por tipo para cada chunking."""
     try:
         import matplotlib.pyplot as plt
     except ImportError as exc:
@@ -141,6 +143,7 @@ def guardar_informe_markdown(
     ganadora: dict,
     muestras_rag: list[dict],
 ) -> None:
+    """Redacta el informe Markdown de la Fase 2 con tabla de métricas, ejemplos de chunks y muestras del RAG."""
     lineas = [
         "# Resultados Experimentales — Fase 2: Sistema RAG y Comparativa de Chunking",
         "",
@@ -221,6 +224,7 @@ def guardar_informe_markdown(
 
 
 def main() -> None:
+    """Compara las configuraciones de chunking mediante Recall@k y ejecuta el RAG directo si hay API key."""
     parser = argparse.ArgumentParser(
         description="Evalúa configuraciones de chunking con Recall@k y ejecuta el RAG directo."
     )
@@ -274,6 +278,7 @@ def main() -> None:
 
     print(f"Cargando modelo de embeddings '{args.modelo_embeddings}'...")
     t0 = time.perf_counter()
+    # Se carga una sola vez y se reutiliza en las cuatro configuraciones de chunking
     modelo_emb = obtener_modelo_embeddings(args.modelo_embeddings)
     print(
         f"Modelo listo ({modelo_emb.dimension} dimensiones) en {time.perf_counter() - t0:.2f}s.\n"
@@ -346,6 +351,7 @@ def main() -> None:
     respuestas_rag: list[dict] = []
     tiene_api_key = bool(os.environ.get("GROQ_API_KEY", "").strip())
 
+    # Permite lanzar solo la evaluación de recuperación sin consumir llamadas a Groq
     if args.sin_llm:
         print("\nFlag --sin-llm activo: se omite la generación con Groq.")
     elif not tiene_api_key:

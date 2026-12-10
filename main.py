@@ -12,6 +12,7 @@ from fase3.agente import (
     construir_busqueda_hibrida_por_defecto,
 )
 
+# Reconfigura salida y entrada estándar en UTF-8 para evitar fallos con tildes en consola Windows
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 if hasattr(sys.stdin, "reconfigure"):
@@ -19,6 +20,7 @@ if hasattr(sys.stdin, "reconfigure"):
 
 
 def main() -> None:
+    """Inicia el bucle interactivo en terminal conectando el agente al buscador híbrido."""
     parser = argparse.ArgumentParser(
         description="Asistente interactivo en terminal sobre Normativa de Máster de la UAH."
     )
@@ -32,6 +34,7 @@ def main() -> None:
     args = parser.parse_args()
 
     print("Inicializando búsqueda híbrida BM25 + embeddings...")
+    # Conecta el agente con la búsqueda híbrida BM25 + embeddings de la Fase 4
     busqueda = construir_busqueda_hibrida_por_defecto(nombre_config=CONFIG_CHUNKING_DEFAULT)
     agente = AgenteRAG(
         funcion_busqueda=busqueda.buscar,
@@ -51,6 +54,7 @@ def main() -> None:
 
         if not entrada:
             continue
+        # Comandos locales para reiniciar el historial o cerrar la sesión interactiva
         if entrada.lower() in {"/salir", "salir", "exit", "quit"}:
             print("Hasta pronto.")
             break
@@ -60,6 +64,7 @@ def main() -> None:
             continue
 
         turno = agente.conversar(entrada)
+        # Muestra en consola si el agente decidió buscar y qué consultas formuló en ese turno
         if turno.uso_herramienta:
             for idx, q in enumerate(turno.consultas_formuladas, start=1):
                 print(f"  [Tool búsqueda {idx}] -> {q!r}")

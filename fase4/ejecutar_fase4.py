@@ -8,6 +8,7 @@ import sys
 import time
 from pathlib import Path
 
+# Permite ejecutar el script directamente (`python fase4/ejecutar_fase4.py`) resolviendo los paquetes del proyecto
 RAIZ_PROYECTO = Path(__file__).resolve().parent.parent
 if str(RAIZ_PROYECTO) not in sys.path:
     sys.path.insert(0, str(RAIZ_PROYECTO))
@@ -48,6 +49,7 @@ def generar_grafica_comparativa(
     evaluacion_hibrida: dict,
     top_k: int,
 ) -> None:
+    """Genera la gráfica comparativa de Recall@k entre búsqueda vectorial pura e híbrida."""
     try:
         import matplotlib.pyplot as plt
     except ImportError as exc:
@@ -122,7 +124,9 @@ def guardar_informe_markdown(
     evaluacion_vectorial: dict,
     evaluacion_hibrida: dict,
 ) -> None:
+    """Genera el informe Markdown con métricas globales, por tipo y diferencias frente a vectorial."""
     def linea_tipo(tipo: str) -> str:
+        """Formatea una fila de tabla comparando aciertos y Recall entre ambos sistemas."""
         vec = evaluacion_vectorial["por_tipo"].get(tipo, {})
         hib = evaluacion_hibrida["por_tipo"].get(tipo, {})
         return (
@@ -177,6 +181,7 @@ def guardar_informe_markdown(
         "",
     ]
 
+    # Diferencia simétrica por ID para detectar qué preguntas concretas cambian de resultado
     ids_vectorial = {
         d["id"]
         for d in evaluacion_vectorial["detalles"]
@@ -200,6 +205,7 @@ def guardar_informe_markdown(
 
 
 def main() -> None:
+    """Evalúa sobre el mismo índice vectorial el impacto de añadir BM25 + RRF en Recall@k."""
     parser = argparse.ArgumentParser(
         description="Compara recuperación vectorial frente a híbrida BM25 + RRF.",
     )
@@ -253,6 +259,7 @@ def main() -> None:
     modelo_embeddings = obtener_modelo_embeddings(args.modelo_embeddings)
     print(f"Modelo listo en {time.perf_counter() - inicio:.2f}s.")
 
+    # Ambos motores comparten exactamente los mismos chunks e índice Qdrant para aislar el efecto de BM25 + RRF
     indice_vectorial = IndiceVectorialQdrant(
         modelo_embeddings=modelo_embeddings,
         nombre_coleccion="uah_fase4_vectorial",
