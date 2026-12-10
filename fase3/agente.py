@@ -134,6 +134,20 @@ def construir_indice_por_defecto(
     return indice
 
 
+def construir_busqueda_hibrida_por_defecto(
+    nombre_config: str = CONFIG_CHUNKING_DEFAULT,
+    nombre_modelo_embeddings: str = MODELO_EMBEDDINGS_DEFAULT,
+):
+    """Construye la búsqueda híbrida que combina BM25 y embeddings."""
+    from fase4.busqueda_hibrida import construir_busqueda_hibrida
+
+    _, busqueda = construir_busqueda_hibrida(
+        nombre_config=nombre_config,
+        nombre_modelo_embeddings=nombre_modelo_embeddings,
+    )
+    return busqueda
+
+
 def formatear_resultado_herramienta(consulta: str, chunks: list[dict]) -> str:
     """Serializa los chunks recuperados en un formato compacto y legible para el LLM."""
     elementos = [

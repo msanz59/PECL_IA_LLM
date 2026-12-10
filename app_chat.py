@@ -9,7 +9,7 @@ from fase3.agente import (
     CONFIG_CHUNKING_DEFAULT,
     AgenteRAG,
     ResultadoTurnoAgente,
-    construir_indice_por_defecto,
+    construir_busqueda_hibrida_por_defecto,
 )
 
 st.set_page_config(
@@ -19,9 +19,9 @@ st.set_page_config(
 )
 
 
-@st.cache_resource(show_spinner="Cargando modelo de embeddings e indexando normativa UAH en Qdrant...")
+@st.cache_resource(show_spinner="Cargando modelo de embeddings e preparando BM25 + Qdrant...")
 def obtener_indice_cacheado(config_chunking: str):
-    return construir_indice_por_defecto(
+    return construir_busqueda_hibrida_por_defecto(
         nombre_config=config_chunking,
         nombre_modelo_embeddings=MODELO_EMBEDDINGS_DEFAULT,
     )
@@ -97,6 +97,7 @@ def main() -> None:
         top_k = st.slider("Fragmentos por búsqueda (k)", min_value=2, max_value=8, value=5)
         st.markdown(f"- **Modelo LLM:** `{MODELO_LLM_GROQ_DEFAULT}`")
         st.markdown(f"- **Embeddings:** `{MODELO_EMBEDDINGS_DEFAULT}`")
+        st.markdown("- **Recuperación:** `BM25 + embeddings (RRF)`")
         st.markdown(f"- **Chunking:** `{CONFIG_CHUNKING_DEFAULT}`")
 
         if st.button("🗑️ Nueva conversación", use_container_width=True):

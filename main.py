@@ -6,7 +6,11 @@ import argparse
 import sys
 
 from fase2.rag import MODELO_LLM_GROQ_DEFAULT
-from fase3.agente import CONFIG_CHUNKING_DEFAULT, AgenteRAG, construir_indice_por_defecto
+from fase3.agente import (
+    CONFIG_CHUNKING_DEFAULT,
+    AgenteRAG,
+    construir_busqueda_hibrida_por_defecto,
+)
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -27,10 +31,10 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    print("Inicializando índice vectorial Qdrant y modelo de embeddings...")
-    indice = construir_indice_por_defecto(nombre_config=CONFIG_CHUNKING_DEFAULT)
+    print("Inicializando búsqueda híbrida BM25 + embeddings...")
+    busqueda = construir_busqueda_hibrida_por_defecto(nombre_config=CONFIG_CHUNKING_DEFAULT)
     agente = AgenteRAG(
-        funcion_busqueda=indice.buscar,
+        funcion_busqueda=busqueda.buscar,
         modelo_llm=args.modelo_llm,
         top_k=args.top_k,
     )
