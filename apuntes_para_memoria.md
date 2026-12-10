@@ -46,7 +46,7 @@ Qué pasó exactamente
 
   
 
-El modelo escribió mal el nombre de la herramienta. Qwen no "selecciona" la herramienta de una lista: escribe el nombre token a token, como cualquier otro texto. En esa llamada escribió buscar_norma + lista en vez de buscar_norma + tiva, es decir, buscar_normalista_master_uah en lugar de buscar_normativa_master_uah. "Normalista" es una palabra española plausible y el muestreo con temperature=0.1 deja un pequeño margen para esos despistes. En 20 llamadas no pasó y en la 21.ª sí.
+El modelo escribió mal el nombre de la herramienta. Qwen no "selecciona" la herramienta de una lista: escribe el nombre token a token, como cualquier otro texto. En esa llamada escribió buscar_norma + lista en vez de buscar_norma + tiva, es decir, buscar_normalista_master_uah en lugar de buscar_normativa_master_uah. "Normalista" es una palabra española plausible y el muestreo con temperature=0.1 deja un pequeño margen para esos despistes. En 20 llamadas no pasó y en la 21.ª sí. Para probar si un nombre más corto reduce el error, se renombró la herramienta a `buscar_master_uah`.
 
 
   

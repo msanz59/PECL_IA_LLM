@@ -7,6 +7,8 @@ import time
 from dataclasses import dataclass, field
 from typing import Callable
 
+from openai import BadRequestError
+
 from fase2.chunking import (
     CONFIGURACIONES_CHUNKING,
     ConfiguracionChunking,
@@ -22,7 +24,7 @@ from fase2.rag import (
     obtener_modelo_embeddings,
 )
 
-NOMBRE_HERRAMIENTA_BUSQUEDA = "buscar_normativa_master_uah"
+NOMBRE_HERRAMIENTA_BUSQUEDA = "buscar_master_uah"
 CONFIG_CHUNKING_DEFAULT = "recursivo_1000_200"
 
 
@@ -72,7 +74,7 @@ SYSTEM_PROMPT_AGENTE = (
     "y responder directamente a cuestiones generales que no requieran consultar dicha normativa.\n\n"
     "Pautas de actuación:\n"
     "1. Si la pregunta trata sobre normativa, trámites, plazos, tasas, créditos, evaluación, "
-    "prácticas o TFM en la UAH, utiliza la herramienta `buscar_normativa_master_uah` antes de "
+    "prácticas o TFM en la UAH, utiliza la herramienta `buscar_master_uah` antes de "
     "responder para basarte exclusivamente en los textos oficiales recuperados.\n"
     "2. Si una consulta sobre la UAH tiene varias partes diferenciadas (por ejemplo, dos "
     "trámites distintos o requisitos y normas de formato), realiza búsquedas separadas y "
@@ -191,6 +193,22 @@ class AgenteRAG:
         for intento in range(5):
             try:
                 return self.client.chat.completions.create(**kwargs)
+            except BadRequestError as exc:
+                texto_err = str(exc).lower()
+                es_tool_invalida = "tool call validation failed" in texto_err
+                if permitir_tools and es_tool_invalida and intento < 2:
+                    kwargs["temperature"] = 0.0
+                    kwargs["tool_choice"] = {
+                        "type": "function",
+                        "function": {"name": NOMBRE_HERRAMIENTA_BUSQUEDA},
+                    }
+                    print(
+                        "  [Groq 400] Reintentando con la herramienta "
+                        f"`{NOMBRE_HERRAMIENTA_BUSQUEDA}` forzada..."
+                    )
+                    time.sleep(1)
+                    continue
+                raise
             except Exception as exc:
                 texto_err = str(exc)
                 es_rate_limit = "429" in texto_err or exc.__class__.__name__ == "RateLimitError"

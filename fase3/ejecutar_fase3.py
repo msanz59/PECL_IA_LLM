@@ -371,7 +371,7 @@ def guardar_informe_fase3(
         "",
         "## 1. Configuración del agente",
         f"- **Modelo LLM:** `{modelo_llm}` (Groq API con *function calling*).",
-        f"- **Herramienta expuesta:** `buscar_normativa_master_uah(consulta)` sobre Qdrant (`{config_chunking}`, `k = {top_k}`).",
+        f"- **Herramienta expuesta:** `buscar_master_uah(consulta)` sobre Qdrant (`{config_chunking}`, `k = {top_k}`).",
         "",
         "## 2. Decisión autónoma de buscar",
         "",
