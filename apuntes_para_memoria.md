@@ -1,123 +1,44 @@
-[21/30] D21 (multiparte): buscó 2x ['plazo días hábiles revisión de notas provisionales con el profesor', 'reclamación contra calificación definitiva plazo órgano competente']
-  [Groq 429 - límite de tasa] Esperando 6s...
-Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "C:\Users\Miguel\Documents\GitHub\PECL_IA_LLM\fase3\ejecutar_fase3.py", line 740, in <module>
-    main()
-    ~~~~^^
-  File "C:\Users\Miguel\Documents\GitHub\PECL_IA_LLM\fase3\ejecutar_fase3.py", line 555, in main
-    turno = agente.responder_aislado(item["pregunta"])
-  File "C:\Users\Miguel\Documents\GitHub\PECL_IA_LLM\fase3\agente.py", line 314, in responder_aislado
-    return self.conversar(pregunta)
-           ~~~~~~~~~~~~~~^^^^^^^^^^
-  File "C:\Users\Miguel\Documents\GitHub\PECL_IA_LLM\fase3\agente.py", line 223, in conversar
-    completion = self._llamar_llm(self.historial, permitir_tools=usar_tools)
-  File "C:\Users\Miguel\Documents\GitHub\PECL_IA_LLM\fase3\agente.py", line 192, in _llamar_llm
-    return self.client.chat.completions.create(**kwargs)
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
-  File "C:\Users\Miguel\AppData\Local\Programs\Python\Python313\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
-    return func(*args, **kwargs)
-  File "C:\Users\Miguel\AppData\Local\Programs\Python\Python313\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1611, in create
-    return self._post(
-           ~~~~~~~~~~^
-        "/chat/completions",
-        ^^^^^^^^^^^^^^^^^^^^
-    ...<53 lines>...
-        stream_cls=Stream[ChatCompletionChunk],
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "C:\Users\Miguel\AppData\Local\Programs\Python\Python313\Lib\site-packages\openai\_base_client.py", line 1484, in post
-    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
-                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\Miguel\AppData\Local\Programs\Python\Python313\Lib\site-packages\openai\_base_client.py", line 1258, in request
-    raise self._make_status_error_from_response(err.response) from None
-openai.BadRequestError: Error code: 400 - tool call validation failed: attempted to call tool 'buscar_normalista_master_uah' which was not in request.tools
-PS C:\Users\Miguel\Documents\GitHub\PECL_IA_LLM> 
+# Apuntes para la memoria
 
-Explicame pq ha fallado a las 12:12 ha mandado el groq un http 400
+Resumen de resultados disponibles y observaciones que conviene tener presentes al redactar. La Fase 4 sigue pendiente.
 
-No fue culpa del límite de tasa (el 429 de justo antes solo hizo esperar 6 s). Lo que tumbó la ejecución fue un error del propio modelo al escribir el nombre de la herramienta, y mi código no supo recuperarse de él.
+## Fase 1: Tokenizador BPE
 
-Qué pasó exactamente
+- Entrenamiento con 350 artículos de Wikipedia en español; evaluación sobre el corpus normativo UAH (28.456 palabras, 183.320 caracteres).
+- El BPE propio reduce tokens al crecer el vocabulario: 71.753 con vocabulario 1.000; 54.818 con 4.000; 48.481 con 8.000. Qwen/Qwen3.8-27B produce 40.283 tokens (1,416 tokens/palabra), frente a 1,704 del BPE propio de 8.000.
+- En esta prueba, el BPE de 8.000 usa aproximadamente un 20,3 % más tokens que Qwen. La segmentación propia puede ser más compacta en algunos números y fechas, pero no en todos los términos, siglas o nombres propios.
+- La curva ajustada estima un vocabulario de unos 25.485 para igualar el recuento de Qwen. Es una extrapolación desde cinco tamaños probados (hasta 8.000): el R² alto describe el ajuste en esos puntos, pero no valida por sí solo la estimación fuera del rango.
+- Se verificó `decode(encode(texto)) == texto` sobre todo el corpus.
 
-  
+## Fase 2: RAG y chunking
 
-  
+- Evaluación de recuperación sobre 24 preguntas de dominio: 8 parafraseadas, 8 con siglas/cifras y 8 multiparte. Para considerar recuperado un fragmento de referencia, los cinco chunks deben cubrir al menos el 80 %; en preguntas multiparte deben recuperarse todos.
+- `recursivo_1000_200` fue la mejor de las cuatro configuraciones probadas: 22/24 (91,7 %), con 8/8 parafraseadas, 8/8 de siglas/cifras y 6/8 multiparte. Se seleccionó para las fases siguientes.
+- Comparación global: `fijo_500_0` 11/24 (45,8 %); `recursivo_500_50` 15/24 (62,5 %); `fijo_800_150` 21/24 (87,5 %); `recursivo_1000_200` 22/24.
+- El fallo más claro de `fijo_500_0` fue 0/8 en multiparte: chunks pequeños sin solapamiento separan información necesaria. Incluso la configuración elegida falla en 2/8 multiparte (D22 y D23), cuando la pregunta requiere recuperar información de apartados alejados.
+- No confundir esta métrica de recuperación con la corrección factual de las respuestas: son evaluaciones distintas. La prueba es pequeña y el resultado corresponde a este conjunto de preguntas.
 
-El modelo escribió mal el nombre de la herramienta. Qwen no "selecciona" la herramienta de una lista: escribe el nombre token a token, como cualquier otro texto. En esa llamada escribió buscar_norma + lista en vez de buscar_norma + tiva, es decir, buscar_normalista_master_uah en lugar de buscar_normativa_master_uah. "Normalista" es una palabra española plausible y el muestreo con temperature=0.1 deja un pequeño margen para esos despistes. En 20 llamadas no pasó y en la 21.ª sí. Para probar si un nombre más corto reduce el error, se renombró la herramienta a `buscar_master_uah`.
+## Fase 3: Agente con RAG
 
+- Agente con `qwen/qwen3.8-27b`, function calling y el índice `recursivo_1000_200` (`k=5`). Buscó en 24/24 preguntas del dominio; realizó 36 búsquedas en total (1,5 por pregunta). En preguntas fuera del dominio buscó en 1/6; respondió directamente en las otras cinco.
+- Con un máximo de cinco chunks únicos, las consultas del agente recuperan 22/24, igual que la búsqueda con la pregunta original. La unión de las búsquedas del turno recupera 24/24, incluidos los ocho casos multiparte. Esta unión puede superar cinco chunks, así que no es una comparación equivalente de Recall@5; refleja el beneficio de hacer búsquedas adicionales y su coste.
+- El juez automático clasificó al agente con 30/30 respuestas correctas, frente a 24/30 del RAG directo (en dominio: 24/24 frente a 21/24). Casos destacados: D15 (confusión entre límite de 90 ECTS y un 50 % adicional), D22 y D23 (partes omitidas por el RAG directo), y F04-F06 (el RAG directo se negó a responder preguntas generales que el agente sí contestó).
+- Este 100 % es una valoración del mismo modelo Qwen usado para generar las respuestas, no una revisión humana ni una evaluación independiente. Presentarlo como resultado del juez automático y evitar concluir que garantiza ausencia de errores. Conviene verificar manualmente cifras, plazos y afirmaciones normativas.
+- La prueba multiturno sobre reserva de plaza mostró continuidad: el agente respondió sobre el importe, el plazo y la reclamación usando preguntas de seguimiento.
 
-  
+## Errores y límites observados
 
-  
+- Durante una ejecución anterior de la Fase 3, Qwen llamó a una herramienta con un nombre mal formado (`buscar_normalista_master_uah`). Groq devolvió HTTP 400 por una herramienta no declarada. El HTTP 429 previo solo causó una espera; no fue la causa del fallo. En aquella ejecución no había guardado intermedio y se perdieron las preguntas procesadas antes del error.
+- Los resultados actuales de Fase 3 sí están generados. Sin embargo, al revisar el código actual, se observa un reintento para errores de validación de herramientas, pero no aparecen los puntos de control mencionados en las notas anteriores. No afirmar que la recuperación completa ni la reanudación tras interrupciones estén implementadas o probadas.
+- Las 30 preguntas de Fase 3 son una muestra acotada; el 100 % del juez no permite generalizar a consultas reales sin evaluación adicional.
 
-  
+## Fase 4: extensión del RAG
 
-Groq rechaza la petición entera. Groq comprueba en su servidor que cada llamada a herramienta use un nombre declarado en tools. Como buscar_normalista_master_uah no existía, no te devuelve la respuesta para que la corrijas tú: responde con un HTTP 400 (tool call validation failed) y descarta la generación.
+- Pendiente de elegir e implementar una opción (búsqueda híbrida con BM25 + embeddings y RRF, reranking o HyDE), integrarla en la herramienta del agente y comparar Recall@k por tipo de pregunta con Fase 2.
+- Aún no hay resultados que incluir. La búsqueda híbrida es una opción especialmente pertinente para siglas, artículos y cifras, pero se debe registrar y justificar la decisión final y evaluar el resultado, incluso si no mejora.
 
+## Archivos de resultados
 
-  
-
-  
-
-  
-
-Mi código no reconocía ese error. El _llamar_llm anterior solo reintentaba si el mensaje contenía "tool_use_failed". Este decía "tool call validation failed", así que lo trató como un error desconocido y lo relanzó.
-
-
-  
-
-  
-
-  
-
-Se perdieron las 20 preguntas ya hechas. El script guardaba todo al final, sin puntos de control intermedios, así que al caer en la 21 se perdió todo lo anterior.
-
-
-  
-
-  
-Cambios que ya he hecho (justo antes de tu mensaje)
-
-En agente.py:
-
-
-  
-Nombre más corto: la herramienta pasa a llamarse buscar_normativa_uah, con menos tokens donde equivocarse, y la temperatura del agente baja a 0.0.
-
-  
-Rescate de la llamada: si Groq devuelve ese 400, recojo la consulta del campo failed_generation, que sí venía bien escrita, y ejecuto la búsqueda con el nombre correcto. Si no se puede rescatar, reintento con otras temperaturas y, como último recurso, contesto sin herramientas en vez de abortar.
-
-  
-Esperas ante el 429: si Groq manda la cabecera Retry-After, espero lo que indica.
-
-  
-
-En ejecutar_fase3.py:
-
-
-  
-Puntos de control: cada pregunta se guarda en checkpoint_turnos_agente.json y cada veredicto del juez en checkpoint_calidad.json. Si se vuelve a cortar, al relanzarlo continúa donde se quedó. Con --reiniciar empieza de cero.
-
-  
-
-  
-
-NOTE
-
-
-  
-
-  Todo esto está sin probar todavía: la prueba que lanzé con un error 400 simulado se canceló antes de terminar. Además, la ejecución anterior no dejó punto de control, así que esta vez se rehacen las 30 preguntas.
-
-
-  
-
-Vuelve a lanzarlo con:
-
-powershell
-python -m fase3.ejecutar_fase3
-
-Para la memoria: este fallo merece un párrafo en la evaluación del agente. Muestra que el function calling no es infalible, porque el modelo puede inventarse nombres de herramientas, y que un agente robusto tiene que validar y recuperarse de esas salidas mal formadas.
+- [Informe de Fase 1](./fase1/resultados/informe_fase1.md)
+- [Informe de Fase 2](./fase2/resultados/informe_fase2.md)
+- [Informe de Fase 3](./fase3/resultados/informe_fase3.md)
