@@ -35,6 +35,8 @@ from fase3.agente import (
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
+MODELO_JUEZ_DEFAULT = "openai/gpt-oss-120b"
+
 
 RAIZ_PROYECTO = Path(__file__).resolve().parent.parent
 RUTA_RESPUESTAS_FASE2 = RAIZ_PROYECTO / "fase2" / "resultados" / "respuestas_rag_directo.json"
@@ -187,7 +189,7 @@ def juzgar_par_respuestas(
         f"Respuesta Sistema B (Agente con RAG):\n{respuesta_agente}"
     )
 
-    for intento in range(5):
+    for intento in range(6):
         try:
             # Temperatura 0.0 para maximizar la estabilidad y reproducibilidad del veredicto
             comp = client.chat.completions.create(
@@ -213,8 +215,8 @@ def juzgar_par_respuestas(
             }
         except Exception as exc:
             es_429 = "429" in str(exc) or exc.__class__.__name__ == "RateLimitError"
-            if es_429 and intento < 4:
-                espera = 6 * (intento + 1)
+            if es_429 and intento < 5:
+                espera = 8 * (intento + 1)
                 print(f"  [Juez Groq 429] Esperando {espera}s...")
                 time.sleep(espera)
                 continue
@@ -224,6 +226,55 @@ def juzgar_par_respuestas(
             raise
 
     raise RuntimeError(f"No se pudo evaluar la calidad de {item_pregunta['id']}.")
+
+
+def cargar_turnos_previos_fase3(
+    preguntas: list[dict],
+) -> tuple[dict, dict[str, ResultadoTurnoAgente]]:
+    """Reconstruye los turnos del agente desde `resultados_fase3.json` para re-evaluar solo con otro juez."""
+    if not RUTA_RESULTADOS_JSON.exists():
+        raise FileNotFoundError(
+            f"No existe '{RUTA_RESULTADOS_JSON}'. Ejecuta primero la Fase 3 completa sin --solo-juez."
+        )
+    datos = json.loads(RUTA_RESULTADOS_JSON.read_text(encoding="utf-8"))
+    turnos_lista = datos.get("turnos_agente", [])
+    mapa_raw = {t["id"]: t for t in turnos_lista}
+    faltantes = [p["id"] for p in preguntas if p["id"] not in mapa_raw]
+    if faltantes:
+        raise ValueError(
+            f"Faltan turnos del agente en '{RUTA_RESULTADOS_JSON}' para: {faltantes}"
+        )
+
+    turnos_por_id: dict[str, ResultadoTurnoAgente] = {}
+    for p in preguntas:
+        raw = mapa_raw[p["id"]]
+        turnos_por_id[p["id"]] = ResultadoTurnoAgente(
+            pregunta_usuario=raw["pregunta"],
+            respuesta=raw["respuesta"],
+            uso_herramienta=bool(raw["uso_herramienta"]),
+            num_busquedas=int(raw["num_busquedas"]),
+            consultas_formuladas=list(raw["consultas_formuladas"]),
+            iteraciones=int(raw.get("iteraciones", 1)),
+            tokens_entrada_total=int(raw.get("tokens_entrada", 0)),
+            tokens_salida_total=int(raw.get("tokens_salida", 0)),
+        )
+    return datos, turnos_por_id
+
+
+def cargar_respuestas_rag_directo_guardadas(preguntas: list[dict]) -> dict[str, str]:
+    """Lee las 30 respuestas del RAG directo ya guardadas en Fase 2 sin inicializar embeddings ni Qdrant."""
+    if not RUTA_RESPUESTAS_FASE2.exists():
+        raise FileNotFoundError(
+            f"No existe '{RUTA_RESPUESTAS_FASE2}'. Ejecuta primero la Fase 2 con Groq."
+        )
+    datos = json.loads(RUTA_RESPUESTAS_FASE2.read_text(encoding="utf-8"))
+    mapa = {r["id"]: r["respuesta"] for r in datos.get("respuestas", [])}
+    faltantes = [p["id"] for p in preguntas if p["id"] not in mapa]
+    if faltantes:
+        raise ValueError(
+            f"Faltan respuestas del RAG directo en '{RUTA_RESPUESTAS_FASE2}' para: {faltantes}"
+        )
+    return mapa
 
 
 def cargar_o_generar_rag_directo(
@@ -264,6 +315,7 @@ def generar_grafica_fase3(
     ev_agente_efectivo: dict,
     ev_agente_top_k: dict,
     resumen_calidad_total: dict,
+    modelo_juez: str | None = None,
 ) -> None:
     """Genera una figura con dos paneles: comparación de Recall y calidad de respuestas."""
     try:
@@ -340,9 +392,10 @@ def generar_grafica_fase3(
                 fontweight="bold",
             )
 
+    etiqueta_juez = modelo_juez.split("/")[-1] if modelo_juez else "Juez LLM"
     ax2.set_ylim(0, 33)
     ax2.set_ylabel("Número de respuestas (sobre 30)")
-    ax2.set_title("Calidad de las respuestas (Juez LLM)")
+    ax2.set_title(f"Calidad de las respuestas (Juez: {etiqueta_juez})")
     ax2.set_xticks(x2)
     ax2.set_xticklabels(etiquetas_cal)
     ax2.grid(axis="y", linestyle=":", alpha=0.6)
@@ -365,6 +418,7 @@ def guardar_informe_fase3(
     resumen_calidad: dict,
     evaluaciones_calidad: list[dict],
     traza_seguimiento: list[dict],
+    modelo_juez: str | None = None,
 ) -> None:
     """Genera el informe Markdown de la Fase 3 con decisión de búsqueda, Recall, calidad y diálogo."""
     dom = [p for p in preguntas if p["en_dominio"]]
@@ -373,12 +427,14 @@ def guardar_informe_fase3(
     busco_dom = sum(1 for p in dom if turnos_por_id[p["id"]].uso_herramienta)
     busco_fuera = sum(1 for p in fuera if turnos_por_id[p["id"]].uso_herramienta)
     total_calls_dom = sum(turnos_por_id[p["id"]].num_busquedas for p in dom)
+    juez_efectivo = modelo_juez or modelo_llm
 
     lineas = [
         "# Resultados Experimentales — Fase 3: Agente con RAG",
         "",
         "## 1. Configuración del agente",
-        f"- **Modelo LLM:** `{modelo_llm}` (Groq API con *function calling*).",
+        f"- **Modelo LLM (agente):** `{modelo_llm}` (Groq API con *function calling*).",
+        f"- **Modelo juez (calidad):** `{juez_efectivo}`.",
         f"- **Herramienta expuesta:** `buscar_master_uah(consulta)` sobre Qdrant (`{config_chunking}`, `k = {top_k}`).",
         "",
         "## 2. Decisión autónoma de buscar",
@@ -454,7 +510,7 @@ def guardar_informe_fase3(
     lineas.extend(
         [
             "",
-            "## 4. Comparativa de calidad de las respuestas (RAG directo vs. Agente)",
+            f"## 4. Comparativa de calidad de las respuestas (RAG directo vs. Agente, juez `{juez_efectivo}`)",
             "",
             "| Conjunto evaluado | Sistema | Correctas | Parciales | Incorrectas |",
             "| :--- | :--- | :---: | :---: | :---: |",
@@ -522,7 +578,13 @@ def main() -> None:
         "--modelo-llm",
         type=str,
         default=MODELO_LLM_GROQ_DEFAULT,
-        help="Modelo en Groq para el agente y el juez.",
+        help="Modelo en Groq para el agente.",
+    )
+    parser.add_argument(
+        "--modelo-juez",
+        type=str,
+        default=MODELO_JUEZ_DEFAULT,
+        help="Modelo en Groq usado como juez de calidad (por defecto: openai/gpt-oss-120b).",
     )
     parser.add_argument(
         "--modelo-embeddings",
@@ -530,96 +592,159 @@ def main() -> None:
         default=MODELO_EMBEDDINGS_DEFAULT,
         help="Modelo de embeddings para Qdrant.",
     )
+    parser.add_argument(
+        "--solo-juez",
+        action="store_true",
+        help="Reutiliza los turnos del agente ya guardados y ejecuta únicamente el juez LLM.",
+    )
     args = parser.parse_args()
 
     DIR_RESULTADOS.mkdir(parents=True, exist_ok=True)
-
-    print(f"Construyendo índice Qdrant con '{args.config_chunking}'...")
-    indice = construir_indice_por_defecto(
-        nombre_config=args.config_chunking,
-        nombre_modelo_embeddings=args.modelo_embeddings,
-    )
     preguntas = cargar_conjunto_evaluacion()
-
-    # Referencia de Recall@k buscando directamente con la pregunta original
-    ev_directo = evaluar_recall_at_k(
-        funcion_busqueda=indice.buscar,
-        preguntas=preguntas,
-        top_k=args.top_k,
-    )
-
     cliente_groq = crear_cliente_groq()
-    agente = AgenteRAG(
-        funcion_busqueda=indice.buscar,
-        modelo_llm=args.modelo_llm,
-        top_k=args.top_k,
-        cliente_llm=cliente_groq,
-    )
 
-    print(f"\nEjecutando el agente sobre las {len(preguntas)} preguntas del conjunto de evaluación...")
-    turnos_por_id: dict[str, ResultadoTurnoAgente] = {}
-    registros_turnos_json: list[dict] = []
-
-    for idx, item in enumerate(preguntas, start=1):
-        turno = agente.responder_aislado(item["pregunta"])
-        turnos_por_id[item["id"]] = turno
-        registros_turnos_json.append(
-            {
-                "id": item["id"],
-                "en_dominio": item["en_dominio"],
-                "tipo": item["tipo"],
-                "pregunta": item["pregunta"],
-                "uso_herramienta": turno.uso_herramienta,
-                "num_busquedas": turno.num_busquedas,
-                "consultas_formuladas": turno.consultas_formuladas,
-                "respuesta": turno.respuesta,
-                "iteraciones": turno.iteraciones,
-                "tokens_entrada": turno.tokens_entrada_total,
-                "tokens_salida": turno.tokens_salida_total,
-            }
+    if args.solo_juez:
+        # Reutiliza las respuestas previas del agente y del RAG directo sin repetir embeddings ni búsquedas
+        datos_previos, turnos_por_id = cargar_turnos_previos_fase3(preguntas)
+        config_chunking = datos_previos.get("configuracion_chunking", args.config_chunking)
+        modelo_agente = datos_previos.get("modelo_llm", args.modelo_llm)
+        top_k = int(datos_previos.get("top_k", args.top_k))
+        ev_directo = datos_previos["recall_pregunta_original"]
+        ev_agente_top_k = datos_previos["recall_agente_top_k"]
+        ev_agente_efectivo = datos_previos["recall_agente_efectivo"]
+        traza_seguimiento = datos_previos["seguimiento_multiturno"]
+        registros_turnos_json = datos_previos["turnos_agente"]
+        respuestas_rag_directo = cargar_respuestas_rag_directo_guardadas(preguntas)
+        print(
+            f"Modo --solo-juez: reutilizando {len(turnos_por_id)} turnos del agente (`{modelo_agente}`) "
+            f"y {len(respuestas_rag_directo)} respuestas del RAG directo."
         )
-        etiqueta_busq = (
-            f"buscó {turno.num_busquedas}x {turno.consultas_formuladas}"
-            if turno.uso_herramienta
-            else "sin búsqueda (respuesta directa)"
+    else:
+        config_chunking = args.config_chunking
+        modelo_agente = args.modelo_llm
+        top_k = args.top_k
+
+        print(f"Construyendo índice Qdrant con '{config_chunking}'...")
+        indice = construir_indice_por_defecto(
+            nombre_config=config_chunking,
+            nombre_modelo_embeddings=args.modelo_embeddings,
         )
-        print(f"  [{idx:2d}/{len(preguntas)}] {item['id']} ({item['tipo']}): {etiqueta_busq}")
 
-    # Mide el Recall tanto acotando a top-k chunks únicos como reuniendo todas las búsquedas del turno
-    ev_agente_top_k = evaluar_recall_consultas_agente(
-        preguntas=preguntas,
-        turnos_por_id=turnos_por_id,
-        top_k=args.top_k,
-        limitar_a_top_k=True,
-    )
-    ev_agente_efectivo = evaluar_recall_consultas_agente(
-        preguntas=preguntas,
-        turnos_por_id=turnos_por_id,
-        top_k=args.top_k,
-        limitar_a_top_k=False,
-    )
+        # Referencia de Recall@k buscando directamente con la pregunta original
+        ev_directo = evaluar_recall_at_k(
+            funcion_busqueda=indice.buscar,
+            preguntas=preguntas,
+            top_k=top_k,
+        )
 
-    print(
-        f"\nRecall@{args.top_k} pregunta original : {ev_directo['aciertos']}/24 ({ev_directo['recall_at_k']*100:.1f}%)\n"
-        f"Recall@{args.top_k} agente (top-{args.top_k})    : {ev_agente_top_k['aciertos']}/24 ({ev_agente_top_k['recall']*100:.1f}%)\n"
-        f"Recall agente (todas sus queries) : {ev_agente_efectivo['aciertos']}/24 ({ev_agente_efectivo['recall']*100:.1f}%)"
-    )
+        agente = AgenteRAG(
+            funcion_busqueda=indice.buscar,
+            modelo_llm=modelo_agente,
+            top_k=top_k,
+            cliente_llm=cliente_groq,
+        )
 
-    # Clasificación de calidad de respuestas (RAG directo vs Agente) con LLM como juez
-    respuestas_rag_directo = cargar_o_generar_rag_directo(
-        indice=indice,
-        preguntas=preguntas,
-        modelo_llm=args.modelo_llm,
-        top_k=args.top_k,
-    )
+        print(f"\nEjecutando el agente sobre las {len(preguntas)} preguntas del conjunto de evaluación...")
+        turnos_por_id = {}
+        registros_turnos_json = []
 
-    print("\nEvaluando calidad de respuestas (RAG directo vs Agente) con LLM como juez...")
+        for idx, item in enumerate(preguntas, start=1):
+            turno = agente.responder_aislado(item["pregunta"])
+            turnos_por_id[item["id"]] = turno
+            registros_turnos_json.append(
+                {
+                    "id": item["id"],
+                    "en_dominio": item["en_dominio"],
+                    "tipo": item["tipo"],
+                    "pregunta": item["pregunta"],
+                    "uso_herramienta": turno.uso_herramienta,
+                    "num_busquedas": turno.num_busquedas,
+                    "consultas_formuladas": turno.consultas_formuladas,
+                    "respuesta": turno.respuesta,
+                    "iteraciones": turno.iteraciones,
+                    "tokens_entrada": turno.tokens_entrada_total,
+                    "tokens_salida": turno.tokens_salida_total,
+                }
+            )
+            etiqueta_busq = (
+                f"buscó {turno.num_busquedas}x {turno.consultas_formuladas}"
+                if turno.uso_herramienta
+                else "sin búsqueda (respuesta directa)"
+            )
+            print(f"  [{idx:2d}/{len(preguntas)}] {item['id']} ({item['tipo']}): {etiqueta_busq}")
+
+        # Mide el Recall tanto acotando a top-k chunks únicos como reuniendo todas las búsquedas del turno
+        ev_agente_top_k = evaluar_recall_consultas_agente(
+            preguntas=preguntas,
+            turnos_por_id=turnos_por_id,
+            top_k=top_k,
+            limitar_a_top_k=True,
+        )
+        ev_agente_efectivo = evaluar_recall_consultas_agente(
+            preguntas=preguntas,
+            turnos_por_id=turnos_por_id,
+            top_k=top_k,
+            limitar_a_top_k=False,
+        )
+
+        print(
+            f"\nRecall@{top_k} pregunta original : {ev_directo['aciertos']}/24 ({ev_directo['recall_at_k']*100:.1f}%)\n"
+            f"Recall@{top_k} agente (top-{top_k})    : {ev_agente_top_k['aciertos']}/24 ({ev_agente_top_k['recall']*100:.1f}%)\n"
+            f"Recall agente (todas sus queries) : {ev_agente_efectivo['aciertos']}/24 ({ev_agente_efectivo['recall']*100:.1f}%)"
+        )
+
+        # Clasificación de calidad de respuestas (RAG directo vs Agente) con LLM como juez
+        respuestas_rag_directo = cargar_o_generar_rag_directo(
+            indice=indice,
+            preguntas=preguntas,
+            modelo_llm=modelo_agente,
+            top_k=top_k,
+        )
+
+        # Prueba de conversación multiturno con preguntas de seguimiento
+        print("\nProbando conversación multiturno con preguntas de seguimiento...")
+        agente.reiniciar_conversacion()
+        traza_seguimiento = []
+        # Se encadenan turnos sin reiniciar el historial para verificar la resolución de pronombres
+        for turno_idx, msg_seg in enumerate(DIALOGO_SEGUIMIENTO_PRUEBA, start=1):
+            res_seg = agente.conversar(msg_seg)
+            traza_seguimiento.append(
+                {
+                    "turno": turno_idx,
+                    "pregunta_usuario": msg_seg,
+                    "uso_herramienta": res_seg.uso_herramienta,
+                    "consultas_formuladas": res_seg.consultas_formuladas,
+                    "respuesta": res_seg.respuesta,
+                }
+            )
+            print(f"  Turno {turno_idx}: '{msg_seg}' -> queries={res_seg.consultas_formuladas}")
+
+    # Reanuda una evaluación incompleta solo si corresponde al mismo modelo juez
+    ya_juzgadas: dict[str, dict] = {}
+    if RUTA_CALIDAD_JSON.exists():
+        prev_cal = json.loads(RUTA_CALIDAD_JSON.read_text(encoding="utf-8"))
+        prev_detalles = prev_cal.get("detalles", [])
+        if prev_cal.get("modelo_juez") == args.modelo_juez and 0 < len(prev_detalles) < len(preguntas):
+            ya_juzgadas = {e["id"]: e for e in prev_detalles}
+            print(f"\nReanudando evaluación del juez '{args.modelo_juez}' ({len(ya_juzgadas)}/{len(preguntas)} ya guardadas)...")
+
+    print(f"\nEvaluando calidad de respuestas (RAG directo vs Agente) con juez '{args.modelo_juez}'...")
     evaluaciones_calidad: list[dict] = []
     for idx, item in enumerate(preguntas, start=1):
         qid = item["id"]
+        if qid in ya_juzgadas:
+            registro_cal = ya_juzgadas[qid]
+            evaluaciones_calidad.append(registro_cal)
+            print(
+                f"  [{idx:2d}/{len(preguntas)}] {qid} (caché): "
+                f"RAG directo={registro_cal['rag_directo']['clasificacion']:<10} | "
+                f"Agente={registro_cal['agente']['clasificacion']:<10}"
+            )
+            continue
+
         veredicto = juzgar_par_respuestas(
             client=cliente_groq,
-            modelo_juez=args.modelo_llm,
+            modelo_juez=args.modelo_juez,
             item_pregunta=item,
             respuesta_rag_directo=respuestas_rag_directo[qid],
             respuesta_agente=turnos_por_id[qid].respuesta,
@@ -637,6 +762,15 @@ def main() -> None:
             "agente": veredicto["agente"],
         }
         evaluaciones_calidad.append(registro_cal)
+        # Guarda el avance tras cada pregunta para poder reanudar ante interrupciones de API
+        RUTA_CALIDAD_JSON.write_text(
+            json.dumps(
+                {"modelo_juez": args.modelo_juez, "detalles": evaluaciones_calidad},
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
         print(
             f"  [{idx:2d}/{len(preguntas)}] {qid}: "
             f"RAG directo={veredicto['rag_directo']['clasificacion']:<10} | "
@@ -660,36 +794,19 @@ def main() -> None:
         },
     }
 
-    # Prueba de conversación multiturno con preguntas de seguimiento
-    print("\nProbando conversación multiturno con preguntas de seguimiento...")
-    agente.reiniciar_conversacion()
-    traza_seguimiento: list[dict] = []
-    # Se encadenan turnos sin reiniciar el historial para verificar la resolución de pronombres
-    for turno_idx, msg_seg in enumerate(DIALOGO_SEGUIMIENTO_PRUEBA, start=1):
-        res_seg = agente.conversar(msg_seg)
-        traza_seguimiento.append(
-            {
-                "turno": turno_idx,
-                "pregunta_usuario": msg_seg,
-                "uso_herramienta": res_seg.uso_herramienta,
-                "consultas_formuladas": res_seg.consultas_formuladas,
-                "respuesta": res_seg.respuesta,
-            }
-        )
-        print(f"  Turno {turno_idx}: '{msg_seg}' -> queries={res_seg.consultas_formuladas}")
-
     generar_grafica_fase3(
-        top_k=args.top_k,
+        top_k=top_k,
         ev_directo=ev_directo,
         ev_agente_efectivo=ev_agente_efectivo,
         ev_agente_top_k=ev_agente_top_k,
         resumen_calidad_total=resumen_calidad["total"],
+        modelo_juez=args.modelo_juez,
     )
 
     guardar_informe_fase3(
-        config_chunking=args.config_chunking,
-        modelo_llm=args.modelo_llm,
-        top_k=args.top_k,
+        config_chunking=config_chunking,
+        modelo_llm=modelo_agente,
+        top_k=top_k,
         preguntas=preguntas,
         turnos_por_id=turnos_por_id,
         ev_directo=ev_directo,
@@ -698,11 +815,16 @@ def main() -> None:
         resumen_calidad=resumen_calidad,
         evaluaciones_calidad=evaluaciones_calidad,
         traza_seguimiento=traza_seguimiento,
+        modelo_juez=args.modelo_juez,
     )
 
     RUTA_CALIDAD_JSON.write_text(
         json.dumps(
-            {"resumen": resumen_calidad, "detalles": evaluaciones_calidad},
+            {
+                "modelo_juez": args.modelo_juez,
+                "resumen": resumen_calidad,
+                "detalles": evaluaciones_calidad,
+            },
             ensure_ascii=False,
             indent=2,
         ),
@@ -714,9 +836,10 @@ def main() -> None:
     RUTA_RESULTADOS_JSON.write_text(
         json.dumps(
             {
-                "configuracion_chunking": args.config_chunking,
-                "modelo_llm": args.modelo_llm,
-                "top_k": args.top_k,
+                "configuracion_chunking": config_chunking,
+                "modelo_llm": modelo_agente,
+                "modelo_juez": args.modelo_juez,
+                "top_k": top_k,
                 "decision_buscar": {
                     "en_dominio": {
                         "busco": sum(1 for p in dom_items if turnos_por_id[p["id"]].uso_herramienta),

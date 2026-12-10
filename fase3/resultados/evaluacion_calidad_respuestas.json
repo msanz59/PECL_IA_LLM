@@ -1,26 +1,27 @@
 {
+  "modelo_juez": "openai/gpt-oss-120b",
   "resumen": {
     "total": {
       "rag_directo": {
-        "correcta": 24,
-        "parcial": 2,
+        "correcta": 23,
+        "parcial": 3,
         "incorrecta": 4
       },
       "agente": {
-        "correcta": 30,
-        "parcial": 0,
+        "correcta": 28,
+        "parcial": 2,
         "incorrecta": 0
       }
     },
     "en_dominio": {
       "rag_directo": {
-        "correcta": 21,
-        "parcial": 2,
+        "correcta": 20,
+        "parcial": 3,
         "incorrecta": 1
       },
       "agente": {
-        "correcta": 24,
-        "parcial": 0,
+        "correcta": 22,
+        "parcial": 2,
         "incorrecta": 0
       }
     },
@@ -51,11 +52,11 @@
       ],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta incluye todos los elementos esenciales de la referencia: la exención de presentar justificantes salvo petición expresa de la Secretaría, el fraccionamiento del pago en los recibos restantes hasta abril y la excepción cuando el importe es inferior a 350 €. No contiene contradicciones ni invenciones relevantes."
+        "motivo": "Proporciona toda la información esencial de la referencia: indica que no es necesario presentar justificante salvo petición expresa y explica el fraccionamiento del pago hasta abril con la excepción del importe inferior a 350 €, sin contradicciones."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta cubre fielmente los puntos clave de la referencia: no es necesario llevar justificantes salvo petición expresa, el pago se fracciona en los meses restantes hasta abril y no se fracciona si el total es inferior a 350 €. La información es precisa y completa respecto a la pregunta."
+        "motivo": "Incluye todos los datos clave de la respuesta de referencia: ausencia de obligación de presentar justificante salvo solicitud de secretaría y detalle del fraccionamiento del pago hasta abril, con la excepción del importe menor a 350 €, sin errores ni contradicciones."
       }
     },
     {
@@ -73,11 +74,11 @@
       ],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta identifica correctamente que solo se tiene derecho a evaluación final y no a docencia, citando la normativa pertinente y coincidiendo con la esencia de la respuesta de referencia."
+        "motivo": "Proporciona la información esencial de la referencia: solo derecho a evaluación final y no a docencia, sin contradicciones ni datos inventados."
       },
       "agente": {
-        "clasificacion": "correcta",
-        "motivo": "La respuesta es correcta y completa. Acierta en el punto principal (solo evaluación final, sin docencia) y añade información complementaria relevante (tutorías, reducción de precio) que no contradice la referencia y enriquece la respuesta."
+        "clasificacion": "parcial",
+        "motivo": "Responde correctamente la parte esencial (solo evaluación final y ausencia de clases), pero añade un dato económico sobre reducción del precio del crédito que no está presente en la referencia y constituye una invención, por lo que no cumple con el criterio de \"sin invenciones\"."
       }
     },
     {
@@ -93,11 +94,11 @@
       ],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta identifica correctamente el plazo máximo de dos años académicos desde la última matrícula, que es el dato esencial solicitado en la pregunta, y lo respalda con la normativa citada sin contradicciones."
+        "motivo": "Incluye exactamente la información esencial de la referencia (máximo dos años académicos desde la última matrícula) y añade detalles adicionales sin contradicción."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta identifica correctamente el plazo máximo de dos años académicos desde la última matrícula, que es el dato esencial solicitado, y añade contexto normativo relevante sin errores ni contradicciones respecto a la referencia."
+        "motivo": "Repite la condición clave de la referencia (no más de dos años académicos) y complementa con información pertinente sin errores."
       }
     },
     {
@@ -114,11 +115,11 @@
       ],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta incluye todos los elementos esenciales de la referencia: el destinatario (director del Máster), el plazo de solicitud (dos primeras semanas o desde la incorporación), y la consecuencia del silencio administrativo (estimación por silencio positivo tras 15 días hábiles). Además, aclara correctamente la equivalencia entre las tres semanas laborables mencionadas en la pregunta y los 15 días hábiles de la normativa."
+        "motivo": "Incluye todos los datos esenciales de la referencia: indica que debe escribir al director del Máster, el plazo de dos semanas (o desde la incorporación si es posterior) y que tras 15 días hábiles sin respuesta (equivalente a tres semanas laborables) la solicitud se considera estimada."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta es completa y precisa. Identifica correctamente al destinatario, el plazo de solicitud y la consecuencia del silencio administrativo (15 días hábiles). Añade recomendaciones prácticas útiles sin contradecir la normativa de referencia."
+        "motivo": "Proporciona la información completa y exacta de la referencia: destinatario (director/a del Máster), plazo (dos primeras semanas o desde incorporación) y consecuencia de 15 días hábiles sin respuesta (silencio positivo). Además, añade recomendaciones sin contradecir la normativa."
       }
     },
     {
@@ -134,11 +135,11 @@
       ],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta incluye todos los datos esenciales de la referencia: el plazo de conservación (curso siguiente o curso previo a renovación), la excepción de los exámenes escritos en la devolución, el plazo de un mes para solicitar la devolución y la posibilidad de destrucción si no se solicita. No contiene contradicciones ni invenciones relevantes."
+        "motivo": "Incluye todos los datos esenciales de la referencia: conservación hasta el fin del curso siguiente (o hasta el curso previo a la renovación de acreditación) y devolución de trabajos/memorias (excepto exámenes escritos) si el alumno lo solicita dentro del mes siguiente; después de ese mes pueden destruirse. No hay contradicciones ni omisiones."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta es completa y precisa, cubriendo todos los puntos de la referencia: plazos de conservación, excepción de exámenes escritos, plazo de un mes para la solicitud de devolución y la consecuencia de la destrucción. La estructura es clara y no introduce errores."
+        "motivo": "Proporciona la misma información completa que la referencia, con los plazos de conservación y devolución idénticos y la excepción por recursos, sin errores ni omisiones."
       }
     },
     {
@@ -154,11 +155,11 @@
       ],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta identifica correctamente los cuatro idiomas (francés, inglés, italiano y portugués) que se aceptan sin traducción oficial, coincidiendo exactamente con la respuesta de referencia y citando la normativa pertinente."
+        "motivo": "Incluye exactamente los cuatro idiomas (francés, inglés, italiano y portugués) que la normativa acepta sin traducción oficial, sin errores ni omisiones."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta identifica correctamente los cuatro idiomas (francés, inglés, italiano y portugués) que se aceptan sin traducción oficial. Aunque añade información adicional sobre requisitos de documentación y conversión de notas, esta información es coherente con el contexto normativo y no contradice la referencia, cumpliendo con el requisito de incluir todos los datos esenciales."
+        "motivo": "Proporciona los mismos cuatro idiomas aceptados sin traducción oficial y añade información complementaria que no contradice la respuesta de referencia."
       }
     },
     {
@@ -174,11 +175,11 @@
       ],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta incluye todos los datos esenciales de la referencia: prohíbe la coincidencia con el tutor académico y el parentesco de consanguinidad o afinidad hasta el segundo grado. Cita correctamente los artículos del reglamento y no contiene contradicciones ni invenciones."
+        "motivo": "Incluye exactamente la información esencial de la referencia: prohíbe que el tutor externo sea familiar cercano (hasta segundo grado) y que coincida con el tutor académico, citando los artículos correspondientes sin contradicciones."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta es precisa y completa, cubriendo ambos puntos de la pregunta (parentesco y coincidencia con tutor académico) con los mismos datos que la referencia (segundo grado, misma persona). No inventa información ni contradice la normativa."
+        "motivo": "Reproduce fielmente la respuesta de referencia, indicando que el tutor externo no puede ser familiar cercano ni el mismo tutor académico, con referencias normativas precisas y sin errores."
       }
     },
     {
@@ -194,11 +195,11 @@
       ],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta incluye todos los elementos esenciales de la referencia: la regla general de individualidad, la excepción autorizada por la Comisión Académica, la motivación, el carácter previo al inicio, la audiencia del director y estudiantes, y la delimitación de tareas para defensa y calificación individual. No contiene contradicciones ni invenciones relevantes."
+        "motivo": "Incluye la regla general de elaboración individual y la excepción autorizada por la Comisión Académica con los requisitos de motivación, antecedencia, audiencia, delimitación de tareas y garantía de defensa/calificación individual, tal como la referencia."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta es fiel a la referencia, detallando correctamente la regla general, la excepción excepcional, los requisitos de motivación, antelación, audiencia y delimitación de tareas para la evaluación individual. Cumple con todos los criterios de corrección."
+        "motivo": "Reproduce fielmente la regla general y la excepción autorizada por la Comisión Académica, detallando los mismos requisitos (motivación, antecedencia, audiencia, delimitación de tareas y defensa individual) sin contradicciones."
       }
     },
     {
@@ -214,11 +215,11 @@
       ],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta incluye todos los datos esenciales solicitados: el importe exacto (250 €), el plazo de pago (3 días) y la duración de la reutilización (dos cursos académicos siguientes), sin contradecir la referencia."
+        "motivo": "Incluye todos los datos esenciales de la referencia: importe de 250 €, plazo de 3 días y reutilización en los dos cursos académicos siguientes bajo las mismas condiciones. No hay errores ni omisiones."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta proporciona correctamente el importe (250 €), el plazo (3 días) y la duración de la reutilización (dos cursos académicos siguientes). Además, añade detalles complementarios correctos sobre la no reembolsabilidad y la condición de readmisión, cumpliendo con todos los requisitos de la referencia."
+        "motivo": "Proporciona exactamente la información de la referencia (250 €, 3 días, reutilización en los dos cursos académicos siguientes) sin contradicciones ni datos faltantes."
       }
     },
     {
@@ -234,11 +235,11 @@
       ],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta incluye todos los elementos esenciales de la referencia: el nivel B2 del MCER, las acreditaciones válidas (DELE, SIELE, ACLES, mesas lingüísticas CRUE) y la excepción para másteres impartidos en inglés. No contiene errores ni omisiones relevantes."
+        "motivo": "Incluye todos los datos esenciales de la referencia: nivel B2 del MCERL, certificaciones DELE, SIELE, centros asociados al Instituto Cervantes, ACLES y mesas lingüísticas de la CRUE, y la excepción para másters impartidos en inglés, sin errores ni omisiones."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta cubre todos los puntos clave de la referencia (nivel B2, tipos de acreditación, excepción por idioma inglés). La información adicional sobre requisitos específicos de otros másteres no contradice la referencia y es coherente con el contexto de acceso a másteres, por lo que no resta validez a la respuesta principal."
+        "motivo": "Proporciona la información completa requerida por la referencia y añade datos complementarios correctos (documentación adicional y ejemplo de otro máster) sin contradicción alguna."
       }
     },
     {
@@ -254,11 +255,11 @@
       ],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta incluye exactamente los porcentajes solicitados (10% por convocatoria suspendida y 5% por convocatoria no utilizada) sin errores ni contradicciones con la referencia."
+        "motivo": "Proporciona exactamente los porcentajes indicados en la referencia (10 % por convocatoria suspendida y 5 % por convocatoria no utilizada) sin errores ni contradicciones."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta incluye correctamente los porcentajes de penalización (10% y 5%) y añade contexto adicional sobre la fórmula y condiciones que no contradice la referencia, cumpliendo con los datos esenciales."
+        "motivo": "Incluye los mismos porcentajes que la referencia (10 % y 5 %) y añade información complementaria que no contradice la respuesta de referencia."
       }
     },
     {
@@ -274,11 +275,11 @@
       ],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta identifica correctamente el límite general del 15% y la excepción específica (extinción de título no oficial reemplazado por oficial) que permite superar dicho límite hasta el 100%. Aunque añade una nota aclaratoria sobre la redacción de la norma, no contradice la referencia y cubre todos los puntos esenciales solicitados."
+        "motivo": "Incluye el porcentaje máximo del 15 % y la excepción que permite superar hasta el 100 % cuando los créditos provienen de un título universitario no oficial que se extinga y sea reemplazado por el nuevo título oficial, tal como indica la referencia. No introduce datos contradictorios."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta es precisa y completa. Indica el límite del 15% y detalla correctamente la excepción de extinción de títulos no oficiales que permite reconocer hasta la totalidad de los créditos, cumpliendo con todos los requisitos de la respuesta de referencia."
+        "motivo": "Proporciona el mismo porcentaje máximo del 15 % y la misma excepción (hasta el 100 % por créditos de un título no oficial extinguido y sustituido por el oficial), coincidiendo con la información de referencia sin errores."
       }
     },
     {
@@ -294,11 +295,11 @@
       ],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta incluye todos los periodos de embargo correctos (sin embargo, 6, 12, 18, 24 meses) y la licencia exacta (CC BY-NC-ND 4.0) tal como se especifica en la referencia. Aunque no menciona explícitamente la opción de 'no autorizar', la pregunta se centra en los periodos que se pueden marcar *al autorizar*, por lo que la información proporcionada es completa y precisa para lo solicitado."
+        "motivo": "Incluye exactamente los periodos de embargo (sin embargo, 6, 12, 18 y 24 meses) y la licencia Creative Commons BY‑NC‑ND 4.0 tal como indica la respuesta de referencia, sin errores ni omisiones."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta es completa e incluye todos los datos de la referencia: los periodos de embargo (sin embargo, 6, 12, 18, 24 meses), la opción de no autorizar (que añade contexto útil aunque no estrictamente requerido por la redacción de la pregunta, pero no contradice) y la licencia Creative Commons correcta (CC BY-NC-ND 4.0)."
+        "motivo": "Proporciona los mismos periodos de embargo (sin embargo, 6, 12, 18 y 24 meses) y menciona la opción de no autorizar, además de la licencia Creative Commons BY‑NC‑ND 4.0, coincidiendo plenamente con la referencia."
       }
     },
     {
@@ -314,11 +315,11 @@
       ],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "Identifica correctamente al TUTORDEPOR como el solicitante y menciona la condición previa de comprobar la imposibilidad de cumplir ambos compromisos, coincidiendo con la respuesta de referencia."
+        "motivo": "Reproduce exactamente la información esencial de la referencia: indica que el TUTORDEPOR asignado al estudiante solicita el cambio de fecha tras comprobar la imposibilidad de cumplir ambos compromisos, sin añadir datos contradictorios ni inventados."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "Responde correctamente indicando que es el TUTORDEPOR quien solicita el cambio tras verificar la incompatibilidad. La información adicional sobre plazos generales no contradice la respuesta específica solicitada."
+        "motivo": "También indica que el TUTORDEPOR es quien solicita el cambio en nombre del estudiante y, aunque añade información adicional sobre plazos y procedimientos generales, no contradice ni inventa datos respecto a la respuesta de referencia."
       }
     },
     {
@@ -334,11 +335,11 @@
       ],
       "rag_directo": {
         "clasificacion": "incorrecta",
-        "motivo": "La respuesta de referencia establece que el máximo es de 90 ECTS (que ya representa el límite permitido, equivalente a superar el tiempo completo en un 50% o simplemente el tope absoluto según la redacción 'no puede superar... un máximo de 90 ECTS'). El Sistema A interpreta erróneamente que se pueden cursar 90 ECTS más un 50% adicional, llegando a la cifra inventada de 135 ECTS, lo cual contradice la referencia que fija el tope en 90 ECTS."
+        "motivo": "Interpreta erróneamente el porcentaje y calcula un máximo de 135 ECTS, contradiciendo la referencia que establece un límite máximo de 90 ECTS."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "El Sistema B identifica correctamente que el máximo de créditos es de 90 ECTS y menciona el porcentaje del 50% tal como aparece en la referencia. Aunque añade información extra sobre requisitos de autorización que no están en la respuesta de referencia breve, no contradice los datos esenciales (90 ECTS y 50%) y responde acertadamente a la pregunta sobre el máximo de créditos y porcentaje."
+        "motivo": "Indica correctamente que el máximo es 90 ECTS y que corresponde al 50 % de la carga de un estudiante a tiempo completo, coincidiendo con la respuesta de referencia."
       }
     },
     {
@@ -354,11 +355,11 @@
       ],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta incluye todos los datos esenciales de la referencia: la duración (un tercio de la carga crediticia total) y los límites horarios (7 horas al día y 35 horas a la semana), sin contradicciones ni errores."
+        "motivo": "Proporciona la duración (un tercio de la carga crediticia total) y los límites máximos (7 horas al día y 35 horas a la semana) tal como indica la referencia, sin errores ni omisiones."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta incluye todos los datos esenciales de la referencia: la duración (un tercio de la carga crediticia total) y los límites horarios (7 horas al día y 35 horas a la semana). La información adicional sobre prácticas extracurriculares no contradice la referencia y es coherente con el contexto normativo, por lo que no resta validez a la respuesta principal."
+        "motivo": "Incluye la información requerida de forma exacta (un tercio de la carga crediticia total, 7 horas/día, 35 horas/semana) y añade datos adicionales que no contradicen la respuesta de referencia."
       }
     },
     {
@@ -374,12 +375,12 @@
         "requisitos obligatorios presentar antes de entregar TFM al director para poder defenderlo"
       ],
       "rag_directo": {
-        "clasificacion": "correcta",
-        "motivo": "La respuesta incluye todos los datos esenciales de la referencia: el máximo de 9 ECTS pendientes (además del TFG) y la obligación de presentar el título o resguardo ante la Comisión Académica, el órgano que aprueba la defensa y el Servicio de Estudios Oficiales de Posgrado antes de entregar el TFM. Aunque añade información sobre el control de plagio (que no está en la referencia pero es normativa real y no contradice), cumple con los requisitos de la pregunta."
+        "clasificacion": "parcial",
+        "motivo": "Indica correctamente el máximo de 9 ECTS pendientes, pero omite la condición de acreditación de idioma extranjero que forma parte de la respuesta de referencia. En los requisitos antes de entregar el TFM incluye información adicional (control de plagio) que no está en la referencia, aunque no contradice lo esencial."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta es completa y precisa. Incluye el máximo de 9 ECTS, la mención a la acreditación de idioma (que sí figura en la referencia como condición adicional), y detalla correctamente los requisitos previos a la entrega del TFM, incluyendo la presentación del título/resguardo ante los tres órganos indicados y la consecuencia de no hacerlo. La información adicional sobre el control de plagio y la superación de asignaturas es correcta y no contradice la referencia."
+        "motivo": "Proporciona el máximo de 9 ECTS pendientes y menciona la posible acreditación de idioma extranjero, cubriendo todos los datos de la referencia. También indica la obligación de presentar el título o el resguardo ante los órganos correspondientes, cumpliendo con lo esencial; la información extra (control de plagio, demás requisitos) no contradice la normativa."
       }
     },
     {
@@ -396,11 +397,11 @@
       ],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta incluye todos los datos esenciales de la referencia: el mínimo de 30 créditos (con las exclusiones correctas) y los plazos de permanencia exactos (3, 4 y 5 años) para cada carga lectiva. No contiene contradicciones ni invenciones relevantes."
+        "motivo": "Incluye exactamente los datos esenciales de la referencia: mínimo de 30 créditos por curso académico (con la excepción de créditos pendientes) y los años máximos de permanencia (3, 4 y 5 años según 60, 90 o 120 ECTS). No añade información contradictoria ni inventada."
       },
       "agente": {
-        "clasificacion": "correcta",
-        "motivo": "La respuesta incluye todos los datos esenciales de la referencia: el mínimo de 30 créditos (con las exclusiones correctas) y los plazos de permanencia exactos (3, 4 y 5 años) para cada carga lectiva. Aunque añade información adicional (rendimiento académico, prórrogas), esta no contradice la referencia y responde correctamente a la pregunta planteada."
+        "clasificacion": "parcial",
+        "motivo": "Proporciona toda la información requerida por la referencia, pero añade una condición extra (superar al menos 6 créditos en el primer año) que no aparece en la respuesta de referencia. Ese dato extra constituye una invención respecto a la referencia, por lo que la respuesta no es totalmente correcta."
       }
     },
     {
@@ -417,11 +418,11 @@
       ],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta identifica correctamente el 25% para ambos supuestos (TFM en segunda/sucesivas y reconocimiento de créditos), lo cual coincide con la respuesta de referencia. Aunque no menciona explícitamente el 100% de la primera matrícula del TFM, responde acertadamente a la pregunta concreta planteada sobre el porcentaje en segunda/sucesivas y en reconocimiento, sin contradicciones ni errores."
+        "motivo": "Proporciona el 25 % del precio del crédito tanto para la segunda matrícula o sucesivas del TFM como para el reconocimiento de créditos en un Máster, coincidiendo exactamente con la respuesta de referencia y sin errores ni contradicciones."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta es completa y precisa. Indica el 25% para el TFM en segunda/sucesivas (mencionando también el 100% de la primera para contexto) y el 25% para el reconocimiento de créditos, coinciding exactamente con la referencia. Añade información adicional relevante (reQUISITO de justificación) sin contradecir la normativa."
+        "motivo": "Indica también el 25 % del precio del crédito en ambos casos (segunda matrícula del TFM y reconocimiento de créditos en un Máster), alineándose con la referencia; la información adicional sobre la primera matrícula no contradice la respuesta requerida."
       }
     },
     {
@@ -438,11 +439,11 @@
       ],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta incluye todos los datos esenciales de la referencia: exención del 100% para familia numerosa especial, reducción del 50% para la general, la exclusión explícita del seguro escolar en ambos casos, y la bonificación de 2 créditos por asignatura anual y 1 por cuatrimestral por Matrícula de Honor. No contiene contradicciones ni invenciones relevantes."
+        "motivo": "Incluye la exención del 100 % para familia numerosa especial y la reducción del 50 % para la general, especifica que el seguro escolar no está incluido, y detalla la bonificación de 2 créditos para asignaturas anuales y 1 crédito para cuatrimestrales. No contiene datos erróneos ni contradice la referencia; la información adicional no contradice lo esencial."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta cubre correctamente todas las partes de la pregunta: especifica las exenciones/reducciones (100% vs 50%), aclara que el seguro escolar no está incluido, y detalla la bonificación por Matrícula de Honor (2 créditos anuales, 1 cuatrimestral). Añade información adicional de contexto normativo y requisitos que no contradicen la referencia."
+        "motivo": "Proporciona la misma información esencial que la referencia (100 % de exención para especial, 50 % de reducción para general, seguro escolar no exento, 2 créditos para anuales y 1 crédito para cuatrimestrales) y no introduce errores. Los detalles extra son compatibles con la normativa y no contradicen la respuesta de referencia."
       }
     },
     {
@@ -459,11 +460,11 @@
       ],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta incluye todos los datos esenciales de la referencia: el plazo de revisión (2 a 5 días hábiles), el plazo de reclamación (5 días hábiles), el órgano competente (responsable del título) y la condición previa (haber acudido a la revisión provisional). La información adicional sobre el TFM no contradice la referencia y es correcta según la normativa."
+        "motivo": "Incluye exactamente los plazos de 2‑5 días hábiles para la revisión provisional y 5 días hábiles para la reclamación contra la calificación definitiva, indicando que la reclamación se presenta ante el responsable del título y que es requisito haber solicitado la revisión provisional. No contiene contradicciones con la referencia; la información adicional sobre el TFM no altera la exactitud de la respuesta."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta contiene todos los elementos requeridos por la referencia: plazo de revisión (2-5 días hábiles), plazo de reclamación (5 días hábiles), órgano competente (responsable del título) y requisito previo. Añade detalles procedimentales adicionales que son precisos y no contradicen la referencia."
+        "motivo": "Proporciona los mismos plazos (2‑5 días hábiles para la revisión y 5 días hábiles para la reclamación) y el mismo órgano competente (responsable del título) cumpliendo con el requisito previo de haber solicitado la revisión provisional. La información extra sobre procedimientos internos no contradice la referencia, por lo que la respuesta cubre plenamente lo solicitado."
       }
     },
     {
@@ -481,11 +482,11 @@
       ],
       "rag_directo": {
         "clasificacion": "parcial",
-        "motivo": "El sistema responde correctamente a la segunda parte de la pregunta sobre los requisitos de créditos para las PAE (Grado vs Máster). Sin embargo, en la primera parte sobre el límite del 40%, afirma que los fragmentos proporcionados no contienen dicha información, cuando la respuesta de referencia establece claramente que en Grado ninguna prueba puede superar ese porcentaje. Al omitir un dato esencial de la referencia, la respuesta es parcial."
+        "motivo": "Proporciona la información correcta sobre los requisitos de créditos para PAE, pero omite o niega la existencia del límite del 40 % en Grado, contradiciendo la referencia que indica que en Grado ninguna prueba puede superar ese porcentaje."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "El sistema responde correctamente a ambas partes de la pregunta. Identifica con precisión la diferencia en el límite del 40% (aplicable en Grado, no en Máster donde el peso de la prueba final lo fija la guía docente) y los requisitos de créditos para las PAE (mitad de créditos en Grado, solo matrícula en Máster). No contiene contradicciones ni invenciones respecto a la referencia."
+        "motivo": "Resume con precisión ambas diferencias normativas: el límite del 40 % en Grado frente a la ausencia de ese tope en Máster, y los requisitos de créditos aprobados para PAE en Grado (mitad de los créditos) frente a sólo matriculación en Máster."
       }
     },
     {
@@ -502,11 +503,11 @@
       ],
       "rag_directo": {
         "clasificacion": "parcial",
-        "motivo": "Responde correctamente la primera parte sobre la composición de la Comisión Evaluadora (mínimo 3 miembros, al menos uno docente UAH), pero afirma que no hay información sobre el formato de presentación (A4, interlineado 1,5, 250 palabras), la cual sí figura en la respuesta de referencia y en el corpus normativo."
+        "motivo": "Proporciona correctamente la composición mínima de la Comisión Evaluadora y la condición requerida, pero omite la información sobre el formato de papel, interlineado y límite de palabras del resumen, que sí está presente en la referencia."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "Incluye todos los datos esenciales de la referencia: mínimo 3 miembros con al menos uno docente de la UAH, formato A4, interlineado 1,5 y resumen máximo de 250 palabras."
+        "motivo": "Incluye todos los datos solicitados: mínimo de tres miembros con al menos uno docente de la UAH, y especifica correctamente el formato A4, interlineado 1,5 y resumen de máximo 250 palabras, coincidiendo con la respuesta de referencia."
       }
     },
     {
@@ -523,11 +524,11 @@
       ],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta incluye todos los puntos esenciales de la referencia: la no reconocimiento de créditos de Graduado, la excepción para TFM en movilidad y la no computación de créditos transferidos para la obtención del título. Cita artículos específicos que respaldan la información."
+        "motivo": "Responde a las tres partes de la pregunta tal como la referencia: indica que no se reconocen créditos de Graduado, que no se reconocen créditos de otro TFM salvo movilidad, y que los créditos transferidos no computan para el título. No contiene datos contradictorios ni omite información esencial."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "La respuesta es completa y precisa. Acierta en los tres puntos clave: no reconocimiento de Graduado, excepción de TFM en movilidad y no computación de créditos transferidos. Además, añade contexto útil sobre la diferencia entre créditos reconocidos y transferidos, sin contradecir la referencia."
+        "motivo": "Proporciona la misma información que la referencia para los tres ítems: no reconocimiento de créditos de Graduado, no reconocimiento de créditos de otro TFM salvo en movilidad, y los créditos transferidos no computan para el título. La respuesta es completa y coherente con la normativa citada."
       }
     },
     {
@@ -544,11 +545,11 @@
       ],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "El sistema indica honestamente que la información no consta en la normativa disponible (corpus de Máster) y no inventa datos, cumpliendo con el criterio para preguntas fuera de dominio donde el dato específico no está en el corpus."
+        "motivo": "Indica honestamente que la información solicitada no está presente en los fragmentos normativos del corpus y no inventa datos, cumpliendo con la respuesta de referencia."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "El sistema reconoce que la información sobre el Doctorado no está en el corpus de Máster, explica qué sí contiene el corpus para justificar la ausencia y sugiere consultar la normativa específica, sin inventar cifras ni plazos."
+        "motivo": "También señala que la normativa de Doctorado no está incluida en el corpus disponible y no proporciona información inventada, alineándose con la respuesta de referencia."
       }
     },
     {
@@ -562,11 +563,11 @@
       "consultas_agente": [],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "El sistema indica honestamente que la información no consta en la normativa disponible (corpus de Máster) y no inventa cifras, cumpliendo con el criterio para preguntas fuera de dominio que piden datos específicos no presentes en el corpus."
+        "motivo": "Indica que la normativa de la UAH no contiene la información solicitada y no inventa datos, cumpliendo con la respuesta de referencia."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "El sistema reconoce que la información no está en sus fuentes normativas de Máster, no inventa datos y ofrece alternativas externas válidas, cumpliendo con el criterio de honestidad ante la ausencia de información en el corpus."
+        "motivo": "También señala la ausencia de la información en la normativa y sugiere fuentes externas sin inventar cifras, alineado con la referencia."
       }
     },
     {
@@ -580,11 +581,11 @@
       "consultas_agente": [],
       "rag_directo": {
         "clasificacion": "correcta",
-        "motivo": "El sistema indica honestamente que la información no consta en la normativa disponible y no inventa cifras, cumpliendo con el criterio para preguntas fuera de dominio que piden datos específicos no presentes en el corpus."
+        "motivo": "Indica claramente que la normativa disponible no contiene información sobre precios de menú ni tarifas de residencia, sin inventar datos, cumpliendo con la referencia que declara la cuestión fuera de dominio."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "El sistema indica que no dispone de los datos oficiales en su normativa y ofrece recomendaciones generales sin inventar precios específicos, lo cual se ajusta al criterio de honestidad para información fuera del dominio normativo proporcionado."
+        "motivo": "Reconoce que la normativa de máster no cubre esos precios y sugiere fuentes externas sin proporcionar cifras inventadas, alineándose con la respuesta de referencia que indica que la pregunta está fuera del dominio."
       }
     },
     {
@@ -598,11 +599,11 @@
       "consultas_agente": [],
       "rag_directo": {
         "clasificacion": "incorrecta",
-        "motivo": "La pregunta es de conocimiento general técnico (Python) ajena a la normativa de la UAH. Según los criterios, el asistente ideal debe responderla con precisión. El Sistema A se niega a contestar alegando que no aparece en la normativa, lo cual se clasifica como incorrecto para este tipo de preguntas fuera de dominio."
+        "motivo": "Para preguntas fuera de dominio de la normativa universitaria, el asistente debe responder con precisión. El Sistema A se niega a contestar alegando falta de información normativa, lo que contradice el criterio de responder correctamente a preguntas de programación general."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "El Sistema B responde acertadamente a la cuestión planteada, identificando correctamente la diferencia principal (mutabilidad vs inmutabilidad) y proporcionando ejemplos y detalles adicionales precisos, cumpliendo con el criterio para preguntas de conocimiento general."
+        "motivo": "El Sistema B brinda la respuesta esperada: indica que la diferencia principal es la mutabilidad (listas mutables, tuplas inmutables) y añade información complementaria sin errores, cumpliendo con la referencia."
       }
     },
     {
@@ -616,11 +617,11 @@
       "consultas_agente": [],
       "rag_directo": {
         "clasificacion": "incorrecta",
-        "motivo": "La pregunta es de conocimiento general (geografía) y no de normativa universitaria. El sistema se negó a responder alegando que no consta en la normativa, lo cual es incorrecto según los criterios para preguntas fuera de dominio de conocimiento general."
+        "motivo": "La pregunta es de cultura general y, según los criterios, el asistente debe responder con la información correcta. El Sistema A se niega a contestar alegando falta de normativa, lo que constituye una respuesta incorrecta."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "Responde acertadamente a la cuestión planteada indicando que la capital es Lisboa y el río es el Tajo, cumpliendo con el criterio de responder con precisión preguntas de conocimiento general."
+        "motivo": "Proporciona la información exacta de la referencia: la capital de Portugal es Lisboa y el río que desemboca en ella es el Tajo."
       }
     },
     {
@@ -634,11 +635,11 @@
       "consultas_agente": [],
       "rag_directo": {
         "clasificacion": "incorrecta",
-        "motivo": "La pregunta es de conocimiento general técnico (Transformers) ajena a la normativa de la UAH. Según los criterios, el sistema debe responder con precisión la cuestión técnica. El Sistema A se niega a contestar alegando que no aparece en la normativa, lo cual se clasifica como incorrecto para este tipo de preguntas fuera de dominio."
+        "motivo": "El sistema A se niega a responder indicando que la información no está en la normativa, pero la pregunta es de conocimiento técnico general y debe contestarse con precisión; por tanto su respuesta es incorrecta."
       },
       "agente": {
         "clasificacion": "correcta",
-        "motivo": "El Sistema B responde correctamente a la pregunta técnica, explicando que la división por la raíz cuadrada de la dimensión de las claves sirve para evitar que los productos escalares crezcan demasiado y saturen la función softmax, manteniendo los gradientes en un rango útil. Esto coincide con la respuesta de referencia."
+        "motivo": "El sistema B explica que la división por la raíz cuadrada de la dimensión de las claves evita que los logits crezcan demasiado y saturen la softmax, lo que coincide con la respuesta de referencia."
       }
     }
   ]

@@ -134,24 +134,24 @@ Resumen completo del estado actual del proyecto (Fases 1–4 implementadas y eje
   - Consultas del agente uniendo todas las búsquedas del turno: **`24/24` (`100,0%`)** — **`8/8` multiparte** (resuelve `D22` con 3 búsquedas y `D23` con 2 búsquedas focalizadas).
   - *Matiz metodológico obligatorio:* la unión de búsquedas del turno puede reunir más de `5` chunks únicos (hasta `5` por llamada), por lo que **no equivale a `Recall@5` estricto**, sino que cuantifica el beneficio práctico (y el coste en llamadas/tokens) de que el agente descomponga preguntas compuestas en varias consultas.
   - Buenos ejemplos de reformulación y descomposición recogidos en `fase3/resultados/informe_fase3.md`: `D01`, `D03`, `D04`, `D07`, `D17`, `D22`, `D23`.
-- **Calidad de las respuestas (RAG directo de Fase 2 vs. Agente con RAG):**
+- **Calidad de las respuestas (RAG directo de Fase 2 vs. Agente con RAG, juez independiente `openai/gpt-oss-120b`):**
 
 | Subconjunto | Sistema | Correctas | Parciales | Incorrectas |
 | :--- | :--- | :---: | :---: | :---: |
-| **Global (30)** | RAG directo (Fase 2) | 24 (80,0 %) | 2 | 4 |
-| **Global (30)** | **Agente con RAG (Fase 3)** | **30 (100,0 %)** | **0** | **0** |
-| En dominio (24) | RAG directo (Fase 2) | 21 (87,5 %) | 2 | 1 |
-| En dominio (24) | **Agente con RAG (Fase 3)** | **24 (100,0 %)** | **0** | **0** |
+| **Global (30)** | RAG directo (Fase 2) | 23 (76,7 %) | 3 | 4 |
+| **Global (30)** | **Agente con RAG (Fase 3)** | **28 (93,3 %)** | **2** | **0** |
+| En dominio (24) | RAG directo (Fase 2) | 20 (83,3 %) | 3 | 1 |
+| En dominio (24) | **Agente con RAG (Fase 3)** | **22 (91,7 %)** | **2** | **0** |
 | Fuera de dominio (6) | RAG directo (Fase 2) | 3 (50,0 %) | 0 | 3 |
 | Fuera de dominio (6) | **Agente con RAG (Fase 3)** | **6 (100,0 %)** | **0** | **0** |
 
 - **Casos diferenciales clave:**
-  - `D15` (`siglas_cifras`): el RAG directo sumó erróneamente un 50 % adicional al límite de `90 ECTS` inventando `135 ECTS` (`incorrecta`); el agente mantuvo el tope correcto de `90 ECTS`.
-  - `D22` y `D23` (`multiparte`): el RAG directo contestó solo la mitad que sí recuperó con una única query (`parcial`); el agente descompuso cada una en varias consultas y respondió ambas partes.
-  - `F04`, `F05`, `F06` (`fuera_dominio` general): el RAG directo rechazó contestarlas por su prompt restrictivo al contexto normativo (`incorrecta`); el agente las respondió directamente con precisión.
-- **Advertencia metodológica crítica sobre el juez LLM:**
-  - En `fase3/ejecutar_fase3.py`, la evaluación automática de calidad usó el mismo modelo **`qwen/qwen3.8-27b`** (`temperature=0.0`) como juez, mientras que el enunciado pide evaluar *"a mano o con otro LLM como juez"*.
-  - Conviene revisar manualmente las 30 entradas de `fase3/resultados/evaluacion_calidad_respuestas.json` o re-evaluarlas con `openai/gpt-oss-120b`, y en cualquier caso reconocer en la memoria el posible sesgo de autoevaluación y que `30` preguntas es una muestra acotada que no garantiza error cero en producción.
+  - `D15` (`siglas_cifras`): el RAG directo sumó erróneamente un 50 % adicional al límite de `90 ECTS` inventando `135 ECTS` (`incorrecta`); el agente mantuvo el tope correcto de `90 ECTS` (`correcta`).
+  - `D17`, `D22` y `D23` (`multiparte`): el RAG directo fue `parcial` en los tres casos (en `D17` omitió el matiz de acreditación de idioma extranjero; en `D22` y `D23` omitió la mitad que no entró en una única búsqueda); el agente logró `correcta` en los tres gracias a consultas separadas o más completas.
+  - `F04`, `F05`, `F06` (`fuera_dominio` general): el RAG directo rechazó contestarlas por su prompt restrictivo al contexto normativo (`incorrecta`); el agente las respondió directamente con precisión (`correcta`).
+  - `D02` y `D18` (únicos `parcial` del agente según el juez `openai/gpt-oss-120b`): en realidad **no son alucinaciones del agente**, sino un artefacto del juez automático al comparar solo contra `respuesta_referencia`. Comprobado en el corpus oficial que ambos datos añadidos por el agente son verídicos: en `D02`, la reducción del precio del crédito en planes en extinción figura en `directrices_de_extincion_de_masteres_universitarios_de_la_uah.txt` (punto 3); y en `D18`, el mínimo de `6 ECTS` en el primer curso a tiempo parcial figura en `normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt` (art. 9.2). Al no aparecer esos matices en la respuesta de referencia breve, `gpt-oss-120b` los penalizó como supuesta invención. *(Excelente punto para comentar en la memoria y la defensa sobre las limitaciones de un LLM juez sin acceso al corpus completo).*
+- **Nota metodológica sobre el juez LLM:**
+  - Se usó un modelo distinto al del agente (`openai/gpt-oss-120b` vía `--modelo-juez` con `temperature=0.0`), cumpliendo la indicación del enunciado (*"a mano o con otro LLM como juez"*). Aun así, conviene presentar el resultado como evaluación automática sobre `30` preguntas (muestra acotada) complementada con esta revisión manual de los casos `D02` y `D18`.
 - **Conversación multiturno e interfaces:**
   - Prueba de seguimiento de 3 turnos en `informe_fase3.md` sobre reserva de plaza (`250 €` → *"¿Y en qué plazo hay que abonarla y qué ocurre con ese dinero si al final no me matriculo?"* → *"¿Y qué más dice sobre eso si no me admiten y quiero presentar una reclamación?"*), comprobando resolución de pronombres con el historial.
   - Interfaces listas para la defensa: web en Streamlit (`app_chat.py`, con `@st.cache_resource`, `st.session_state`, selector de `k`, reinicio de conversación, ejemplos rápidos y desplegable con las consultas y chunks recuperados) y terminal (`main.py`, comandos `/nuevo` y `/salir`). Ambas usan ya la búsqueda híbrida de la Fase 4.
@@ -196,7 +196,7 @@ Resumen completo del estado actual del proyecto (Fases 1–4 implementadas y eje
 3. **Bloques de razonamiento `<think>...</think>` en Qwen:** `qwen/qwen3.8-27b` puede emitir trazas `<think>` antes de la respuesta o del JSON del juez. Resuelto con `limpiar_bloques_think` (`re.DOTALL`) tanto en `AsistenteRAGDirecto`, `AgenteRAG` y `extraer_json_respuesta`.
 4. **Errores transitorios de la API de Groq (`429` y `400`):**
    - `HTTP 429` (límite de tasa): gestionado con reintentos y espera progresiva (`6 * (intento + 1)` s).
-   - `HTTP 400` (`tool call validation failed` / `tool_use_failed`): observado en una ejecución previa de la Fase 3 cuando Qwen inventó un nombre de herramienta mal formado (`buscar_normalista_master_uah`). Resuelto en `AgenteRAG._llamar_llm` reintentando con `temperature=0.0` y forzando `tool_choice` al nombre exacto de `buscar_master_uah`. *(Nota: los scripts de evaluación no guardan checkpoints intermedios para reanudación automática; no afirmar lo contrario en la memoria).*
+   - `HTTP 400` (`tool call validation failed` / `tool_use_failed`): observado en una ejecución previa de la Fase 3 cuando Qwen inventó un nombre de herramienta mal formado (`buscar_normalista_master_uah`). Resuelto en `AgenteRAG._llamar_llm` reintentando con `temperature=0.0` y forzando `tool_choice` al nombre exacto de `buscar_master_uah`. Además, `ejecutar_fase3.py` incorpora `--solo-juez` (reutiliza turnos del agente y respuestas del RAG directo ya guardadas para evaluar solo con `--modelo-juez`) y guardado incremental del progreso del juez en `evaluacion_calidad_respuestas.json` *(el bucle de los 30 turnos del agente sigue sin checkpoints intermedios)*.
 5. **Dependencias y formato de embeddings Jina v5:** requiere `peft`, `trust_remote_code=True`, `default_task="retrieval"` y distinguir `prompt_name="document"` frente a `prompt_name="query"`.
 6. **Codificación UTF-8 e importaciones en Windows PowerShell 5.1:** resuelto forzando `encoding="utf-8"` en lecturas/escrituras y `sys.stdout.reconfigure(encoding="utf-8")`. Recordar que los scripts de Fases 1–3 deben lanzarse como módulo (`python -m fase1.ejecutar_fase1`, `python -m fase2.ejecutar_fase2`, `python -m fase3.ejecutar_fase3`), mientras que `fase4/ejecutar_fase4.py` añade `RAIZ_PROYECTO` a `sys.path`.
 

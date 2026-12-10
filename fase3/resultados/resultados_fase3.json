@@ -1,6 +1,7 @@
 {
   "configuracion_chunking": "recursivo_1000_200",
   "modelo_llm": "qwen/qwen3.8-27b",
+  "modelo_juez": "openai/gpt-oss-120b",
   "top_k": 5,
   "decision_buscar": {
     "en_dominio": {
@@ -1530,25 +1531,25 @@
   "resumen_calidad": {
     "total": {
       "rag_directo": {
-        "correcta": 24,
-        "parcial": 2,
+        "correcta": 23,
+        "parcial": 3,
         "incorrecta": 4
       },
       "agente": {
-        "correcta": 30,
-        "parcial": 0,
+        "correcta": 28,
+        "parcial": 2,
         "incorrecta": 0
       }
     },
     "en_dominio": {
       "rag_directo": {
-        "correcta": 21,
-        "parcial": 2,
+        "correcta": 20,
+        "parcial": 3,
         "incorrecta": 1
       },
       "agente": {
-        "correcta": 24,
-        "parcial": 0,
+        "correcta": 22,
+        "parcial": 2,
         "incorrecta": 0
       }
     },
