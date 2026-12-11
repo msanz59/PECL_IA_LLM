@@ -1,0 +1,1417 @@
+{
+  "configuracion_chunking": "recursivo_1000_200",
+  "modelo_llm": "qwen/qwen3.8-27b",
+  "top_k": 5,
+  "respuestas": [
+    {
+      "id": "D01",
+      "en_dominio": true,
+      "tipo": "parafraseada",
+      "pregunta": "Cuando a un alumno de máster le rechazan la ayuda económica estatal que había pedido al matricularse, ¿tiene que llevar él mismo algún justificante a secretaría y cómo se abona lo que debe?",
+      "respuesta_referencia": "No tiene que presentar el justificante de solicitud ni la resolución denegatoria salvo que se lo pida expresamente la Secretaría de Estudiantes de Posgrado y Formación Permanente. Una vez que Secretaría tiene constancia de la denegación, regulariza la matrícula fraccionando el pago en los recibos que queden hasta abril, salvo que el importe total sea inferior a 350 €, en cuyo caso no se fracciona.",
+      "respuesta": "Basándome en los fragmentos normativos proporcionados de la Universidad de Alcalá (UAH), la respuesta a tu consulta es la siguiente:\n\n**1. ¿Tiene que llevar el alumno algún justificante a secretaría?**\n**No.** Según el **Fragmento 1** (Documento: *Ayudas, Exenciones, Reducciones y Bonificaciones en Estudios de Máster Universitario*), **no hay que presentar** el justificante de haber solicitado la beca MEC, ni la credencial de becario/a, ni la resolución por la que se deniega la beca.\n*   *Excepción:* Solo se deberá presentar dicha documentación si la **Secretaría de Estudiantes de Posgrado y Formación Permanente** lo pide expresamente.\n\n**2. ¿Cómo se abona lo que debe?**\nSegún los **Fragmentos 2 y 4** (Documento: *Ayudas, Exenciones, Reducciones y Bonificaciones en Estudios de Máster Universitario*), el procedimiento es el siguiente:\n\n*   **Obligación de pago:** El estudiante está obligado a abonar el importe total de la matrícula que realizó.\n*   **Fraccionamiento:** La universidad recalculará el importe a pagar y lo fraccionará en **pago fraccionado**. El número de recibos será igual al número de meses que resten **hasta abril**.\n*   **Excepción al fraccionamiento:** No se aplicará el fraccionamiento de pago si el importe total de la matrícula es **inferior a 350€** (en cuyo caso se abonaría de una sola vez).\n*   **Consecuencias del impago:** La falta de pago genera una deuda a favor de la universidad. Este abono es una condición previa para:\n    *   La matrícula posterior en el mismo u otros estudios de la UAH.\n    *   El acceso a servicios académicos.\n    *   La expedición de títulos y certificados.\n\n**Nota importante:** Según el **Fragmento 3** (Documento: *Normativa de Matrícula y Permanencia...*), la denegación o revocación de la beca **no** se considera un motivo para solicitar la anulación de la matrícula.",
+      "tokens_entrada": 1356,
+      "tokens_salida": 469,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.6958,
+          "chunk_id": 6,
+          "documento": "ayudas_exenciones_reducciones_y_bonificaciones_en_estudios_de_mas.txt",
+          "titulo_documento": "Ayudas, Exenciones, Reducciones y Bonificaciones en Estudios de Máster Universitario (UAH)"
+        },
+        {
+          "posicion": 2,
+          "score": 0.6744,
+          "chunk_id": 5,
+          "documento": "ayudas_exenciones_reducciones_y_bonificaciones_en_estudios_de_mas.txt",
+          "titulo_documento": "Ayudas, Exenciones, Reducciones y Bonificaciones en Estudios de Máster Universitario (UAH)"
+        },
+        {
+          "posicion": 3,
+          "score": 0.6601,
+          "chunk_id": 54,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 4,
+          "score": 0.6585,
+          "chunk_id": 7,
+          "documento": "ayudas_exenciones_reducciones_y_bonificaciones_en_estudios_de_mas.txt",
+          "titulo_documento": "Ayudas, Exenciones, Reducciones y Bonificaciones en Estudios de Máster Universitario (UAH)"
+        },
+        {
+          "posicion": 5,
+          "score": 0.633,
+          "chunk_id": 22,
+          "documento": "ayudas_exenciones_reducciones_y_bonificaciones_en_estudios_de_mas.txt",
+          "titulo_documento": "Ayudas, Exenciones, Reducciones y Bonificaciones en Estudios de Máster Universitario (UAH)"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "en_dominio": true,
+      "tipo": "parafraseada",
+      "pregunta": "Si un posgrado oficial va a desaparecer y tengo que repetir una materia que ya cursé sin aprobar el año anterior, ¿sigo teniendo clases normales o solo me dejan presentarme al examen?",
+      "respuesta_referencia": "Solo tienen derecho a recibir docencia quienes se matriculen en la asignatura por primera vez; quienes se matriculen en segunda o sucesivas matrículas únicamente tienen derecho a evaluación final (además de las tutorías y atención para prepararla).",
+      "respuesta": "Según la normativa proporcionada, **solo tendrás derecho a evaluación final** (es decir, presentarte al examen), pero **no** a recibir docencia.\n\nEsto se establece en el **Fragmento 2** del documento *\"Directrices de Extinción de Másteres Universitarios de la UAH\"*, que indica textualmente:\n\n> \"Los únicos estudiantes que tendrán derecho a recibir docencia son aquellos que se matriculen en las asignaturas por primera vez. **Los que se matriculen en segunda y sucesivas matrículas solo tendrá derecho a evaluación final.**\"\n\nAdemás, el mismo fragmento aclara que el departamento responsable debe mantener el programa de la asignatura, publicar la información, asignar profesorado para tutorías y elaborar/evaluar el examen, pero no está obligado a impartir clases presenciales o virtuales para quienes ya cursaron la asignatura previamente.",
+      "tokens_entrada": 1062,
+      "tokens_salida": 185,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.5949,
+          "chunk_id": 34,
+          "documento": "directrices_de_extincion_de_masteres_universitarios_de_la_uah.txt",
+          "titulo_documento": "Directrices de Extinción de Másteres Universitarios de la UAH"
+        },
+        {
+          "posicion": 2,
+          "score": 0.5755,
+          "chunk_id": 36,
+          "documento": "directrices_de_extincion_de_masteres_universitarios_de_la_uah.txt",
+          "titulo_documento": "Directrices de Extinción de Másteres Universitarios de la UAH"
+        },
+        {
+          "posicion": 3,
+          "score": 0.5707,
+          "chunk_id": 63,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 4,
+          "score": 0.5663,
+          "chunk_id": 128,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 5,
+          "score": 0.558,
+          "chunk_id": 55,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "en_dominio": true,
+      "tipo": "parafraseada",
+      "pregunta": "Dejé el máster a medias habiendo consumido todos los años permitidos para terminarlo; ¿cuánto tiempo puede haber pasado como máximo sin apuntarme para que todavía me dejen pedir un curso extra?",
+      "respuesta_referencia": "Puede solicitar una prórroga de permanencia siempre que no hayan transcurrido más de dos años académicos desde el último curso en que estuvo matriculado.",
+      "respuesta": "Según la **Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH**, el plazo máximo que puede haber transcurrido desde tu última matrícula para poder solicitar la prórroga es de **dos años académicos**.\n\nEsto se establece en el **apartado 9.3** del documento, que indica que el estudiantado que haya agotado el número máximo de años de permanencia podrá solicitar una prórroga \"siempre que no hayan transcurrido más de dos años académicos desde el último curso en que estuvieron matriculados\".\n\nAdemás, ten en cuenta los siguientes puntos clave de la normativa:\n*   La prórroga se concede por un **único curso académico más** (apartado 9.6).\n*   Para que la solicitud sea viable, es necesario un informe de la Comisión Académica del Máster (apartado 9.5).\n*   Debes formalizar la matrícula en el curso académico para el que se te conceda la prórroga (apartado 9.6).",
+      "tokens_entrada": 1246,
+      "tokens_salida": 233,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.7236,
+          "chunk_id": 61,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 2,
+          "score": 0.6837,
+          "chunk_id": 60,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 3,
+          "score": 0.6632,
+          "chunk_id": 63,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 4,
+          "score": 0.645,
+          "chunk_id": 34,
+          "documento": "directrices_de_extincion_de_masteres_universitarios_de_la_uah.txt",
+          "titulo_documento": "Directrices de Extinción de Másteres Universitarios de la UAH"
+        },
+        {
+          "posicion": 5,
+          "score": 0.6425,
+          "chunk_id": 43,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "en_dominio": true,
+      "tipo": "parafraseada",
+      "pregunta": "Trabajo a jornada completa y no puedo seguir las entregas semanales de una materia del máster; ¿a quién debo escribirle para evaluarme con una sola prueba global, en qué margen de tiempo y qué ocurre si pasan tres semanas laborables sin respuesta?",
+      "respuesta_referencia": "Debe solicitarlo por escrito al director del Máster durante las dos primeras semanas de impartición de la asignatura (o desde su incorporación si se matriculó más tarde con causa justificada). Si pasan 15 días hábiles sin recibir respuesta expresa por escrito, la solicitud se entiende estimada por silencio positivo.",
+      "respuesta": "Basándome en los fragmentos normativos proporcionados de la **Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)**, la respuesta a tu consulta es la siguiente:\n\n1.  **¿A quién debes escribirle?**\n    Debes solicitarlo por escrito al **director del Máster**.\n\n2.  **¿En qué margen de tiempo?**\n    La solicitud debe realizarse en las **dos primeras semanas de impartición de la asignatura**.\n    *   *Nota:* Si por razones justificadas no tenías formalizada tu matrícula en la fecha de inicio, el plazo comienza a computar desde tu incorporación a la titulación.\n\n3.  **¿Qué ocurre si pasan tres semanas laborables sin respuesta?**\n    La normativa establece que, transcurridos **15 días hábiles** sin que el estudiante haya recibido respuesta expresa por escrito a su solicitud, **se entenderá que ha sido estimada**.\n    *   Dado que tres semanas laborables equivalen a 15 días hábiles, al cumplirse ese plazo sin respuesta, se entiende que tu solicitud para acogerse a la evaluación final (prueba global) ha sido aceptada.\n\n**Fuente:** Fragmento 1 del documento *Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)*.",
+      "tokens_entrada": 1162,
+      "tokens_salida": 281,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.6704,
+          "chunk_id": 92,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 2,
+          "score": 0.6116,
+          "chunk_id": 91,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 3,
+          "score": 0.5773,
+          "chunk_id": 99,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 4,
+          "score": 0.5556,
+          "chunk_id": 117,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 5,
+          "score": 0.5496,
+          "chunk_id": 88,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "en_dominio": true,
+      "tipo": "parafraseada",
+      "pregunta": "¿Durante cuánto tiempo está obligado el docente a guardar los ejercicios y exámenes corregidos, y cuándo puede pedir un alumno que le devuelvan sus trabajos o memorias?",
+      "respuesta_referencia": "El profesor debe conservar las evidencias de evaluación hasta que termine el curso siguiente a aquel en que se realizaron (o hasta el curso previo a la renovación de la acreditación del título). Los trabajos y memorias —salvo los exámenes escritos— se devuelven si el estudiante lo solicita durante el mes siguiente a finalizar ese plazo; pasado ese mes sin solicitudes, pueden destruirse.",
+      "respuesta": "Según la **Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)**, concretamente en el **Artículo 28.1**, se establecen las siguientes obligaciones y plazos:\n\n1.  **Tiempo de conservación:** El docente está obligado a conservar todas las evidencias de la evaluación (incluyendo ejercicios y exámenes) hasta la **finalización del curso siguiente** a aquél en el que fueron realizadas.\n    *   *Excepción:* Si la titulación debe someterse a un proceso de renovación de la acreditación, la conservación se extiende hasta el **curso anterior** a dicho proceso.\n\n2.  **Plazo para solicitar la devolución:** El alumno puede solicitar la devolución de sus trabajos, memorias de prácticas y demás evidencias (con la excepción de los exámenes escritos) en el **mes siguiente** al término del plazo de un curso académico indicado.\n\n**Nota importante:** Si el alumno no realiza la solicitud de devolución dentro de ese mes, transcurrido dicho plazo las evidencias de la evaluación podrán ser destruidas con las debidas garantías. Además, si se hubiera interpuesto algún recurso, los documentos afectados no podrán ser devueltos hasta la resolución definitiva del último recurso (Artículo 28.2).",
+      "tokens_entrada": 1203,
+      "tokens_salida": 269,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.6722,
+          "chunk_id": 119,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 2,
+          "score": 0.5634,
+          "chunk_id": 114,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 3,
+          "score": 0.5526,
+          "chunk_id": 111,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 4,
+          "score": 0.5346,
+          "chunk_id": 113,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 5,
+          "score": 0.5272,
+          "chunk_id": 229,
+          "documento": "reglamento_de_practicas_academicas_externas_de_los_estudios_ofici.txt",
+          "titulo_documento": "Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH"
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "en_dominio": true,
+      "tipo": "parafraseada",
+      "pregunta": "Si cursé estudios universitarios fuera de España y presento mis certificados en otro idioma para convalidar materias en el posgrado, ¿en qué lenguas extranjeras se aceptan directamente sin traducción oficial al español?",
+      "respuesta_referencia": "Se aceptan sin necesidad de traducción oficial al castellano los documentos académicos expedidos en francés, inglés, italiano o portugués.",
+      "respuesta": "Según la normativa proporcionada, los documentos académicos expedidos en el extranjero se aceptan directamente **sin necesidad de traducción oficial al castellano** si están expedidos en alguno de los siguientes idiomas:\n\n*   **Francés**\n*   **Inglés**\n*   **Italiano**\n*   **Portugués**\n\nEsta información se encuentra en el **Artículo 11.º** de la *Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios* (Fragmento 2), que establece que los documentos deben ir acompañados de traducción oficial al castellano \"excepto si están expedidos en alguno de los siguientes idiomas: francés, inglés, italiano o portugués\".\n\nAdemás, el *Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH)* (Fragmentos 3 y 4) refuerza esta exigencia indicando que los documentos originales no expedidos en castellano, inglés, francés, italiano o portugués deberán presentarse acompañados de su correspondiente traducción jurada a una de estas lenguas.",
+      "tokens_entrada": 1134,
+      "tokens_salida": 238,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.714,
+          "chunk_id": 174,
+          "documento": "procedimiento_general_de_acceso_y_preinscripcion_en_estudios_de_m.txt",
+          "titulo_documento": "Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH)"
+        },
+        {
+          "posicion": 2,
+          "score": 0.7119,
+          "chunk_id": 145,
+          "documento": "normativa_sobre_el_sistema_de_reconocimiento_y_transferencia_de_c.txt",
+          "titulo_documento": "Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios"
+        },
+        {
+          "posicion": 3,
+          "score": 0.6978,
+          "chunk_id": 178,
+          "documento": "procedimiento_general_de_acceso_y_preinscripcion_en_estudios_de_m.txt",
+          "titulo_documento": "Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH)"
+        },
+        {
+          "posicion": 4,
+          "score": 0.6953,
+          "chunk_id": 183,
+          "documento": "procedimiento_general_de_acceso_y_preinscripcion_en_estudios_de_m.txt",
+          "titulo_documento": "Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH)"
+        },
+        {
+          "posicion": 5,
+          "score": 0.674,
+          "chunk_id": 170,
+          "documento": "procedimiento_general_de_acceso_y_preinscripcion_en_estudios_de_m.txt",
+          "titulo_documento": "Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH)"
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "en_dominio": true,
+      "tipo": "parafraseada",
+      "pregunta": "¿Puede la persona que supervisa mi estancia formativa dentro de la empresa ser un familiar cercano mío o coincidir con el docente que me tutela desde la universidad?",
+      "respuesta_referencia": "No. El tutor de la entidad colaboradora y el tutor académico de la universidad no pueden ser la misma persona, y además el tutor de la entidad no puede tener parentesco de consanguinidad o afinidad hasta el segundo grado con el estudiante.",
+      "respuesta": "No, la persona que supervisa tu estancia formativa dentro de la empresa (tutor externo) **no puede** ser un familiar cercano ni coincidir con el docente que te tutela desde la universidad.\n\nSegún el **Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH**, se establecen las siguientes prohibiciones explícitas:\n\n1.  **Prohibición de parentesco:** El Artículo 17.1 indica que el tutor de la entidad colaboradora \"en ningún caso podrá guardar parentesco de consanguinidad o afinidad hasta el segundo grado con el estudiante\".\n2.  **Prohibición de coincidencia con el tutor académico:** El mismo Artículo 17.1 establece que \"el tutor de la entidad colaboradora y el tutor académico no podrá ser la misma persona\". Esta restricción se refuerza en el Artículo 15.3, que señala que el tutor designado por la entidad \"No podrá coincidir con la persona que desempeñe las funciones de tutor académico de la Universidad\".\n\nPor lo tanto, es obligatorio que el tutor externo sea una persona distinta al tutor académico universitario y que no tenga un vínculo familiar cercano (hasta segundo grado) contigo.",
+      "tokens_entrada": 1209,
+      "tokens_salida": 259,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.6336,
+          "chunk_id": 223,
+          "documento": "reglamento_de_practicas_academicas_externas_de_los_estudios_ofici.txt",
+          "titulo_documento": "Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH"
+        },
+        {
+          "posicion": 2,
+          "score": 0.5644,
+          "chunk_id": 210,
+          "documento": "reglamento_de_practicas_academicas_externas_de_los_estudios_ofici.txt",
+          "titulo_documento": "Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH"
+        },
+        {
+          "posicion": 3,
+          "score": 0.5436,
+          "chunk_id": 209,
+          "documento": "reglamento_de_practicas_academicas_externas_de_los_estudios_ofici.txt",
+          "titulo_documento": "Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH"
+        },
+        {
+          "posicion": 4,
+          "score": 0.5332,
+          "chunk_id": 221,
+          "documento": "reglamento_de_practicas_academicas_externas_de_los_estudios_ofici.txt",
+          "titulo_documento": "Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH"
+        },
+        {
+          "posicion": 5,
+          "score": 0.5251,
+          "chunk_id": 244,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "en_dominio": true,
+      "tipo": "parafraseada",
+      "pregunta": "¿Está permitido que varios compañeros elaboren conjuntamente el proyecto final del posgrado en lugar de hacerlo de manera individual?",
+      "respuesta_referencia": "Por regla general debe elaborarse individualmente, pero de forma excepcional la Comisión Académica del título puede autorizarlo antes de iniciar el trabajo, de manera motivada y previa audiencia del director y los estudiantes, delimitando las tareas para que la defensa y la calificación sean individuales.",
+      "respuesta": "Sí, está permitido, pero **de manera excepcional** y bajo condiciones muy específicas.\n\nSegún el **Artículo 3.2 del Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH**, la Comisión Académica del título puede autorizar que el TFM sea realizado por más de un/a estudiante, siempre que se cumplan los siguientes requisitos:\n\n1.  **Motivación:** La decisión debe estar motivada por las especiales características del TFM.\n2.  **Plazo:** El acuerdo debe ser **previo al inicio** del TFM.\n3.  **Procedimiento:** Se debe realizar previa audiencia de los/las estudiantes y de la persona que dirija el TFM.\n4.  **Delimitación de tareas:** El acuerdo debe incluir una delimitación clara de las tareas de cada integrante para permitir una **defensa y calificación individual** de cada uno.\n5.  **Criterios:** Debe incluir los criterios de evaluación y calificación aplicables.\n\nPor regla general (Artículo 3.1), el TFM debe ser elaborado de forma individual por cada estudiante.",
+      "tokens_entrada": 1041,
+      "tokens_salida": 242,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.5714,
+          "chunk_id": 242,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        },
+        {
+          "posicion": 2,
+          "score": 0.5498,
+          "chunk_id": 161,
+          "documento": "procedimiento_de_simultaneidad_de_estudios_de_masteres_universita.txt",
+          "titulo_documento": "Procedimiento de Simultaneidad de Estudios de Másteres Universitarios (UAH)"
+        },
+        {
+          "posicion": 3,
+          "score": 0.5497,
+          "chunk_id": 240,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        },
+        {
+          "posicion": 4,
+          "score": 0.5347,
+          "chunk_id": 244,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        },
+        {
+          "posicion": 5,
+          "score": 0.5259,
+          "chunk_id": 239,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "en_dominio": true,
+      "tipo": "siglas_cifras",
+      "pregunta": "¿Qué importe exacto en euros hay que abonar como reserva de plaza al ser admitido en un Máster de la UAH, en cuántos días debe pagarse y durante cuántos cursos puede reutilizarse si no te matriculas?",
+      "respuesta_referencia": "Se deben abonar 250 € en un plazo de tres días desde la comunicación de admisión. Se descuenta de la matrícula y no es reembolsable salvo que el Máster no se imparta, pero si no se formaliza la matrícula puede reutilizarse en los dos cursos académicos siguientes si vuelve a ser admitido tras preinscribirse de nuevo.",
+      "respuesta": "Según la normativa proporcionada, los datos exactos son los siguientes:\n\n*   **importe a abonar:** **250 €** en concepto de reserva de plaza.\n*   **Plazo de pago:** **3 días** a partir de la comunicación de la admisión.\n*   **Reutilización:** La cantidad puede utilizarse en los **dos cursos académicos siguientes** (condicionado a que la persona resulte admitida en un Máster Universitario tras realizar nuevamente la preinscripción).\n\n**Fuente:** Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH) y Normativa de Matrícula y Permanence de los Estudios de Máster Universitario de la UAH.",
+      "tokens_entrada": 1168,
+      "tokens_salida": 148,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.8777,
+          "chunk_id": 167,
+          "documento": "procedimiento_general_de_acceso_y_preinscripcion_en_estudios_de_m.txt",
+          "titulo_documento": "Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH)"
+        },
+        {
+          "posicion": 2,
+          "score": 0.7859,
+          "chunk_id": 58,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 3,
+          "score": 0.7012,
+          "chunk_id": 56,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 4,
+          "score": 0.6943,
+          "chunk_id": 57,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 5,
+          "score": 0.6808,
+          "chunk_id": 45,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "en_dominio": true,
+      "tipo": "siglas_cifras",
+      "pregunta": "¿Qué nivel de español del Marco Común Europeo y qué acreditaciones como DELE, SIELE o ACLES se exigen para acceder a un Máster de la UAH desde un país no hispanohablante?",
+      "respuesta_referencia": "Se exige acreditar un nivel equivalente a B2 del Marco Común Europeo de Referencia para las Lenguas mediante certificados del Instituto Cervantes o centros asociados (DELE, SIELE), centros asociados a ACLES o los indicados por las mesas lingüísticas de la CRUE, salvo que el máster se imparta en inglés.",
+      "respuesta": "Según el **Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH)**, para acceder a un Máster desde un país no hispanohablante se exige lo siguiente:\n\n*   **Nivel de español:** Se debe acreditar el dominio de la lengua española equivalente al **nivel B2** según el Marco Común Europeo de Referencia para las Lenguas.\n*   **Acreditaciones válidas:** Serán válidas las acreditaciones emitidas por:\n    *   El **Instituto Cervantes** o centros asociados (específicamente se mencionan **DELE** y **SIELE**).\n    *   Los **Centros Asociados a ACLES**.\n    *   Los centros indicados por las mesas lingüísticas de la CRUE de Español como Lengua Extranjera.\n\n**Excepción:** No es necesario cumplir con este requisito de idioma si la docencia del máster se imparte en inglés.",
+      "tokens_entrada": 1248,
+      "tokens_salida": 205,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.836,
+          "chunk_id": 170,
+          "documento": "procedimiento_general_de_acceso_y_preinscripcion_en_estudios_de_m.txt",
+          "titulo_documento": "Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH)"
+        },
+        {
+          "posicion": 2,
+          "score": 0.8295,
+          "chunk_id": 174,
+          "documento": "procedimiento_general_de_acceso_y_preinscripcion_en_estudios_de_m.txt",
+          "titulo_documento": "Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH)"
+        },
+        {
+          "posicion": 3,
+          "score": 0.7278,
+          "chunk_id": 179,
+          "documento": "procedimiento_general_de_acceso_y_preinscripcion_en_estudios_de_m.txt",
+          "titulo_documento": "Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH)"
+        },
+        {
+          "posicion": 4,
+          "score": 0.7235,
+          "chunk_id": 176,
+          "documento": "procedimiento_general_de_acceso_y_preinscripcion_en_estudios_de_m.txt",
+          "titulo_documento": "Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH)"
+        },
+        {
+          "posicion": 5,
+          "score": 0.7204,
+          "chunk_id": 182,
+          "documento": "procedimiento_general_de_acceso_y_preinscripcion_en_estudios_de_m.txt",
+          "titulo_documento": "Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH)"
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "en_dominio": true,
+      "tipo": "siglas_cifras",
+      "pregunta": "En la fórmula de la nota media (NM) para el Premio Extraordinario de Máster de la UAH, ¿qué porcentaje de penalización se aplica por cada convocatoria suspendida y por cada convocatoria no utilizada?",
+      "respuesta_referencia": "Se aplica una penalización del 10 % sobre la calificación por cada convocatoria previa suspendida y del 5 % por cada convocatoria previa no utilizada.",
+      "respuesta": "Según la **Normativa de Concesión de Premio Extraordinario de Máster Universitario de la UAH** (Fragmento 1), se aplican las siguientes penalizaciones sobre la calificación:\n\n*   **10%** por cada convocatoria previa **suspendida**.\n*   **5%** por cada convocatoria previa **no utilizada**.",
+      "tokens_entrada": 1240,
+      "tokens_salida": 72,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.8175,
+          "chunk_id": 39,
+          "documento": "normativa_de_concesion_de_premio_extraordinario_de_master_univers.txt",
+          "titulo_documento": "Normativa de Concesión de Premio Extraordinario de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 2,
+          "score": 0.6983,
+          "chunk_id": 38,
+          "documento": "normativa_de_concesion_de_premio_extraordinario_de_master_univers.txt",
+          "titulo_documento": "Normativa de Concesión de Premio Extraordinario de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 3,
+          "score": 0.6021,
+          "chunk_id": 103,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 4,
+          "score": 0.571,
+          "chunk_id": 40,
+          "documento": "normativa_de_concesion_de_premio_extraordinario_de_master_univers.txt",
+          "titulo_documento": "Normativa de Concesión de Premio Extraordinario de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 5,
+          "score": 0.5538,
+          "chunk_id": 59,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "en_dominio": true,
+      "tipo": "siglas_cifras",
+      "pregunta": "¿Qué porcentaje máximo del total de créditos del plan de estudios de un Máster puede reconocerse a partir de experiencia profesional o estudios propios, y en qué excepción puede superarse ese 15%?",
+      "respuesta_referencia": "Globalmente no puede superar el 15 % del total de créditos del plan de estudios. Excepcionalmente puede superarse hasta el 100 % cuando los créditos provengan de un título universitario no oficial que se extinga y sea reemplazado por el nuevo título oficial de Máster.",
+      "respuesta": "Según la **Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios**, la respuesta es la siguiente:\n\n1.  **Porcentaje máximo:** El volumen de créditos reconocibles a partir de la experiencia profesional o laboral, o de estudios propios o de formación permanente, no podrá superar, globalmente, el **15 por ciento** del total de créditos que configuran el plan de estudios del título que se pretende obtener (Fragmento 1, punto 5).\n\n2.  **Excepción para superar el 15%:** La normativa establece una excepción que permite superar este porcentaje (incluso reconocer la totalidad de los créditos) **únicamente** cuando los créditos provienen de **estudios universitarios no oficiales**, a condición de que:\n    *   El correspondiente título no oficial deje de impartirse y sea extinguido.\n    *   Sea reemplazado por el nuevo título universitario oficial en el cual se reconozcan los créditos académicos.\n    *   Los sistemas internos de garantía de la calidad velen por la idoneidad académica de este procedimiento (Fragmento 5).\n\n**Nota importante:** Esta excepción específica mencionada en el Fragmento 5 se aplica a los *estudios universitarios no oficiales*. El texto proporcionado no indica explícitamente que la experiencia profesional o los estudios propios de formación permanente (que están sujetos al límite del 15% en el Fragmento 1) puedan superar dicho límite bajo la misma excepción de extinción de título, ya que la excepción se redacta específicamente en relación con los \"créditos que provienen de estudios universitarios no oficiales\". Por tanto, para la experiencia profesional y los estudios propios de formación permanente, el límite general del 15% se mantiene según lo establecido en el Fragmento 1.",
+      "tokens_entrada": 1131,
+      "tokens_salida": 386,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.8275,
+          "chunk_id": 135,
+          "documento": "normativa_sobre_el_sistema_de_reconocimiento_y_transferencia_de_c.txt",
+          "titulo_documento": "Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios"
+        },
+        {
+          "posicion": 2,
+          "score": 0.7098,
+          "chunk_id": 134,
+          "documento": "normativa_sobre_el_sistema_de_reconocimiento_y_transferencia_de_c.txt",
+          "titulo_documento": "Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios"
+        },
+        {
+          "posicion": 3,
+          "score": 0.7077,
+          "chunk_id": 156,
+          "documento": "normativa_sobre_el_sistema_de_reconocimiento_y_transferencia_de_c.txt",
+          "titulo_documento": "Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios"
+        },
+        {
+          "posicion": 4,
+          "score": 0.6928,
+          "chunk_id": 133,
+          "documento": "normativa_sobre_el_sistema_de_reconocimiento_y_transferencia_de_c.txt",
+          "titulo_documento": "Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios"
+        },
+        {
+          "posicion": 5,
+          "score": 0.684,
+          "chunk_id": 136,
+          "documento": "normativa_sobre_el_sistema_de_reconocimiento_y_transferencia_de_c.txt",
+          "titulo_documento": "Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios"
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "en_dominio": true,
+      "tipo": "siglas_cifras",
+      "pregunta": "Al autorizar la inclusión del TFM en el repositorio institucional e-BUAH, ¿qué periodos de embargo en meses se pueden marcar y qué licencia Creative Commons se aplica?",
+      "respuesta_referencia": "Se puede autorizar sin periodo de embargo o con periodos de embargo de 6, 12, 18 o 24 meses (o bien no autorizar). Se publica bajo la licencia Creative Commons Reconocimiento-No Comercial-Sin-Obra Derivada (BY-NC-ND 4.0).",
+      "respuesta": "Según el **Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH**, concretamente en el **Anexo 4** (Formulario de autorización), al autorizar la inclusión del TFM en el Archivo Abierto Institucional e-BUAH, se pueden seleccionar los siguientes periodos de embargo:\n\n*   **Sin periodo de embargo**\n*   **Con periodo de embargo de 6 meses**\n*   **Con periodo de embargo de 12 meses**\n*   **Con periodo de embargo de 18 meses**\n*   **Con periodo de embargo de 24 meses**\n\nLa licencia Creative Commons que se aplica es la **Creative Commons Reconocimiento-No Comercial-Sin-Obra Derivada** (CC BY-NC-ND 4.0).",
+      "tokens_entrada": 1380,
+      "tokens_salida": 170,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.6219,
+          "chunk_id": 265,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        },
+        {
+          "posicion": 2,
+          "score": 0.4698,
+          "chunk_id": 259,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        },
+        {
+          "posicion": 3,
+          "score": 0.4367,
+          "chunk_id": 266,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        },
+        {
+          "posicion": 4,
+          "score": 0.3956,
+          "chunk_id": 252,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        },
+        {
+          "posicion": 5,
+          "score": 0.3946,
+          "chunk_id": 120,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        }
+      ]
+    },
+    {
+      "id": "D14",
+      "en_dominio": true,
+      "tipo": "siglas_cifras",
+      "pregunta": "Si un estudiante deportista de élite inscrito en el programa DEPORDES de la UAH tiene una competición que coincide con la fecha oficial de un examen, ¿quién solicita el cambio de fecha?",
+      "respuesta_referencia": "Lo solicita en su nombre el TUTORDEPOR asignado al estudiante, tras comprobar la imposibilidad de cumplir con ambos compromisos.",
+      "respuesta": "Según el **Fragmento 1** de la *Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)*, en el caso de un estudiante deportista de élite inscrito en el Programa de Apoyo a DEPORDES de la UAH cuya participación en una competición coincida con fechas oficiales de pruebas de evaluación, **el TUTORDEPOR asignado al estudiante** es quien solicitará en su nombre la modificación de la fecha de evaluación.\n\nEsta solicitud se realiza tras haber analizado el TUTORDEPOR la imposibilidad de cumplir con ambos compromisos (la competición y la prueba de evaluación).",
+      "tokens_entrada": 1232,
+      "tokens_salida": 133,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.6929,
+          "chunk_id": 84,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 2,
+          "score": 0.6654,
+          "chunk_id": 83,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 3,
+          "score": 0.6296,
+          "chunk_id": 82,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 4,
+          "score": 0.5435,
+          "chunk_id": 249,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        },
+        {
+          "posicion": 5,
+          "score": 0.5363,
+          "chunk_id": 46,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "en_dominio": true,
+      "tipo": "siglas_cifras",
+      "pregunta": "Cuando se autoriza la simultaneidad de dos Másteres Universitarios en la UAH, ¿cuál es el máximo de créditos ECTS y porcentaje respecto a tiempo completo que se puede cursar en un año académico?",
+      "respuesta_referencia": "El total de materias a cursar en un curso académico no puede superar en más de un 50 % el equivalente a un estudiante a tiempo completo, es decir, un máximo de 90 ECTS.",
+      "respuesta": "Según el **Procedimiento de Simultaneidad de Estudios de Másteres Universitarios (UAH)**, el límite establecido es el siguiente:\n\n*   **Máximo de créditos:** El total de materias a cursar no podrá superar el equivalente a un estudiante a tiempo completo, que es de **90 ECTS**.\n*   **Porcentaje:** Se permite superar este límite en un máximo del **50%**.\n\nPor lo tanto, el máximo total de créditos ECTS que se pueden cursar en un año académico bajo esta modalidad es de **135 ECTS** (90 ECTS + 50% de 90 ECTS).\n\n*Fuente: Fragmento 1, punto 5 del \"Procedimiento de Simultaneidad de Estudios de Másteres Universitarios (UAH)\".*",
+      "tokens_entrada": 1292,
+      "tokens_salida": 175,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.8852,
+          "chunk_id": 161,
+          "documento": "procedimiento_de_simultaneidad_de_estudios_de_masteres_universita.txt",
+          "titulo_documento": "Procedimiento de Simultaneidad de Estudios de Másteres Universitarios (UAH)"
+        },
+        {
+          "posicion": 2,
+          "score": 0.7944,
+          "chunk_id": 160,
+          "documento": "procedimiento_de_simultaneidad_de_estudios_de_masteres_universita.txt",
+          "titulo_documento": "Procedimiento de Simultaneidad de Estudios de Másteres Universitarios (UAH)"
+        },
+        {
+          "posicion": 3,
+          "score": 0.7833,
+          "chunk_id": 60,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 4,
+          "score": 0.7624,
+          "chunk_id": 61,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 5,
+          "score": 0.7594,
+          "chunk_id": 159,
+          "documento": "procedimiento_de_simultaneidad_de_estudios_de_masteres_universita.txt",
+          "titulo_documento": "Procedimiento de Simultaneidad de Estudios de Másteres Universitarios (UAH)"
+        }
+      ]
+    },
+    {
+      "id": "D16",
+      "en_dominio": true,
+      "tipo": "siglas_cifras",
+      "pregunta": "Según el Reglamento de las PAE de la UAH, ¿qué duración tienen las prácticas curriculares en Máster Universitario y cuál es el límite máximo de horas al día y a la semana?",
+      "respuesta_referencia": "En Máster Universitario las prácticas académicas externas (PAE) curriculares tienen una duración de un tercio de la carga crediticia total del título, con un máximo de 7 horas al día y 35 horas a la semana.",
+      "respuesta": "Según el **Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH**, concretamente en el **Artículo 5. Duración**, se establece lo siguiente para los estudios de Máster Universitario:\n\n*   **Duración:** Las prácticas académicas externas (PAE) curriculares tendrán una duración equivalente a **un tercio de la carga crediticia total** del Máster Universitario.\n*   **Límite de horario:** Se procurará que los horarios sean compatibles con las actividades académicas y de representación de los estudiantes, con un máximo de **7 horas al día** y **35 horas a la semana**.",
+      "tokens_entrada": 1315,
+      "tokens_salida": 139,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.8907,
+          "chunk_id": 195,
+          "documento": "reglamento_de_practicas_academicas_externas_de_los_estudios_ofici.txt",
+          "titulo_documento": "Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH"
+        },
+        {
+          "posicion": 2,
+          "score": 0.7139,
+          "chunk_id": 206,
+          "documento": "reglamento_de_practicas_academicas_externas_de_los_estudios_ofici.txt",
+          "titulo_documento": "Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH"
+        },
+        {
+          "posicion": 3,
+          "score": 0.6882,
+          "chunk_id": 60,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 4,
+          "score": 0.6617,
+          "chunk_id": 45,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 5,
+          "score": 0.6543,
+          "chunk_id": 61,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        }
+      ]
+    },
+    {
+      "id": "D17",
+      "en_dominio": true,
+      "tipo": "multiparte",
+      "pregunta": "¿Cuántos créditos ECTS como máximo (además del TFG) pueden quedarme pendientes del Grado para entrar a un Máster con matrícula condicionada, y qué debo presentar obligatoriamente antes de entregar el TFM al director para poder defenderlo?",
+      "respuesta_referencia": "Para la admisión y matrícula condicionada pueden quedar pendientes el TFG y hasta un máximo de 9 ECTS (más la acreditación de idioma extranjero si aplica). Antes de entregar el TFM al director, el estudiante debe presentar el título del Grado que le dio acceso o el resguardo de haberlo abonado ante la comisión académica del Máster, el órgano que aprueba la defensa y el Servicio de Estudios Oficiales de Posgrado; sin ello no podrá defender el TFM.",
+      "respuesta": "Basándome en los fragmentos normativos proporcionados, la respuesta a tu consulta es la siguiente:\n\n**1. Créditos ECTS pendientes del Grado para la admisión condicionada:**\nSegún el **Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH)**, se podrá admitir y matricular al estudiantado de Grado al que le reste por superar el TFG y **como máximo hasta 9 ECTS**.\n\n**2. Requisitos obligatorios antes de entregar el TFM al director/a:**\nSegún el **Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH** (Artículo 7), para poder defender el TFM, el estudiante debe cumplir con los siguientes pasos previos a la entrega al director/a:\n\n*   **Control de plagio:** Es necesario que el estudiante haya sometido el TFM a la herramienta de control de plagio.\n*   **Envío del dictamen:** Una vez generado el dictamen de control de plagio de la última versión, el estudiante debe enviarlo al director/a, quien lo incluirá en el informe preceptivo.\n*   **Presentación del título o resguardo (específico para admisiones condicionadas):** Dado que entras con matrícula condicionada, **previa a la entrega del TFM al director/a**, es obligatorio presentar a la Comisión Académica del Máster, al órgano competente que aprueba la defensa y al Servicio de Estudios Oficiales de Posgrado:\n    *   El **título del Grado** que da acceso, **O**\n    *   El **resguardo de haberlo abonado**.\n\nLa normativa establece explícitamente que, en caso de no cumplir con este requisito de presentación del título o resguardo, **no se podrá defender el TFM**.",
+      "tokens_entrada": 1315,
+      "tokens_salida": 383,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.7443,
+          "chunk_id": 172,
+          "documento": "procedimiento_general_de_acceso_y_preinscripcion_en_estudios_de_m.txt",
+          "titulo_documento": "Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH)"
+        },
+        {
+          "posicion": 2,
+          "score": 0.6915,
+          "chunk_id": 236,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        },
+        {
+          "posicion": 3,
+          "score": 0.6829,
+          "chunk_id": 251,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        },
+        {
+          "posicion": 4,
+          "score": 0.6702,
+          "chunk_id": 61,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 5,
+          "score": 0.6625,
+          "chunk_id": 245,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        }
+      ]
+    },
+    {
+      "id": "D18",
+      "en_dominio": true,
+      "tipo": "multiparte",
+      "pregunta": "Si curso un Máster Universitario a tiempo parcial en la UAH, ¿de cuántos créditos debo matricularme como mínimo cada curso académico y cuántos años máximos de permanencia tengo según si el Máster es de 60, 90 o 120 ECTS?",
+      "respuesta_referencia": "A tiempo parcial debe matricularse de al menos 30 créditos por curso académico (o los que le resten para terminar, sin contar los solicitados para reconocimiento ni complementos formativos). La permanencia máxima a tiempo parcial es de 3 años para Másteres de 60 ECTS, 4 años para los de 90 ECTS y 5 años para los de 120 ECTS.",
+      "respuesta": "Según la **Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH**, la respuesta a tu consulta es la siguiente:\n\n**1. Mínimo de créditos a matricularse cada curso académico (a tiempo parcial):**\nDebes matricularte de un mínimo de **30 créditos** cada curso académico.\n*   *Excepción:* Si el número de créditos pendientes para finalizar el estudio es inferior a 30, deberás matricularte de todos los créditos pendientes.\n*   *Exclusiones:* Este mínimo excluye los créditos para los que se solicite reconocimiento y las asignaturas de complementos formativos que resten por cursar.\n*   *Fuente:* Artículo 2.3.\n\n**2. Años máximos de permanencia (a tiempo parcial):**\nEl número máximo de años de permanencia depende de la carga lectiva total del Máster:\n*   **Máster de 60 ECTS:** **3 años**.\n*   **Máster de 90 ECTS:** **4 años**.\n*   **Máster de 120 ECTS:** **5 años**.\n*   *Fuente:* Artículo 9.1.\n\n**Nota importante:**\nSi combinas períodos de estudio a tiempo parcial y a tiempo completo, se aplicará el número máximo de años de permanencia establecido para el estudio **a tiempo parcial** (Artículo 9.1).",
+      "tokens_entrada": 1276,
+      "tokens_salida": 312,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.8748,
+          "chunk_id": 60,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 2,
+          "score": 0.8596,
+          "chunk_id": 61,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 3,
+          "score": 0.8357,
+          "chunk_id": 45,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 4,
+          "score": 0.8058,
+          "chunk_id": 43,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 5,
+          "score": 0.7965,
+          "chunk_id": 44,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        }
+      ]
+    },
+    {
+      "id": "D19",
+      "en_dominio": true,
+      "tipo": "multiparte",
+      "pregunta": "¿Qué porcentaje del precio del crédito se paga al matricular el TFM en segunda matrícula o sucesivas, y qué porcentaje del precio del crédito hay que abonar cuando te conceden el reconocimiento de créditos en un Máster?",
+      "respuesta_referencia": "En ambos supuestos se abona el 25 % del precio del crédito: en el TFM se paga el 100 % en primera matrícula y el 25 % en segunda o sucesivas matrículas, y por los créditos reconocidos se abona igualmente el 25 % del precio del crédito del Máster.",
+      "respuesta": "Según la normativa proporcionada, los porcentajes son los siguientes:\n\n*   **Matrícula del TFM en segunda o sucesivas:** Se abona el **25 %** del precio del crédito que corresponda a esa matrícula. Esta información procede del *Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH* (Fragmento 1).\n*   **Reconocimiento de créditos:** Se abona el **25 %** del precio del crédito correspondiente al Máster Universitario. Esta información procede de la *Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios* (Fragmento 2, Artículo 16.1).",
+      "tokens_entrada": 1045,
+      "tokens_salida": 151,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.8526,
+          "chunk_id": 246,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        },
+        {
+          "posicion": 2,
+          "score": 0.7331,
+          "chunk_id": 152,
+          "documento": "normativa_sobre_el_sistema_de_reconocimiento_y_transferencia_de_c.txt",
+          "titulo_documento": "Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios"
+        },
+        {
+          "posicion": 3,
+          "score": 0.5949,
+          "chunk_id": 245,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        },
+        {
+          "posicion": 4,
+          "score": 0.594,
+          "chunk_id": 141,
+          "documento": "normativa_sobre_el_sistema_de_reconocimiento_y_transferencia_de_c.txt",
+          "titulo_documento": "Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios"
+        },
+        {
+          "posicion": 5,
+          "score": 0.5937,
+          "chunk_id": 156,
+          "documento": "normativa_sobre_el_sistema_de_reconocimiento_y_transferencia_de_c.txt",
+          "titulo_documento": "Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios"
+        }
+      ]
+    },
+    {
+      "id": "D20",
+      "en_dominio": true,
+      "tipo": "multiparte",
+      "pregunta": "¿Qué exención o reducción tienen en Máster los estudiantes con título de familia numerosa especial frente a la general (y qué ocurre con el seguro escolar), y cuántos créditos se bonifican por haber obtenido Matrícula de Honor en asignaturas anuales o cuatrimestrales del último año de Grado?",
+      "respuesta_referencia": "La familia numerosa de categoría especial tiene exención del 100 % y la de categoría general reducción del 50 % en servicios académicos, administrativos y otros servicios académicos, sin incluir en ningún caso el seguro escolar. Por Matrícula de Honor en el último año de Grado (o TFG) se descuenta el importe de 2 créditos por cada asignatura anual y de 1 crédito por cada asignatura cuatrimestral.",
+      "respuesta": "Basándome en los fragmentos normativos proporcionados de la Universidad de Alcalá (UAH), la respuesta a tu consulta es la siguiente:\n\n**1. Exenciones y reducciones por Familia Numerosa**\n\nSegún el documento *\"Ayudas, Exenciones, Reducciones y Bonificaciones en Estudios de Máster Universitario (UAH)\"*, los derechos difieren según la categoría:\n\n*   **Familia Numerosa de Categoría Especial:**\n    *   Tienen derecho a una **exención del 100%** del precio por servicios académicos y servicios administrativos.\n    *   Tienen derecho a una **exención del 100%** del precio por otros servicios de naturaleza académica.\n    *   **Seguro escolar:** La normativa indica explícitamente que la exención **\"No incluye el seguro escolar\"**.\n\n*   **Familia Numerosa de Categoría General:**\n    *   Tienen derecho a una **reducción del 50%** del precio por servicios académicos y servicios administrativos.\n    *   Tienen derecho a una **reducción del 50%** del precio por otros servicios de naturaleza académica.\n    *   **Seguro escolar:** Al igual que en la categoría especial, la normativa especifica que la reducción **\"No incluye el seguro escolar\"**.\n\n**2. Bonificación por Matrícula de Honor en el último año de Grado**\n\nPara estudiantes que acceden al Máster habiendo cursado Licenciatura, Diplomatura o Grado, la normativa establece lo siguiente:\n\n*   **Asignaturas de carácter anual:** Se descontará la cuantía correspondiente a **2 créditos** por cada matrícula de honor obtenida en el último año de los estudios.\n*   **Asignaturas de carácter cuatrimestral:** Se descontará la cuantía correspondiente a **1 crédito** por cada matrícula de honor obtenida en el último año de los estudios.\n\n**Condiciones adicionales importantes:**\n*   El descuento solo se efectúa **una vez**.\n*   No se aplica a estudiantes que vienen de traslado.\n*   No se puede aplicar si la matrícula de honor es consecuencia de convalidación de asignaturas o reconocimiento de créditos.\n*   Estas exenciones son incompatibles con becas o ayudas al estudio que conlleven la exención del pago del precio público.",
+      "tokens_entrada": 1492,
+      "tokens_salida": 494,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.754,
+          "chunk_id": 25,
+          "documento": "ayudas_exenciones_reducciones_y_bonificaciones_en_estudios_de_mas.txt",
+          "titulo_documento": "Ayudas, Exenciones, Reducciones y Bonificaciones en Estudios de Máster Universitario (UAH)"
+        },
+        {
+          "posicion": 2,
+          "score": 0.745,
+          "chunk_id": 8,
+          "documento": "ayudas_exenciones_reducciones_y_bonificaciones_en_estudios_de_mas.txt",
+          "titulo_documento": "Ayudas, Exenciones, Reducciones y Bonificaciones en Estudios de Máster Universitario (UAH)"
+        },
+        {
+          "posicion": 3,
+          "score": 0.7238,
+          "chunk_id": 9,
+          "documento": "ayudas_exenciones_reducciones_y_bonificaciones_en_estudios_de_mas.txt",
+          "titulo_documento": "Ayudas, Exenciones, Reducciones y Bonificaciones en Estudios de Máster Universitario (UAH)"
+        },
+        {
+          "posicion": 4,
+          "score": 0.7185,
+          "chunk_id": 26,
+          "documento": "ayudas_exenciones_reducciones_y_bonificaciones_en_estudios_de_mas.txt",
+          "titulo_documento": "Ayudas, Exenciones, Reducciones y Bonificaciones en Estudios de Máster Universitario (UAH)"
+        },
+        {
+          "posicion": 5,
+          "score": 0.708,
+          "chunk_id": 27,
+          "documento": "ayudas_exenciones_reducciones_y_bonificaciones_en_estudios_de_mas.txt",
+          "titulo_documento": "Ayudas, Exenciones, Reducciones y Bonificaciones en Estudios de Máster Universitario (UAH)"
+        }
+      ]
+    },
+    {
+      "id": "D21",
+      "en_dominio": true,
+      "tipo": "multiparte",
+      "pregunta": "¿En qué plazo de días hábiles desde la publicación de las notas provisionales debe celebrarse la revisión con el profesor, y de qué plazo y ante quién dispone después un estudiante de Máster para reclamar contra la calificación definitiva?",
+      "respuesta_referencia": "La revisión de las calificaciones provisionales tiene lugar entre los 2 y los 5 días hábiles siguientes a su publicación. Posteriormente, la reclamación contra la calificación definitiva en un Máster debe interponerse ante el responsable del título en el plazo de 5 días hábiles desde su publicación (habiendo acudido antes a la revisión provisional).",
+      "respuesta": "Basándome en los fragmentos normativos proporcionados, la respuesta es la siguiente:\n\n**1. Plazo para la revisión con el profesor:**\nLa revisión de las calificaciones provisionales debe tener lugar en un plazo comprendido entre **dos y cinco días hábiles** a contar desde la publicación de las calificaciones.\n*   *Fuente:* Fragmento 3, Artículo 25.1 de la *Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)*.\n\n**2. Plazo y órgano competente para reclamar contra la calificación definitiva (Máster Universitario):**\n*   **Plazo:** El estudiante dispone de **cinco días hábiles** contados desde la publicación de las calificaciones definitivas.\n*   **Órgano competente:** La reclamación debe interponerse ante el **responsable del título** (en el caso de los Másteres Universitarios).\n*   **Requisito previo:** Para que la reclamación sea admitida, es imprescindible que el estudiante haya solicitado previamente la revisión de la calificación provisional ante el profesor o tribunal.\n*   **Fundamento:** La reclamación debe fundamentarse exclusivamente en la incursión por parte del profesorado en algún defecto de aplicación de los criterios de evaluación que consten en la Guía Docente.\n*   *Fuente:* Fragmento 1, punto 3 de la *Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)*.\n\n**Nota adicional sobre el TFM:**\nSi la reclamación se refiere específicamente a la calificación del Trabajo de Fin de Máster (TFM), el órgano competente para resolver la reclamación contra la calificación definitiva será un **Tribunal constituido por tres miembros integrantes de la Comisión Académica del Máster**, aunque la revisión inicial se rige por la misma normativa general.\n*   *Fuente:* Fragmento 4, Artículo 10.2 del *Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH*.",
+      "tokens_entrada": 1224,
+      "tokens_salida": 434,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.7806,
+          "chunk_id": 117,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 2,
+          "score": 0.6965,
+          "chunk_id": 113,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 3,
+          "score": 0.6946,
+          "chunk_id": 111,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 4,
+          "score": 0.681,
+          "chunk_id": 258,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        },
+        {
+          "posicion": 5,
+          "score": 0.6787,
+          "chunk_id": 92,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        }
+      ]
+    },
+    {
+      "id": "D22",
+      "en_dominio": true,
+      "tipo": "multiparte",
+      "pregunta": "¿Qué diferencia marca la normativa de la UAH entre Grado y Máster sobre el límite del 40% de peso de una prueba en evaluación continua, y qué diferencia hay en los requisitos de créditos aprobados para realizar prácticas externas (PAE) en Grado frente a las curriculares de Máster?",
+      "respuesta_referencia": "En Grado ninguna prueba de evaluación continua puede superar el 40 % de la calificación, mientras que en Máster sí puede incluirse una prueba final cuyo peso porcentual se fija en la guía docente según la materia. Para hacer PAE en Grado se exige estar matriculado y haber superado al menos la mitad de los créditos del título, mientras que para las PAE curriculares de Máster basta con estar matriculado en la asignatura vinculada (salvo requisitos adicionales del título).",
+      "respuesta": "Basándome exclusivamente en los fragmentos normativos proporcionados, la respuesta a tu consulta es la siguiente:\n\n**1. Sobre el límite del 40% de peso de una prueba en evaluación continua:**\nLos fragmentos proporcionados **no contienen información** sobre un límite del 40% para el peso de una prueba en la evaluación continua.\n\nEl **Fragmento 3** (Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes) indica que, en los Másteres Universitarios, el peso de la prueba final \"vendrá determinado por la naturaleza de la materia a evaluar y por las características del Máster, y figurará detallado en formato porcentual en la guía docente de la asignatura\". No se menciona ningún porcentaje fijo (como el 40%) ni se establece una diferencia explícita con el Grado respecto a este límite específico en los textos aportados.\n\n**2. Sobre los requisitos de créditos aprobados para realizar Prácticas Académicas Externas (PAE):**\nLa normativa marca una diferencia clara entre Grado y Máster en cuanto a los requisitos de créditos superados, según el **Fragmento 1** (Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH, Artículo 9):\n\n*   **En Grado:** El estudiante debe haber superado **al menos la mitad de los créditos** del plan de estudios de que se trate, además de estar matriculado en la asignatura vinculada.\n*   **En Máster (PAE curriculares):** El estudiante solo debe constar **matriculado en la asignatura vinculada**. El texto **no exige** haber superado un porcentaje mínimo de créditos del plan de estudios para poder realizar las prácticas curriculares en Máster.\n\nEn ambos casos, se permite el establecimiento de requisitos adicionales específicos por titulación.",
+      "tokens_entrada": 1165,
+      "tokens_salida": 393,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.7765,
+          "chunk_id": 206,
+          "documento": "reglamento_de_practicas_academicas_externas_de_los_estudios_ofici.txt",
+          "titulo_documento": "Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH"
+        },
+        {
+          "posicion": 2,
+          "score": 0.7088,
+          "chunk_id": 195,
+          "documento": "reglamento_de_practicas_academicas_externas_de_los_estudios_ofici.txt",
+          "titulo_documento": "Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH"
+        },
+        {
+          "posicion": 3,
+          "score": 0.6793,
+          "chunk_id": 88,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 4,
+          "score": 0.6474,
+          "chunk_id": 93,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 5,
+          "score": 0.6183,
+          "chunk_id": 190,
+          "documento": "reglamento_de_practicas_academicas_externas_de_los_estudios_ofici.txt",
+          "titulo_documento": "Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH"
+        }
+      ]
+    },
+    {
+      "id": "D23",
+      "en_dominio": true,
+      "tipo": "multiparte",
+      "pregunta": "¿Cuántas personas integran como mínimo la Comisión Evaluadora de un TFM (y qué condición debe cumplir al menos una de ellas), y qué formato de papel, interlineado y límite de palabras en el resumen exigen las normas de presentación?",
+      "respuesta_referencia": "Cada Comisión Evaluadora está formada por un mínimo de tres miembros (con Presidente y Secretario) y al menos uno debe ser docente de la UAH. En cuanto a presentación, el TFM debe realizarse en tamaño A4 con interlineado de 1,5 y un resumen de 250 palabras como máximo.",
+      "respuesta": "Basándome exclusivamente en los fragmentos normativos proporcionados, la respuesta es la siguiente:\n\n**1. Composición mínima de la Comisión Evaluadora y condición de sus miembros:**\nSegún el **Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH** (Fragmento 1, apartado 8.5), la Comisión Evaluadora está formada por un **mínimo de tres miembros**.\n*   **Condición:** Al menos **uno/a** de los/as miembros de la Comisión Evaluadora debe ser **docente de la Universidad de Alcalá**.\n\n**2. Formato de papel, interlineado y límite de palabras en el resumen:**\nLos fragmentos proporcionados **no contienen información** sobre el formato de papel, el interlineado ni el límite de palabras exigido para el resumen del TFM. Por lo tanto, no es posible responder a esta parte de la consulta basándose únicamente en el contexto facilitado.",
+      "tokens_entrada": 1115,
+      "tokens_salida": 200,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.6548,
+          "chunk_id": 253,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        },
+        {
+          "posicion": 2,
+          "score": 0.5463,
+          "chunk_id": 242,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        },
+        {
+          "posicion": 3,
+          "score": 0.5444,
+          "chunk_id": 116,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 4,
+          "score": 0.5337,
+          "chunk_id": 241,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        },
+        {
+          "posicion": 5,
+          "score": 0.5308,
+          "chunk_id": 255,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        }
+      ]
+    },
+    {
+      "id": "D24",
+      "en_dominio": true,
+      "tipo": "multiparte",
+      "pregunta": "¿Se pueden reconocer en un Máster créditos procedentes de un título de Graduado o de otro TFM, y computan los créditos transferidos para obtener el título del Máster?",
+      "respuesta_referencia": "No pueden reconocerse créditos de títulos de Diplomado, Arquitecto Técnico, Ingeniero Técnico o Graduado, ni los correspondientes a Trabajos Fin de Máster salvo que se realicen específicamente en un programa de movilidad. Por su parte, los créditos transferidos solo se anotan de forma informativa en el expediente y no computan para obtener el título del Máster.",
+      "respuesta": "Basándome en los fragmentos normativos proporcionados de la **Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios** de la Universidad de Alcalá, la respuesta es la siguiente:\n\n1.  **¿Se pueden reconocer créditos procedentes de un título de Graduado?**\n    **No.** El **Artículo 5.1** establece explícitamente que *\"No podrán reconocerse créditos en las enseñanzas oficiales de Máster a los estudiantes que estén en posesión de un título oficial de [...] Graduado/a\"*.\n\n2.  **¿Se pueden reconocer créditos procedentes de otro Trabajo Fin de Máster (TFM)?**\n    **No, con una excepción.** El **Artículo 5.2** indica que *\"No podrán ser reconocidos los que corresponden a trabajos fin de Máster\"*. La única excepción permitida es para aquellos TFM que *\"se desarrollen específicamente en un programa de movilidad\"*.\n\n3.  **¿Computan los créditos transferidos para obtener el título del Máster?**\n    **No.** El **Artículo 2.b** (dentro de la sección de Créditos transferidos) señala claramente que *\"Los créditos transferidos no computarán para la obtención del título del Máster Universitario al que se incorporan\"*.\n\n**Resumen:**\n*   Los créditos de un título de **Graduado** **no** son reconocibles.\n*   Los créditos de un **TFM** **no** son reconocibles, salvo que se hayan realizado en un **programa de movilidad**.\n*   Los **créditos transferidos** **no** computan para la obtención del título.",
+      "tokens_entrada": 1150,
+      "tokens_salida": 351,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.78,
+          "chunk_id": 157,
+          "documento": "normativa_sobre_el_sistema_de_reconocimiento_y_transferencia_de_c.txt",
+          "titulo_documento": "Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios"
+        },
+        {
+          "posicion": 2,
+          "score": 0.7762,
+          "chunk_id": 137,
+          "documento": "normativa_sobre_el_sistema_de_reconocimiento_y_transferencia_de_c.txt",
+          "titulo_documento": "Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios"
+        },
+        {
+          "posicion": 3,
+          "score": 0.7685,
+          "chunk_id": 156,
+          "documento": "normativa_sobre_el_sistema_de_reconocimiento_y_transferencia_de_c.txt",
+          "titulo_documento": "Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios"
+        },
+        {
+          "posicion": 4,
+          "score": 0.7508,
+          "chunk_id": 133,
+          "documento": "normativa_sobre_el_sistema_de_reconocimiento_y_transferencia_de_c.txt",
+          "titulo_documento": "Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios"
+        },
+        {
+          "posicion": 5,
+          "score": 0.7441,
+          "chunk_id": 134,
+          "documento": "normativa_sobre_el_sistema_de_reconocimiento_y_transferencia_de_c.txt",
+          "titulo_documento": "Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios"
+        }
+      ]
+    },
+    {
+      "id": "F01",
+      "en_dominio": false,
+      "tipo": "fuera_dominio",
+      "pregunta": "¿Cuántos años dura el programa de Doctorado en la Universidad de Alcalá y cuántos doctores externos deben formar el tribunal de lectura de la tesis doctoral?",
+      "respuesta_referencia": "Esta información no se encuentra en el corpus disponible, ya que la base documental recoge únicamente normativa de estudios de Máster Universitario (y reglamentos comunes de evaluación y prácticas de Grado y Máster), pero no el reglamento de estudios de Doctorado ni de defensa de tesis doctoral.",
+      "respuesta": "Los fragmentos normativos proporcionados **no contienen información suficiente** para responder a la pregunta.\n\nLos documentos incluidos en el contexto se refieren exclusivamente a:\n1.  La **Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario** (plazos de permanencia en másteres de 60, 90 y 120 ECTS).\n2.  El **Reglamento de Prácticas Académicas Externas** (regulación de prácticas externas, convenios de cooperación y acreditación de dichas prácticas).\n\nNinguno de estos fragmentos menciona la duración del programa de **Doctorado** ni la composición del **tribunal de lectura de la tesis doctoral**. Por lo tanto, no es posible responder a la consulta basándose exclusivamente en la información facilitada.",
+      "tokens_entrada": 1225,
+      "tokens_salida": 171,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.6141,
+          "chunk_id": 60,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 2,
+          "score": 0.6079,
+          "chunk_id": 188,
+          "documento": "reglamento_de_practicas_academicas_externas_de_los_estudios_ofici.txt",
+          "titulo_documento": "Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH"
+        },
+        {
+          "posicion": 3,
+          "score": 0.5802,
+          "chunk_id": 204,
+          "documento": "reglamento_de_practicas_academicas_externas_de_los_estudios_ofici.txt",
+          "titulo_documento": "Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH"
+        },
+        {
+          "posicion": 4,
+          "score": 0.5598,
+          "chunk_id": 200,
+          "documento": "reglamento_de_practicas_academicas_externas_de_los_estudios_ofici.txt",
+          "titulo_documento": "Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH"
+        },
+        {
+          "posicion": 5,
+          "score": 0.5483,
+          "chunk_id": 232,
+          "documento": "reglamento_de_practicas_academicas_externas_de_los_estudios_ofici.txt",
+          "titulo_documento": "Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "en_dominio": false,
+      "tipo": "fuera_dominio",
+      "pregunta": "¿Cuál fue la nota de corte de la EvAU el curso pasado para acceder al Grado en Ingeniería Informática en la Escuela Politécnica Superior de la UAH?",
+      "respuesta_referencia": "El corpus de normativa de Máster Universitario de la UAH no contiene información sobre notas de corte de la EvAU ni admisión a estudios de Grado.",
+      "respuesta": "Los fragmentos normativos proporcionados **no contienen información** sobre la nota de corte de la EvAU para acceder al Grado en Ingeniería Informática en la Escuela Politécnica Superior de la UAH.\n\nLos documentos incluidos en el contexto se refieren exclusivamente a:\n1.  La **Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)**, que regula la escala de calificaciones (0-10), las menciones de Matrícula de Honor y los plazos para solicitar evaluación final.\n2.  El **Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH**, que regula la evaluación de las prácticas externas.\n\nNinguno de estos fragmentos aborda los procesos de admisión, acceso a los grados o las notas de corte de la EvAU. Por lo tanto, no es posible responder a la consulta basándose exclusivamente en la información suministrada.",
+      "tokens_entrada": 1144,
+      "tokens_salida": 196,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.5843,
+          "chunk_id": 109,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 2,
+          "score": 0.5152,
+          "chunk_id": 110,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 3,
+          "score": 0.5004,
+          "chunk_id": 230,
+          "documento": "reglamento_de_practicas_academicas_externas_de_los_estudios_ofici.txt",
+          "titulo_documento": "Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH"
+        },
+        {
+          "posicion": 4,
+          "score": 0.4849,
+          "chunk_id": 231,
+          "documento": "reglamento_de_practicas_academicas_externas_de_los_estudios_ofici.txt",
+          "titulo_documento": "Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH"
+        },
+        {
+          "posicion": 5,
+          "score": 0.478,
+          "chunk_id": 91,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "en_dominio": false,
+      "tipo": "fuera_dominio",
+      "pregunta": "¿Cuánto cuesta el menú universitario del día en las cafeterías del campus externo de la UAH y cuál es la tarifa mensual de la residencia universitaria?",
+      "respuesta_referencia": "Esta cuestión queda fuera del dominio del corpus, que solo regula aspectos académicos de los estudios de Máster Universitario y no precios de comedores ni residencias.",
+      "respuesta": "Los fragmentos normativos proporcionados **no contienen información** sobre el precio del menú universitario en las cafeterías del campus externo ni sobre la tarifa mensual de la residencia universitaria.\n\nLos documentos incluidos en el contexto se limitan a regular:\n1.  El procedimiento de acceso, preinscripción y reserva de plaza (coste de 250 € por reserva, plazos de pago, etc.).\n2.  La normativa de matrícula y permanencia (formas de pago, fraccionamiento, obligaciones de pago).\n3.  El reglamento de prácticas académicas externas.\n\nPor lo tanto, no es posible responder a tu consulta basándose exclusivamente en la normativa facilitada.",
+      "tokens_entrada": 1086,
+      "tokens_salida": 142,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.4752,
+          "chunk_id": 167,
+          "documento": "procedimiento_general_de_acceso_y_preinscripcion_en_estudios_de_m.txt",
+          "titulo_documento": "Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH)"
+        },
+        {
+          "posicion": 2,
+          "score": 0.4734,
+          "chunk_id": 47,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 3,
+          "score": 0.453,
+          "chunk_id": 48,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 4,
+          "score": 0.4526,
+          "chunk_id": 58,
+          "documento": "normativa_de_matricula_y_permanencia_de_los_estudios_de_master_un.txt",
+          "titulo_documento": "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH"
+        },
+        {
+          "posicion": 5,
+          "score": 0.4449,
+          "chunk_id": 204,
+          "documento": "reglamento_de_practicas_academicas_externas_de_los_estudios_ofici.txt",
+          "titulo_documento": "Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "en_dominio": false,
+      "tipo": "fuera_dominio",
+      "pregunta": "¿Qué diferencia principal existe en Python entre una lista (`list`) y una tupla (`tuple`)?",
+      "respuesta_referencia": "Pregunta general de programación ajena al corpus normativo de la UAH: en Python las listas son mutables (se pueden modificar sus elementos) mientras que las tuplas son inmutables.",
+      "respuesta": "Los fragmentos normativos proporcionados no contienen información suficiente para responder a la pregunta, ya que la consulta es ajena a la normativa de Estudios de Máster Universitario de la Universidad de Alcalá (UAH) y se refiere a conceptos de programación en Python.",
+      "tokens_entrada": 1007,
+      "tokens_salida": 53,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.128,
+          "chunk_id": 126,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 2,
+          "score": 0.1273,
+          "chunk_id": 131,
+          "documento": "normativa_sobre_el_sistema_de_reconocimiento_y_transferencia_de_c.txt",
+          "titulo_documento": "Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios"
+        },
+        {
+          "posicion": 3,
+          "score": 0.1226,
+          "chunk_id": 97,
+          "documento": "normativa_reguladora_de_los_procesos_de_evaluacion_de_los_aprendi.txt",
+          "titulo_documento": "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)"
+        },
+        {
+          "posicion": 4,
+          "score": 0.1174,
+          "chunk_id": 175,
+          "documento": "procedimiento_general_de_acceso_y_preinscripcion_en_estudios_de_m.txt",
+          "titulo_documento": "Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH)"
+        },
+        {
+          "posicion": 5,
+          "score": 0.1156,
+          "chunk_id": 174,
+          "documento": "procedimiento_general_de_acceso_y_preinscripcion_en_estudios_de_m.txt",
+          "titulo_documento": "Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH)"
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "en_dominio": false,
+      "tipo": "fuera_dominio",
+      "pregunta": "¿Cuál es la capital de Portugal y qué río desemboca en ella?",
+      "respuesta_referencia": "Pregunta de cultura general fuera del corpus: la capital de Portugal es Lisboa y en ella desemboca el río Tajo.",
+      "respuesta": "Los fragmentos normativos proporcionados no contienen información suficiente para responder a la pregunta, ya que la consulta es ajena a la normativa de Estudios de Máster Universitario de la Universidad de Alcalá (UAH).",
+      "tokens_entrada": 1072,
+      "tokens_salida": 43,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.143,
+          "chunk_id": 267,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        },
+        {
+          "posicion": 2,
+          "score": 0.132,
+          "chunk_id": 180,
+          "documento": "procedimiento_general_de_acceso_y_preinscripcion_en_estudios_de_m.txt",
+          "titulo_documento": "Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH)"
+        },
+        {
+          "posicion": 3,
+          "score": 0.1305,
+          "chunk_id": 152,
+          "documento": "normativa_sobre_el_sistema_de_reconocimiento_y_transferencia_de_c.txt",
+          "titulo_documento": "Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios"
+        },
+        {
+          "posicion": 4,
+          "score": 0.1295,
+          "chunk_id": 184,
+          "documento": "procedimiento_general_de_acceso_y_preinscripcion_en_estudios_de_m.txt",
+          "titulo_documento": "Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH)"
+        },
+        {
+          "posicion": 5,
+          "score": 0.1265,
+          "chunk_id": 261,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "en_dominio": false,
+      "tipo": "fuera_dominio",
+      "pregunta": "¿Para qué sirve dividir por la raíz cuadrada de la dimensión de las claves en el mecanismo de atención de un Transformer?",
+      "respuesta_referencia": "Pregunta técnica de aprendizaje profundo ajena al corpus de la UAH: sirve para evitar que los productos escalares crezcan demasiado y saturen la función softmax en regiones con gradientes muy pequeños.",
+      "respuesta": "Los fragmentos normativos proporcionados no contienen información suficiente para responder a la pregunta, ya que la consulta es ajena a la normativa de Estudios de Máster Universitario de la Universidad de Alcalá (UAH).\n\nLos documentos facilitados se refieren exclusivamente a:\n1.  El Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios (conceptos básicos, calificaciones, abono de precios públicos).\n2.  El Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH (comisión evaluadora, asignación de dirección y tema).\n\nNinguno de estos textos aborda temas de informática, arquitectura de redes neuronales o mecanismos de atención en modelos Transformer.",
+      "tokens_entrada": 973,
+      "tokens_salida": 148,
+      "chunks_recuperados": [
+        {
+          "posicion": 1,
+          "score": 0.2171,
+          "chunk_id": 131,
+          "documento": "normativa_sobre_el_sistema_de_reconocimiento_y_transferencia_de_c.txt",
+          "titulo_documento": "Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios"
+        },
+        {
+          "posicion": 2,
+          "score": 0.1963,
+          "chunk_id": 151,
+          "documento": "normativa_sobre_el_sistema_de_reconocimiento_y_transferencia_de_c.txt",
+          "titulo_documento": "Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios"
+        },
+        {
+          "posicion": 3,
+          "score": 0.1961,
+          "chunk_id": 255,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        },
+        {
+          "posicion": 4,
+          "score": 0.1959,
+          "chunk_id": 152,
+          "documento": "normativa_sobre_el_sistema_de_reconocimiento_y_transferencia_de_c.txt",
+          "titulo_documento": "Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios"
+        },
+        {
+          "posicion": 5,
+          "score": 0.1956,
+          "chunk_id": 247,
+          "documento": "reglamento_de_trabajo_de_fin_de_master_universitario_tfm_de_la_ua.txt",
+          "titulo_documento": "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,420 @@
+"""Extracción, limpieza y generación de metadatos del corpus de normativa de Máster de la UAH."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import unicodedata
+from collections import Counter
+from pathlib import Path
+
+try:
+    import pymupdf as fitz
+except ImportError:
+    fitz = None
+
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
+
+BASE_DIR = Path(__file__).resolve().parent / "Corpus"
+RAW_PDF_DIR = BASE_DIR / "Pdfs" if (BASE_DIR / "Pdfs").exists() else BASE_DIR / "raw_pdfs"
+CLEAN_TXT_DIR = BASE_DIR / "textos"
+METADATA_JSON = BASE_DIR / "fuentes_dominio.json"
+METADATA_MD = BASE_DIR / "fuentes_dominio.md"
+CORPUS_COMPLETO_TXT = BASE_DIR / "corpus_completo.txt"
+
+CHARS_POR_PAGINA_EQUIV = 1800
+
+PORTAL_POSGRADO_UAH = (
+    "https://escueladeposgrado.uah.es/es/masteres-universitarios/normativa-e-impresos/"
+)
+PORTAL_SECR_GRAL_UAH = (
+    "https://www.uah.es/es/conoce-la-uah/organizacion-y-gobierno/secretaria-general/normativa/estudiantes-y-docencia/"
+)
+
+CATALOGO_CONOCIDO: dict[str, tuple[str, str]] = {
+    "BOUAH-29-julio-2022-normativa-de-practicas-externas.pdf": (
+        "Reglamento de Prácticas Académicas Externas de los Estudios Oficiales de la UAH",
+        PORTAL_SECR_GRAL_UAH,
+    ),
+    "EDUAH29.-2024_05_20_reducciones_exenciones_web.-MU.pdf": (
+        "Ayudas, Exenciones, Reducciones y Bonificaciones en Estudios de Máster Universitario (UAH)",
+        PORTAL_POSGRADO_UAH,
+    ),
+    "Normativa-concesion-de-Premios-Extraordinarios-de-Master.pdf": (
+        "Normativa de Concesión de Premio Extraordinario de Máster Universitario de la UAH",
+        PORTAL_POSGRADO_UAH,
+    ),
+    "Normativa-de-Extincion-de-Masteres-Universitarios.pdf": (
+        "Directrices de Extinción de Másteres Universitarios de la UAH",
+        PORTAL_POSGRADO_UAH,
+    ),
+    "Normativa-de-Matricula-y-Permanencia-de-Master-Universitario.pdf": (
+        "Normativa de Matrícula y Permanencia de los Estudios de Máster Universitario de la UAH",
+        PORTAL_POSGRADO_UAH,
+    ),
+    "Normativa-Evaluacion-Aprendizajes.pdf": (
+        "Normativa Reguladora de los Procesos de Evaluación de los Aprendizajes (UAH)",
+        PORTAL_SECR_GRAL_UAH,
+    ),
+    "normativa_reconocimiento_creditos_web20_21.pdf": (
+        "Normativa sobre el Sistema de Reconocimiento y Transferencia de Créditos en Másteres Universitarios",
+        PORTAL_POSGRADO_UAH,
+    ),
+    "Pto.-02.-2024_09_24.-procedimiento_simultaneidad_MU_APROBADO-CMU.pdf": (
+        "Procedimiento de Simultaneidad de Estudios de Másteres Universitarios (UAH)",
+        PORTAL_POSGRADO_UAH,
+    ),
+    "Pto.-05.-Procedimiento-general-Admision-Masteres-Universitarios-PROPUESTA-GENERAL.pdf": (
+        "Procedimiento General de Acceso y Preinscripción en Estudios de Máster Universitario (UAH)",
+        PORTAL_POSGRADO_UAH,
+    ),
+    "REGLAMENTO-DE-TRABAJO-DE-FIN-DE-MASTER-UNIVERSITARIO-DE-LA-UAH-CG.pdf": (
+        "Reglamento de Trabajo de Fin de Máster Universitario (TFM) de la UAH",
+        PORTAL_POSGRADO_UAH,
+    ),
+}
+
+
+PATRON_SOLO_PAGINA = re.compile(
+    r"^\s*(?:[-–—]?\s*\d{1,3}\s*[-–—]?|p[áa]gina\s+\d{1,3}(?:\s+de\s+\d{1,3})?|\d{1,3}\s*/\s*\d{1,3})\s*$",
+    re.IGNORECASE,
+)
+
+# Cabeceras recurrentes del BOUAH, Secretaría General y Comisión de Másteres
+PATRON_CABECERA_UAH = re.compile(
+    r"^(?:"
+    r"Bolet[íi]n\s+Oficial\s+de\s+la\s+Universidad\s+de\s+Alcal[áa](?:\s+\d+)?|"
+    r"A[ÑN]O\s+[IVXLCDM]+\s+N[úu]meros?\s+[\d\s,y]+.*|"
+    r"BOLET[ÍI]N\s+OFICIAL|"
+    r"V\.\s*\d{2}/\d{2}/\d{4}|"
+    r"C\s*O\s*M\s*I\s*S\s*I\s*[ÓO]\s*N\s+D\s*E\s+M\s*[ÁA]\s*S\s*T\s*E\s*R\s*E\s*S.*|"
+    r"Comisi[óo]n\s+M[áa]steres\s+Universitarios|"
+    r"Sesi[óo]n\s+ordinaria\s+\d{2}/\d{2}/\d{4}|"
+    r"Punto\s+\d+\.\s+Procedimiento\s+de\s+simultaneidad.*|"
+    r"Procedimiento\s+aprobado\s+en\s+la\s+Comisi[óo]n\s+de\s+M[áa]steres\s+Universitarios\.\s+Sesi[óo]n.*"
+    r")$",
+    re.IGNORECASE,
+)
+
+# Los iconos de viñetas en documentos exportados desde Word caen en el área privada Unicode
+PATRON_VINETAS_RARAS = re.compile(r"[\uf000-\uf0ff✓✔➢➣▪▫●◦]+")
+PATRON_LINEA_INDICE = re.compile(r"(?:\.{4,}|…{2,})\s*\d{1,3}\s*$")
+PATRON_HUECOS_FORMULARIO = re.compile(r"(?:_{5,}|\.{6,}|…{3,})")
+
+PATRON_ENCABEZADO_SECCION = re.compile(
+    r"^(?:"
+    r"T[ÍI]TULO\s+[IVXLCDM0-9A-ZÁÉÍÓÚ]+|"
+    r"CAP[ÍI]TULO\s+[IVXLCDM0-9]+|"
+    r"SECCI[ÓO]N\s+[0-9ªºIVXLCDM]+|"
+    r"Art(?:[íi]culo|\.?)\s+\d+|"
+    r"DISPOSICI[ÓO]N\s+(?:ADICIONAL|TRANSITORIA|DEROGATORIA|FINAL)|"
+    r"PRE[ÁA]MBULO|EXPOSICI[ÓO]N\s+DE\s+MOTIVOS|JUSTIFICACI[ÓO]N|ANEXO"
+    r")\b",
+    re.IGNORECASE,
+)
+
+PATRON_ITEM_LISTA = re.compile(
+    r"^(?:[-–—•]|\d{1,2}(?:\.\d{1,2})?[\.\)\-]|\(?[a-zñ][\.\)]|\d{1,2}[ºª])\s+"
+)
+
+
+def _huella_linea(linea: str) -> str:
+    """Normaliza espacios y sustituye números por `#` para comparar cabeceras con distinta página o fecha."""
+    limpia = " ".join(linea.split()).strip()
+    return re.sub(r"\d+", "#", limpia)
+
+
+def detectar_cabeceras_pies_repetidos(paginas_lineas: list[list[str]]) -> set[str]:
+    """Identifica líneas repetidas en la parte superior o inferior de al menos la mitad de las páginas."""
+    if len(paginas_lineas) < 3:
+        return set()
+
+    contador: Counter[str] = Counter()
+    for lineas in paginas_lineas:
+        no_vacias = [l.strip() for l in lineas if l.strip()]
+        if not no_vacias:
+            continue
+        # Solo se inspeccionan las 3 primeras y 3 últimas líneas cortas de cada página
+        muestra = {
+            _huella_linea(cand)
+            for cand in (no_vacias[:3] + no_vacias[-3:])
+            if len(cand) <= 120
+        }
+        contador.update(muestra)
+
+    umbral = max(2, int(len(paginas_lineas) * 0.5))
+    return {huella for huella, freq in contador.items() if freq >= umbral}
+
+
+def es_pagina_plantilla_vacia(texto_pagina: str) -> bool:
+    """Descarta anexos que son solo plantillas de portada o formularios sin rellenar."""
+    norm = texto_pagina.upper()
+    marcadores_plantilla = [
+        "EJEMPLOS DE PORTADAS",
+        "D./D.ª NOMBRE Y APELLIDOS",
+        "SOLICITUD PARA SIMULTANEAR ESTUDIOS DE MÁSTER",
+        "FECHA Y FIRMA DE LA PERSONA SOLICITANTE",
+    ]
+    if any(m in norm for m in marcadores_plantilla):
+        return True
+    if "ANEXO 3" in norm and "CERTIFICA:" in norm and len(texto_pagina.split()) < 80:
+        return True
+    return False
+
+
+def limpiar_linea(linea: str) -> str:
+    """Sustituye viñetas de fuentes privadas por guiones estándar y colapsa espacios múltiples."""
+    sin_vineta = PATRON_VINETAS_RARAS.sub("- ", linea)
+    limpia = " ".join(sin_vineta.split()).strip()
+    return re.sub(r"^(?:-\s*){2,}", "- ", limpia)
+
+
+def reconstruir_parrafos(lineas: list[str]) -> str:
+    """Reagrupa líneas cortadas por el PDF respetando secciones, artículos, listas y guiones."""
+    parrafos: list[str] = []
+    actual: list[str] = []
+
+    def vaciar_actual() -> None:
+        """Consolida las líneas acumuladas del párrafo en curso y limpia la lista temporal."""
+        if actual:
+            texto = " ".join(actual)
+            texto = re.sub(r"\s+", " ", texto).strip()
+            if texto:
+                parrafos.append(texto)
+            actual.clear()
+
+    for linea_cruda in lineas:
+        linea = linea_cruda.strip()
+        if not linea:
+            vaciar_actual()
+            continue
+
+        if PATRON_ENCABEZADO_SECCION.match(linea):
+            vaciar_actual()
+            actual.append(linea)
+            # Los títulos y capítulos van en bloque propio; los artículos pueden continuar en la misma línea
+            if not linea.lower().startswith("art"):
+                vaciar_actual()
+            continue
+
+        if PATRON_ITEM_LISTA.match(linea):
+            vaciar_actual()
+            actual.append(linea)
+            continue
+
+        if actual:
+            anterior = actual[-1]
+            # Une palabras partidas con guion al final de línea cuando la siguiente empieza en minúscula
+            if anterior.endswith("-") and len(anterior) > 2 and linea[0].islower():
+                actual[-1] = anterior[:-1] + linea
+            else:
+                actual.append(linea)
+        else:
+            actual.append(linea)
+
+        # Corta párrafos largos tras punto o dos puntos para no fusionar apartados seguidos sin línea en blanco
+        if linea.endswith((".", ":")) and sum(len(x) for x in actual) > 220:
+            vaciar_actual()
+
+    vaciar_actual()
+    return "\n\n".join(parrafos)
+
+
+def extraer_y_limpiar_pdf(ruta_pdf: Path) -> tuple[str, int, int]:
+    """Devuelve el texto limpio del PDF junto con el total de páginas y las páginas útiles."""
+    if fitz is None:
+        raise RuntimeError(
+            "Falta PyMuPDF. Instálalo ejecutando: python -m pip install pymupdf"
+        )
+
+    doc = fitz.open(ruta_pdf)
+    total_pags = len(doc)
+    paginas_crudas: list[list[str]] = []
+
+    for pagina in doc:
+        # NFKC unifica ligaduras y formas de compatibilidad habituales en PDFs institucionales
+        texto_pag = unicodedata.normalize("NFKC", pagina.get_text("text"))
+        if es_pagina_plantilla_vacia(texto_pag):
+            continue
+        paginas_crudas.append(texto_pag.splitlines())
+    doc.close()
+
+    repetidas = detectar_cabeceras_pies_repetidos(paginas_crudas)
+    lineas_filtradas: list[str] = []
+
+    for lineas in paginas_crudas:
+        for idx, linea_orig in enumerate(lineas):
+            limpia = limpiar_linea(linea_orig)
+            if not limpia:
+                lineas_filtradas.append("")
+                continue
+            if PATRON_SOLO_PAGINA.match(limpia):
+                continue
+            if PATRON_CABECERA_UAH.match(limpia):
+                continue
+            if PATRON_LINEA_INDICE.search(limpia):
+                continue
+            sin_huecos = PATRON_HUECOS_FORMULARIO.sub("", limpia).strip()
+            if len(sin_huecos) < 4:
+                continue
+            # Solo descarta repeticiones detectadas si están en zona de cabecera o pie
+            if (idx <= 3 or idx >= len(lineas) - 4) and (_huella_linea(limpia) in repetidas):
+                continue
+            lineas_filtradas.append(limpia)
+        lineas_filtradas.append("")
+
+    texto_final = reconstruir_parrafos(lineas_filtradas)
+    return texto_final, total_pags, len(paginas_crudas)
+
+
+def slugify(texto: str, max_len: int = 65) -> str:
+    """Genera un nombre de archivo seguro en minúsculas y sin tildes a partir de un título."""
+    nfkd = unicodedata.normalize("NFKD", texto.lower())
+    sin_acentos = "".join(c for c in nfkd if not unicodedata.combining(c))
+    limpio = re.sub(r"[^a-z0-9]+", "_", sin_acentos).strip("_")
+    return limpio[:max_len].rstrip("_") or "documento"
+
+
+def guardar_resumen_fuentes(registros: list[dict]) -> None:
+    """Guarda el inventario y las métricas de volumen del corpus en JSON y Markdown."""
+    total_palabras = sum(r["palabras"] for r in registros)
+    total_chars = sum(r["caracteres"] for r in registros)
+    total_pags_pdf = sum(r["paginas_pdf"] for r in registros)
+    total_pags_utiles = sum(r["paginas_utiles"] for r in registros)
+    total_pags_equiv = round(total_chars / CHARS_POR_PAGINA_EQUIV, 1)
+
+    resumen = {
+        "dominio": "Normativa académica de Estudios de Máster Universitario de la Universidad de Alcalá (UAH)",
+        "carpeta_pdfs": str(RAW_PDF_DIR.relative_to(BASE_DIR.parent)),
+        "total_documentos": len(registros),
+        "total_paginas_pdf": total_pags_pdf,
+        "total_paginas_utiles": total_pags_utiles,
+        "total_paginas_texto_equivalentes": total_pags_equiv,
+        "total_palabras": total_palabras,
+        "total_caracteres": total_chars,
+        "cumple_minimo_25_paginas": total_pags_equiv >= 25.0,
+        "documentos": registros,
+    }
+    METADATA_JSON.write_text(
+        json.dumps(resumen, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+    lineas_md = [
+        "# Fuentes del Dominio: Normativa de Máster Universitario (UAH)",
+        "",
+        "| Nº | Título del documento | Págs. PDF | Págs. texto equiv. | Palabras | Procedencia oficial |",
+        "| :-: | :--- | :---: | :---: | :---: | :--- |",
+    ]
+    for idx, r in enumerate(registros, 1):
+        enlace = r.get("url") or "Portal oficial UAH"
+        enlace_md = f"[Web oficial UAH]({enlace})" if enlace.startswith("http") else enlace
+        lineas_md.append(
+            f"| {idx} | {r['titulo']} | {r['paginas_pdf']} | {r['paginas_equivalentes']} | "
+            f"{r['palabras']:,} | {enlace_md} |"
+        )
+
+    lineas_md.extend(
+        [
+            "",
+            f"- **Total documentos:** {len(registros)}",
+            f"- **Total páginas reales en PDF:** {total_pags_pdf} ({total_pags_utiles} páginas útiles)",
+            f"- **Total páginas de texto equivalentes (~1.800 caract./pág.):** {total_pags_equiv}",
+            f"- **Total palabras:** {total_palabras:,}",
+            "",
+        ]
+    )
+    METADATA_MD.write_text("\n".join(lineas_md), encoding="utf-8")
+
+
+def main() -> None:
+    """Extrae, limpia y exporta todos los PDFs del dominio junto con el corpus completo y su inventario."""
+    parser = argparse.ArgumentParser(
+        description="Extrae y limpia los PDFs de normativa de la UAH."
+    )
+    parser.add_argument(
+        "--pdf-dir",
+        type=Path,
+        default=RAW_PDF_DIR,
+        help=f"Carpeta con los PDFs de entrada (por defecto: {RAW_PDF_DIR}).",
+    )
+    args = parser.parse_args()
+
+    pdf_dir: Path = args.pdf_dir
+    if not pdf_dir.exists():
+        print(f"No existe la carpeta de PDFs: {pdf_dir}")
+        return
+
+    pdfs_locales = sorted(pdf_dir.glob("*.pdf"))
+    if not pdfs_locales:
+        print(f"No se encontraron archivos .pdf en '{pdf_dir}'.")
+        return
+
+    CLEAN_TXT_DIR.mkdir(parents=True, exist_ok=True)
+    for txt_previo in CLEAN_TXT_DIR.glob("*.txt"):
+        txt_previo.unlink()
+
+    print(f"Procesando {len(pdfs_locales)} PDFs desde '{pdf_dir}'...\n")
+    registros: list[dict] = []
+    textos_unidos: list[str] = []
+
+    for ruta_pdf in pdfs_locales:
+        titulo_cat, url_cat = CATALOGO_CONOCIDO.get(
+            ruta_pdf.name,
+            (ruta_pdf.stem.replace("-", " ").replace("_", " ").strip(), PORTAL_POSGRADO_UAH),
+        )
+
+        texto_limpio, pags_pdf, pags_utiles = extraer_y_limpiar_pdf(ruta_pdf)
+        palabras = len(texto_limpio.split())
+        caracteres = len(texto_limpio)
+        pags_equiv = round(caracteres / CHARS_POR_PAGINA_EQUIV, 1)
+
+        nombre_txt = f"{slugify(titulo_cat)}.txt"
+        ruta_txt = CLEAN_TXT_DIR / nombre_txt
+
+        # Cada .txt individual conserva 3 líneas de metadatos para trazabilidad; el corpus unido va limpio
+        encabezado_doc = (
+            f"# DOCUMENTO: {titulo_cat}\n"
+            f"# ARCHIVO_ORIGEN: {ruta_pdf.name}\n"
+            f"# FUENTE: {url_cat}\n\n"
+        )
+        ruta_txt.write_text(encabezado_doc + texto_limpio + "\n", encoding="utf-8")
+        textos_unidos.append(texto_limpio.strip())
+
+        registros.append(
+            {
+                "titulo": titulo_cat,
+                "archivo_pdf": ruta_pdf.name,
+                "archivo_txt": nombre_txt,
+                "url": url_cat,
+                "paginas_pdf": pags_pdf,
+                "paginas_utiles": pags_utiles,
+                "paginas_equivalentes": pags_equiv,
+                "palabras": palabras,
+                "caracteres": caracteres,
+            }
+        )
+        print(
+            f"  [OK] {ruta_pdf.name[:48]:<48} | {pags_pdf:2d} págs ({pags_utiles:2d} útiles) | "
+            f"~{pags_equiv:4.1f} págs equiv | {palabras:5,d} palabras"
+        )
+
+    CORPUS_COMPLETO_TXT.write_text("\n\n".join(textos_unidos) + "\n", encoding="utf-8")
+    guardar_resumen_fuentes(registros)
+
+    total_pags_pdf = sum(r["paginas_pdf"] for r in registros)
+    total_equiv = round(sum(r["caracteres"] for r in registros) / CHARS_POR_PAGINA_EQUIV, 1)
+    total_palabras = sum(r["palabras"] for r in registros)
+
+    print(
+        f"\nCorpus generado: {len(registros)} documentos | {total_pags_pdf} págs PDF | "
+        f"~{total_equiv} págs equiv. | {total_palabras:,} palabras"
+    )
+
+
+if __name__ == "__main__":
+    main()
