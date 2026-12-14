@@ -274,7 +274,7 @@ def extraer_y_limpiar_pdf(ruta_pdf: Path) -> tuple[str, int, int]:
 
 def slugify(texto: str, max_len: int = 65) -> str:
     """Genera un nombre de archivo seguro en minúsculas y sin tildes a partir de un título."""
-    nfkd = unicodedata.normalize("NFKD", texto.lower())
+    nfkd = unicodedata.normalize("NFKD", texto.lower()) # pa las tildes
     sin_acentos = "".join(c for c in nfkd if not unicodedata.combining(c))
     limpio = re.sub(r"[^a-z0-9]+", "_", sin_acentos).strip("_")
     return limpio[:max_len].rstrip("_") or "documento"
