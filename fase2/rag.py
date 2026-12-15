@@ -92,6 +92,7 @@ def obtener_modelo_embeddings(
 ) -> ModeloEmbeddings:
     """Reutiliza la instancia en memoria para no recargar pesos al comparar configuraciones."""
     if nombre_modelo not in _CACHE_MODELOS_EMBEDDING:
+        print("NO HAY MODELO EMBEDDING")
         _CACHE_MODELOS_EMBEDDING[nombre_modelo] = ModeloEmbeddings(nombre_modelo)
     return _CACHE_MODELOS_EMBEDDING[nombre_modelo]
 
